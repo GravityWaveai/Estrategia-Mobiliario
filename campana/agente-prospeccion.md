@@ -69,10 +69,20 @@ reglas desde entonces:
 - **En la cola del paso 1 no debe haber más correos que hueco para hoy.** Por
   eso se alimenta contando lo que ya hay programado (apartado 2).
 
-Las llamadas que escriben en Apollo (crear contactos, listas, parar a alguien,
-tocar la secuencia) pueden quedarse esperando una aprobación si Amaia no está
-delante, y entonces la rutina se para ahí. Por eso van **al final**, después de
-guardar la cola y de dejar escrito el parte.
+**Mientras Amaia no ponga la sesión en modo Auto, no se llama a ninguna
+herramienta que escriba en Apollo** (crear contactos, listas, parar a alguien,
+tocar la secuencia). Esas llamadas piden una aprobación; si nadie la contesta,
+la sesión se queda parada y puede bloquear también las rutinas de los días
+siguientes: pasó del 26 al 30/11. Hasta entonces la rutina solo lee:
+
+- Lo que haya que escribir en Apollo se apunta en `exports/pendientes-apollo.json`
+  (privado, no se sube) y se ejecuta entero el día que Amaia lo apruebe.
+- En la cola, el municipio con contactos leídos y sin cargar lleva el estado
+  `por cargar`. El apartado 4 solo recorre los `pendiente`.
+- El parte dice cada día qué está esperando y cuánto cuesta la espera.
+
+Situación a 30/11: el tope del paso 1 sigue en 2 (tendría que ser 10), así que
+salen 2 primeros correos al día en vez de 7.
 
 Cuatro cosas que vigilar los primeros días, además de la rutina:
 

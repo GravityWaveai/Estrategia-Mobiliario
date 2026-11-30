@@ -3,7 +3,7 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 2,03018,Altea,Altea,Alicante,1,https://www.altea.es/,pendiente,0,2,2026-11-25,web en JavaScript: ni el rastreador ni el lector la leen; llamar
 3,03041,Benissa,Benissa,Alicante,1,http://www.ajbenissa.es,cubierto,3,1,2026-11-20,
 4,03050,"Campello, el",el Campello,Alicante,1,https://www.elcampello.es/,cubierto,4,1,2026-11-20,
-5,03076,Guardamar del Segura,Guardamar del Segura,Alicante,1,http://www.guardamardelsegura.es,pendiente,0,2,2026-11-25,un concejal de Obras con correo; los de Medio Ambiente y de Servicios tienen el enlace de correo cruzado: confirmar por teléfono
+5,03076,Guardamar del Segura,Guardamar del Segura,Alicante,1,http://www.guardamardelsegura.es,por cargar,1,2,2026-11-25,"un concejal de Obras con correo, pendiente de cargar en Apollo; los de Medio Ambiente y de Servicios tienen el enlace de correo cruzado: confirmar por teléfono"
 6,03902,Pilar de la Horadada,Pilar de la Horadada,Alicante,1,http://www.pilardelahoradada.org,pendiente,0,2,2026-11-25,web caída (503) el 25/11
 7,03121,Santa Pola,Santa Pola,Alicante,1,http://www.santapola.es,cubierto,1,1,2026-11-20,
 8,03128,Teulada,Teulada,Alicante,1,https://www.teuladamoraira.org,pendiente,0,2,2026-11-25,la web de la cola ya no es del ayuntamiento (redirige a una guía turística): buscar la oficial
@@ -11,8 +11,8 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 10,03082,Xàbia,Xàbia,Alicante,1,https://www.ajxabia.com,cubierto,1,1,2026-11-20,
 11,46082,Canet d'En Berenguer,Canet d'En Berenguer,Valencia,1,http://www.canetdenberenguer.es/,pendiente,0,2,2026-11-25,"concejales de Medi Ambient y de Manteniment identificados, sin correo publicado: llamar"
 12,46105,Cullera,Cullera,Valencia,1,http://www.cullera.es,cubierto,3,1,2026-11-20,
-13,46181,Oliva,Oliva,Valencia,1,http://www.oliva.es/,pendiente,0,1,2026-11-20,leída; hay personas identificadas sin correo o direcciones por confirmar
-14,46199,"Pobla de Farnals, la",la Pobla de Farnals,Valencia,1,http://www.lapobladefarnals.es,pendiente,0,1,2026-11-20,leída
+13,46181,Oliva,Oliva,Valencia,1,http://www.oliva.es/,por cargar,3,2,2026-11-26,"tres concejales del área con correo, leídos el 26/11; pendientes de cargar en Apollo"
+14,46199,"Pobla de Farnals, la",la Pobla de Farnals,Valencia,1,http://www.lapobladefarnals.es,por cargar,2,2,2026-11-26,"dos concejales del área con correo, leídos el 26/11; pendientes de cargar en Apollo"
 15,46205,Puçol,Puçol,Valencia,1,http://www.puçol.es,pendiente,0,2,2026-11-26,web caída (503) el 26/11; tampoco entra el rastreador
 16,46238,Tavernes de la Valldigna,Tavernes de la Valldigna,Valencia,1,http://www.tavernes.es,cubierto,3,1,2026-11-20,
 17,46143,Xeraco,Xeraco,Valencia,1,http://www.xeraco.es,pendiente,0,2,2026-11-26,redirige a otro dominio (.eu) sin confirmar; un solo correo y no es del perfil
@@ -21,15 +21,15 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 20,12011,Almenara,Almenara,Castellón,1,http://www.almenara.es,pendiente,0,2,2026-11-26,web caída (503) el 26/11; tampoco entra el rastreador
 21,12027,Benicarló,Benicarló,Castellón,1,http://www.ajuntamentdebenicarlo.org,cubierto,2,1,2026-11-20,
 22,12028,Benicàssim,Benicàssim,Castellón,1,https://ayto.benicassim.es,cubierto,2,1,2026-11-20,
-23,12032,Borriana,Borriana,Castellón,1,https://www.burriana.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-24,12077,Moncofa,Moncofa,Castellón,1,https://moncofa.com,pendiente,0,1,2026-11-20,leída
-25,12085,Orpesa,Orpesa,Castellón,1,http://www.oropesadelmar.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador; hay personas identificadas sin correo o direcciones por confirmar
+23,12032,Borriana,Borriana,Castellón,1,https://www.burriana.es/,pendiente,0,2,2026-11-30,web caída (503) el 30/11; tampoco entra el rastreador
+24,12077,Moncofa,Moncofa,Castellón,1,https://moncofa.com,pendiente,0,2,2026-11-30,leída dos veces: tres correos y ninguno del área
+25,12085,Orpesa,Orpesa,Castellón,1,http://www.oropesadelmar.es/,pendiente,0,2,2026-11-30,el rastreador recibe un 403; pendiente de la lectura del 30/11
 26,12089,Peníscola,Peníscola,Castellón,1,http://peniscola.es/ http://www.peniscola.org/,cubierto,4,1,2026-11-20,
-27,12117,Torreblanca,Torreblanca,Castellón,1,http://www.torreblanca.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+27,12117,Torreblanca,Torreblanca,Castellón,1,http://www.torreblanca.es/,pendiente,0,2,2026-11-30,concejales y delegaciones solo en una imagen; sin correos del área: llamar
 28,12138,Vinaròs,Vinaròs,Castellón,1,http://www.vinaros.es,cubierto,3,1,2026-11-20,
 29,30026,Mazarrón,Mazarrón,Murcia,1,http://www.mazarron.es,cubierto,2,1,2026-11-20,
 30,30035,San Javier,San Javier,Murcia,1,https://www.sanjavier.es,cubierto,4,1,2026-11-20,
-31,30036,San Pedro del Pinatar,San Pedro del Pinatar,Murcia,1,http://ayto.sanpedrodelpinatar.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+31,30036,San Pedro del Pinatar,San Pedro del Pinatar,Murcia,1,http://ayto.sanpedrodelpinatar.es/,pendiente,0,2,2026-11-30,web caída (503) el 30/11; tampoco entra el rastreador
 32,30003,Águilas,Águilas,Murcia,1,https://www.ayuntamientodeaguilas.org/,pendiente,0,1,2026-11-20,leída; hay personas identificadas sin correo o direcciones por confirmar
 33,07002,Alaior,Alaior,Illes Balears,1,http://www.alaior.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
 34,07005,Andratx,Andratx,Illes Balears,1,http://www.andratx.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
