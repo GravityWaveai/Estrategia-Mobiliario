@@ -23,7 +23,7 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 22,12028,Benicàssim,Benicàssim,Castellón,1,https://ayto.benicassim.es,cubierto,2,1,2026-11-20,
 23,12032,Borriana,Borriana,Castellón,1,https://www.burriana.es/,pendiente,0,2,2026-11-30,web caída (503) el 30/11; tampoco entra el rastreador
 24,12077,Moncofa,Moncofa,Castellón,1,https://moncofa.com,pendiente,0,2,2026-11-30,leída dos veces: tres correos y ninguno del área
-25,12085,Orpesa,Orpesa,Castellón,1,http://www.oropesadelmar.es/,pendiente,0,2,2026-11-30,el rastreador recibe un 403; pendiente de la lectura del 30/11
+25,12085,Orpesa,Orpesa,Castellón,1,http://www.oropesadelmar.es/,pendiente,0,2,2026-11-30,"concejales de Playas, Medio Ambiente y Obra Pública identificados, sin correo publicado: llamar"
 26,12089,Peníscola,Peníscola,Castellón,1,http://peniscola.es/ http://www.peniscola.org/,cubierto,4,1,2026-11-20,
 27,12117,Torreblanca,Torreblanca,Castellón,1,http://www.torreblanca.es/,pendiente,0,2,2026-11-30,concejales y delegaciones solo en una imagen; sin correos del área: llamar
 28,12138,Vinaròs,Vinaròs,Castellón,1,http://www.vinaros.es,cubierto,3,1,2026-11-20,
