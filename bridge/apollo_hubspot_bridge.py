@@ -95,6 +95,7 @@ VENTANA_CADENCIA = 45       # días que dura la cadencia más larga, con margen
 # Reglas para las cargas del píxel de aperturas (ver clasificar_aperturas).
 VENTANA_ENVIO_S = 180       # carga en los 3 min tras el envío = descarga automática del servidor
 VENTANA_RAFAGA_S = 90       # dos cargas a menos de 90 s = la misma ráfaga
+INICIO_PIXEL = datetime(2026, 10, 16, tzinfo=timezone.utc)  # primer día con píxel propio
 # Minutos que se le dan al workflow de HubSpot para crear el negocio antes de
 # que el puente lo cree él. Sin esta espera los dos crearían el mismo negocio
 # y saldrían duplicados.
@@ -1228,7 +1229,13 @@ def aperturas_clasificadas(por_id):
     contactos_hs = email -> contacto de HubSpot de cada contacto con cargas."""
     if "res" in _APERTURAS:
         return _APERTURAS["res"]
-    desde = datetime.now(timezone.utc) - timedelta(days=VENTANA_CADENCIA)
+    # Desde el primer día del píxel, no en una ventana móvil de 45 días. El
+    # 30/11 esa ventana empezó a cortar la campaña: el receptor se consulta por
+    # días y las horas de envío por segundos, así que las cargas automáticas
+    # del día 45 perdían su hora de envío y pasaban por aperturas (Elche y
+    # Cubelles, con cargas del 16/10); y desde el 1/12 las aperturas reales
+    # habrían ido saliendo del panel (38 de 50 ayuntamientos el 14/12).
+    desde = INICIO_PIXEL
     crudas = aperturas_del_receptor(desde)
     emails = sorted({por_id[a["contacto"]]["email"].lower() for a in crudas
                      if a.get("contacto") in por_id and por_id[a["contacto"]].get("email")})
