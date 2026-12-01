@@ -30,11 +30,11 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 29,30026,Mazarrón,Mazarrón,Murcia,1,http://www.mazarron.es,cubierto,2,1,2026-11-20,
 30,30035,San Javier,San Javier,Murcia,1,https://www.sanjavier.es,cubierto,4,1,2026-11-20,
 31,30036,San Pedro del Pinatar,San Pedro del Pinatar,Murcia,1,http://ayto.sanpedrodelpinatar.es/,pendiente,0,2,2026-11-30,web caída (503) el 30/11; tampoco entra el rastreador
-32,30003,Águilas,Águilas,Murcia,1,https://www.ayuntamientodeaguilas.org/,pendiente,0,1,2026-11-20,leída; hay personas identificadas sin correo o direcciones por confirmar
-33,07002,Alaior,Alaior,Illes Balears,1,http://www.alaior.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-34,07005,Andratx,Andratx,Illes Balears,1,http://www.andratx.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-35,07022,Felanitx,Felanitx,Illes Balears,1,http://www.ajfelanitx.net,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-36,07039,Muro,Muro,Illes Balears,1,http://www.ajmuro.net/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+32,30003,Águilas,Águilas,Murcia,1,https://www.ayuntamientodeaguilas.org/,pendiente,0,2,2026-12-01,leída dos veces: tres correos y ninguno del área
+33,07002,Alaior,Alaior,Illes Balears,1,http://www.alaior.org/,pendiente,0,2,2026-12-01,web en JavaScript: el rastreador no la lee
+34,07005,Andratx,Andratx,Illes Balears,1,http://www.andratx.es/,pendiente,0,2,2026-12-01,el rastreador recibe un 403
+35,07022,Felanitx,Felanitx,Illes Balears,1,http://www.ajfelanitx.net,pendiente,0,2,2026-12-01,la web de la cola da un 404: buscar la oficial
+36,07039,Muro,Muro,Illes Balears,1,http://www.ajmuro.net/,por cargar,3,2,2026-12-01,"un técnico de Medi Ambient y dos de Obres con correo en el organigrama, leídos el 1/12; pendientes de cargar en Apollo"
 37,07042,Pollença,Pollença,Illes Balears,1,http://www.ajpollenca.net/,cubierto,3,1,2026-11-20,
 38,07059,"Salines, Ses",Ses Salines,Illes Balears,1,http://www.ajsessalines.net/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
 39,07050,Sant Joan de Labritja,Sant Joan de Labritja,Illes Balears,1,http://www.sant-joan.com/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
