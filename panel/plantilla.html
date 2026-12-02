@@ -2,11 +2,11 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* VOICE trabajo: el parte de la campaña para el equipo, con el rigor de la mesa de gráficos de un diario económico.
-   IDEA un parte de campaña: titular con el hallazgo, el embudo en seis cifras y, debajo, causa (qué cambió) y efecto (qué pasó).
-   PICTURE barras emparejadas «ahora / antes» sobre una misma escala de 0 a 100 %, al lado de la tabla de lo que cambió.
+   IDEA un parte de campaña en pestañas: el resumen con el hallazgo y el embudo, lo que hay que hacer, y el seguimiento envío a envío.
+   PICTURE en el resumen, barras emparejadas «ahora / antes» sobre una misma escala; en el seguimiento, lo que entra y lo que sale cada día.
    COLOUR banda petróleo #01313D, fondo blanco, tinta #101820; turquesa #00ADB5 solo para «ahora» y la cifra clave; gris azulado para «antes». Sin tonos cálidos (marca).
    TYPE Cera Pro Black en titulares y cifras + Cera Pro Regular en texto (Poppins de reserva).
-   LAYOUT portátil: banda con titular a la izquierda, estado a la derecha y seis cifras a todo el ancho; debajo, bloques en dos columnas. Móvil: una columna, cifras de dos en dos.
+   LAYOUT banda con titular, estado y pestañas; cada pestaña en bloques de dos columnas en portátil y en una en móvil.
    Los datos van embebidos (DATOS, al final): los genera el puente y no dependen de ninguna conexión del lector. */
 @font-face{font-family:'Cera Pro';font-weight:900;font-style:normal;font-display:swap;src:url(fonts/CeraPro-Black-latin.woff2) format('woff2')}
 @font-face{font-family:'Cera Pro';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/CeraPro-Medium-latin.woff2) format('woff2')}
@@ -23,13 +23,14 @@
   --bg:#01313D; --surface:#0A3F4C; --surface-2:#124A57; --fg:#FFFFFF; --muted:#9DBAC1; --line:#1E5663;
   --accent:#00ADB5; --deep:#3C8A9B; --deep-2:#2A6B79; --antes:#7FA3AC; --neg:#8A9AA0; --band:#012530; --band-fg:#FFFFFF; --band-muted:#9DBAC1; color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);margin:0;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
 a{color:inherit}
 p{margin:0}
 .wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .band{background:var(--band);color:var(--band-fg)}
-.band .wrap{padding-block:34px 26px;display:flex;flex-wrap:wrap;gap:22px 40px;align-items:flex-end;justify-content:space-between}
+.band .wrap{padding-block:32px 22px;display:flex;flex-wrap:wrap;gap:22px 40px;align-items:flex-end;justify-content:space-between}
 .tit{flex:1 1 440px}
 .eyebrow{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
 h1{font-family:var(--display);font-weight:900;font-size:clamp(32px,5.2vw,54px);line-height:.96;letter-spacing:-.02em;margin:0;text-transform:uppercase;text-wrap:balance}
@@ -46,26 +47,48 @@ h1 small{display:block;font-weight:400;font-size:16px;letter-spacing:0;text-tran
 .kpi .s b{font-weight:500;color:var(--band-fg)}
 @media (max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:540px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:38px}}
-main .wrap{padding-block:30px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:38px}
+/* pestañas */
+.tabs{background:var(--band);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-top:1px solid rgba(255,255,255,.14)}
+.tabs .wrap{display:flex;gap:0 28px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--band-muted);font:500 14.5px var(--display);letter-spacing:.01em;padding:14px 0 11px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--band-fg)}
+.tabs button[aria-selected="true"]{color:var(--band-fg);border-bottom-color:var(--accent)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.tabs .c{display:none}
+.tabs .num{display:inline-block;margin-left:7px;min-width:19px;padding:0 5px;border-radius:999px;background:var(--accent);color:#01313D;font:900 11px/19px var(--display);text-align:center;vertical-align:1px}
+@media (max-width:600px){.tabs .l{display:none}.tabs .c{display:inline}.tabs .wrap{gap:0 20px}.tabs button{font-size:14px}}
+main .wrap{padding-block:30px 56px}
+.tab{display:grid;grid-template-columns:minmax(0,1fr);gap:38px}
 h2{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:-.02em;line-height:1.1;margin:0 0 4px;text-transform:uppercase}
 h3{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:-.01em;margin:18px 0 8px}
 .sub{margin:0 0 14px;color:var(--muted);font-size:14px;max-width:70ch}
-.nota{color:var(--muted);font-size:13px;margin-top:10px;max-width:70ch}
+.nota{color:var(--muted);font-size:13px;margin-top:10px;max-width:74ch}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 44px}
 .g2.cmpg{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 @media (max-width:820px){.g2,.g2.cmpg{grid-template-columns:minmax(0,1fr)}}
 .muted{color:var(--muted)}
 .sk{color:var(--muted);font-size:13px}
 .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-/* acciones */
+.ir{appearance:none;background:none;border:1px solid var(--fg);color:var(--fg);font:500 13px var(--display);letter-spacing:.02em;padding:9px 14px;cursor:pointer;margin-top:14px}
+.ir:hover{background:var(--fg);color:var(--bg)}
+.ir:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* en qué punto está */
+.puntos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;border-top:2px solid var(--fg)}
+.punto{padding:12px 0 2px}
+.punto h3{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.punto p{font-size:14.5px}
+@media (max-width:820px){.puntos{grid-template-columns:minmax(0,1fr)}.punto{border-bottom:1px solid var(--line);padding-bottom:12px}}
+/* acciones y pendientes */
 .acc{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.acc:first-child{border-top:2px solid var(--fg)}
+.acc:first-child,.grupo h3 + .acc{border-top:2px solid var(--fg)}
 .acc .q{font:500 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:3px}
 .acc b{font-family:var(--display);font-weight:900}
 @media (max-width:540px){.acc{grid-template-columns:minmax(0,1fr)}}
+.grupo + .grupo{margin-top:26px}
 /* tablas */
 .cmp,.obj{width:100%;border-collapse:collapse;font-size:14px;border-top:2px solid var(--fg)}
-.cmp th,.obj th,.tabla th{text-align:left;font:500 11px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:10px 12px 8px 0;border-bottom:1px solid var(--line)}
+.cmp th,.obj th,.tabla th{text-align:left;font:500 11px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:10px 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
 .cmp td,.obj td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .cmp td:first-child,.obj td:first-child{font-family:var(--display);font-weight:900;letter-spacing:-.01em;width:22%}
 .cmp td.an{color:var(--muted);width:36%}
@@ -102,21 +125,22 @@ h3{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:-.01
 /* barras sencillas */
 .bars{display:grid;gap:8px;margin-top:6px}
 .bar{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
-.fijo .bar{grid-template-columns:minmax(96px,30%) minmax(0,1fr) 98px}
+.fijo .bar{grid-template-columns:minmax(96px,36%) minmax(0,1fr) 104px}
 .fijo .bar .n{text-align:left}
-.bar .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .trk{height:12px}
 .bar.hi .fil{background:var(--accent)}
 .bar.neg .fil{background:var(--neg)}
 .bar.pl .fil{background:var(--antes)}
-.bar .n{font-family:var(--display);font-weight:900;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.bar .n{font-family:var(--display);font-weight:900;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right;white-space:nowrap}
 .bar .n small{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
 @media (prefers-reduced-motion:no-preference){.fil{transition:width .5s ease}}
-/* entradas por día */
-.dias{display:flex;align-items:flex-end;gap:6px;height:148px;position:relative;border-bottom:1px solid var(--fg);margin-top:8px}
-.dia{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.dia .b{width:100%;max-width:24px;background:var(--accent);border-radius:4px 4px 0 0}
-.dia .n{font:900 12px var(--display);margin-bottom:3px;font-variant-numeric:tabular-nums}
+/* lo que entra y lo que sale cada día */
+.dias{display:flex;align-items:flex-end;gap:6px;height:150px;position:relative;border-bottom:1px solid var(--fg);margin-top:8px}
+.dia{flex:1 1 0;display:flex;justify-content:center;align-items:flex-end;gap:2px}
+.dia .col{flex:0 1 16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.dia .b{width:100%;background:var(--antes);border-radius:4px 4px 0 0}
+.dia .b.sale{background:var(--accent)}
+.dia .n{font:900 11.5px var(--display);margin-bottom:3px;font-variant-numeric:tabular-nums}
 .dia .n.cero{color:var(--muted);font-weight:400}
 .dias-x{display:flex;gap:6px;font-size:11px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
 .dias-x span{flex:1 1 0;text-align:center;white-space:nowrap;overflow:hidden}
@@ -131,11 +155,13 @@ h3{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:-.01
 #salud .fila .q{flex:0 0 auto} #salud .fila .d{flex:1 1 auto;white-space:normal}
 .fila .ok{color:var(--accent)} .fila .ko{color:var(--fg)} .fila .meh{color:var(--muted)}
 .fila .ok::before{content:"●";font-size:10px} .fila .ko::before{content:"▲";font-size:10px} .fila .meh::before{content:"○";font-size:10px}
-.abre{display:grid;grid-template-columns:minmax(0,1fr) 78px 148px 92px;gap:2px 12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
-.abre .q{font:900 14.5px var(--display);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.abre .q small{font:400 12px var(--body);color:var(--muted);margin-left:6px;letter-spacing:0}
-.abre .d{color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-@media (max-width:540px){.abre{grid-template-columns:auto minmax(0,1fr) auto}.abre .q{grid-column:1/-1}}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.it .m{font:900 15px var(--display);letter-spacing:-.01em;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.it .m small{font:400 12px var(--body);color:var(--muted);letter-spacing:0}
+.it .r{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.it p{grid-column:1/-1;color:var(--muted);font-size:13.5px}
+.it p b{color:var(--fg);font-weight:500}
+@media (max-width:540px){.it{grid-template-columns:minmax(0,1fr)}.it .r{text-align:left}}
 .rsp{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
 .rsp .f{font:900 14px var(--display);font-variant-numeric:tabular-nums}
 .rsp .m{font:900 15px var(--display);letter-spacing:-.01em;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
@@ -150,14 +176,16 @@ h3{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:-.01
 .pill.neg::before{background:var(--neg)}
 .pill.nv{background:transparent;border:1px solid var(--accent)}
 .pill.nv::before{background:var(--accent)}
-/* cifras sueltas (web) */
+.pill.tel{background:var(--fg);color:var(--bg)}
+.pill.tel::before{background:var(--accent)}
+/* cifras sueltas */
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{background:var(--surface);padding:14px 14px 12px}
 .tile .k{font:500 11px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.tile .v{font:900 34px/1 var(--display);letter-spacing:-.02em;margin:8px 0 4px}
+.tile .v{font:900 32px/1.05 var(--display);letter-spacing:-.02em;margin:8px 0 4px}
 .tile .s{font-size:12px;color:var(--muted);line-height:1.4}
-/* tabla de contactos */
+/* tablas anchas */
 .filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .chip{border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:8px 13px;font:500 12px var(--display);letter-spacing:.04em;cursor:pointer;border-radius:999px}
 .chip:hover{border-color:var(--fg)}
@@ -169,6 +197,7 @@ h3{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:-.01
 .tabla td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
 .tabla td.mun{font-family:var(--display);font-weight:900;letter-spacing:-.01em;white-space:nowrap}
 .tabla td .who{display:block;font:400 12px var(--body);color:var(--muted);letter-spacing:0}
+.tabla td small{display:block;color:var(--muted);font-size:12px}
 details{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
 summary{cursor:pointer;font:900 14px var(--display);color:var(--fg);text-transform:uppercase;letter-spacing:-.01em}
 details ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;max-width:92ch}
@@ -197,136 +226,216 @@ details b{font-weight:500;color:var(--fg)}
     </div>
   </div>
 </header>
+<nav class="tabs" aria-label="Secciones del panel">
+  <div class="wrap" role="tablist" id="tabs">
+    <button role="tab" id="b-resumen" aria-controls="t-resumen" data-t="resumen">Resumen</button>
+    <button role="tab" id="b-hoy" aria-controls="t-hoy" data-t="hoy"><span class="l">Hoy y pendientes</span><span class="c">Hoy</span><span class="num" id="n-hoy" hidden></span></button>
+    <button role="tab" id="b-seguimiento" aria-controls="t-seguimiento" data-t="seguimiento">Seguimiento</button>
+    <button role="tab" id="b-ayuntamientos" aria-controls="t-ayuntamientos" data-t="ayuntamientos"><span class="l">Ayuntamientos</span><span class="c">Lista</span></button>
+    <button role="tab" id="b-sistema" aria-controls="t-sistema" data-t="sistema"><span class="l">Web y sistema</span><span class="c">Sistema</span></button>
+  </div>
+</nav>
 
 <main>
   <div class="wrap">
 
-    <section aria-labelledby="h-hoy">
-      <h2 id="h-hoy">Qué hay que hacer hoy</h2>
-      <p class="sub">Lo que el panel detecta solo en cada pasada, con quién tiene que hacerlo.</p>
-      <div id="acciones"><div class="sk">…</div></div>
-    </section>
+    <!-- ================= RESUMEN ================= -->
+    <div class="tab" id="t-resumen" role="tabpanel" aria-labelledby="b-resumen">
+      <section aria-labelledby="h-punto">
+        <h2 id="h-punto">En qué punto está</h2>
+        <p class="sub">La secuencia nueva, desde el 24 de noviembre. Arriba, su embudo en seis cifras, cada una con la referencia de antes.</p>
+        <div class="puntos" id="puntos"><div class="sk">…</div></div>
+        <button class="ir" id="ir-hoy" type="button">Ver qué hay que hacer hoy</button>
+      </section>
 
-    <section aria-labelledby="h-cmp">
-      <h2 id="h-cmp">Antes y ahora</h2>
-      <p class="sub">«Antes» es todo lo enviado del 15 de septiembre al 24 de noviembre, con la lista antigua. «Ahora» es la secuencia nueva, en marcha desde el 24 de noviembre a las 18:00, tras el diagnóstico del 20/11.</p>
-      <div class="g2 cmpg">
-        <div>
-          <h3 style="margin-top:0">Qué ha cambiado</h3>
-          <table class="cmp stack">
-            <thead><tr><th></th><th><span class="sw"></span>Antes</th><th><span class="sw ah"></span>Ahora</th></tr></thead>
-            <tbody>
-              <tr><td>A quién</td><td class="an" data-l="Antes">Al buzón que hubiera: 70 de los 93 contactados eran la puerta genérica (info@, ajuntament@) o contratación y registro.</td><td data-l="Ahora">Al área que compra y mantiene el mobiliario (Servicios, Vía Pública, Medio Ambiente, Playas) o a su concejal delegado. Dos por municipio.</td></tr>
-              <tr><td>Municipios</td><td class="an" data-l="Antes">Costeros, sin filtro de tamaño.</td><td data-l="Ahora">Costeros de 5.000 a 50.000 habitantes: 177, y primero los 111 con Bandera Azul.</td></tr>
-              <tr><td>Lista</td><td class="an" data-l="Antes">Importada de una vez y sin verificar: 11 rebotes en la tanda de septiembre.</td><td data-l="Ahora">La lee el agente de prospección en las webs municipales, 5 municipios al día.</td></tr>
-              <tr><td>Correos</td><td class="an" data-l="Antes">5 a lo largo de 23 días (3 desde el 20/11).</td><td data-l="Ahora">2: el correo 1 y un seguimiento a los 7 días, primero para quien abrió.</td></tr>
-              <tr><td>Asunto</td><td class="an" data-l="Antes">«{{municipio}} y el Mediterráneo: ¿tenéis algo en marcha?»</td><td data-l="Ahora">«¿Mobiliario urbano en {{municipio}}?» Corto, en pregunta y con el nombre del municipio, según el estudio de Belkins sobre 5,5 millones de correos en frío.</td></tr>
-              <tr><td>Mensaje</td><td class="an" data-l="Antes">Presentación y casos (Calpe, Dénia, Benidorm). Pedía una reunión.</td><td data-l="Ahora">Una sola pregunta: «¿quién lo lleva?». Contrato menor y la foto de Benidorm dentro del correo; el seguimiento habla del presupuesto de 2027.</td></tr>
-              <tr><td>Ritmo</td><td class="an" data-l="Antes">8 correos al día, 2 ayuntamientos nuevos.</td><td data-l="Ahora" id="cmp-ritmo">10 al día: 7 nuevos y 3 seguimientos.</td></tr>
-            </tbody>
+      <section aria-labelledby="h-cmp">
+        <h2 id="h-cmp">Antes y ahora</h2>
+        <p class="sub">«Antes» es todo lo enviado del 15 de septiembre al 24 de noviembre, con la lista antigua. «Ahora» es la secuencia nueva, en marcha desde el 24 de noviembre a las 18:00, tras el diagnóstico del 20/11.</p>
+        <div class="g2 cmpg">
+          <div>
+            <h3 style="margin-top:0">Qué ha cambiado</h3>
+            <table class="cmp stack">
+              <thead><tr><th></th><th><span class="sw"></span>Antes</th><th><span class="sw ah"></span>Ahora</th></tr></thead>
+              <tbody>
+                <tr><td>A quién</td><td class="an" data-l="Antes">Al buzón que hubiera: 70 de los 93 contactados eran la puerta genérica (info@, ajuntament@) o contratación y registro.</td><td data-l="Ahora">Al área que compra y mantiene el mobiliario (Servicios, Vía Pública, Medio Ambiente, Playas) o a su concejal delegado. Dos por municipio.</td></tr>
+                <tr><td>Municipios</td><td class="an" data-l="Antes">Costeros, sin filtro de tamaño.</td><td data-l="Ahora">Costeros de 5.000 a 50.000 habitantes: 177, y primero los 111 con Bandera Azul.</td></tr>
+                <tr><td>Lista</td><td class="an" data-l="Antes">Importada de una vez y sin verificar: 11 rebotes en la tanda de septiembre.</td><td data-l="Ahora">La lee el agente de prospección en las webs municipales, 5 municipios al día.</td></tr>
+                <tr><td>Correos</td><td class="an" data-l="Antes">5 a lo largo de 23 días (3 desde el 20/11).</td><td data-l="Ahora">2: el correo 1 y un seguimiento a los 7 días, primero para quien abrió.</td></tr>
+                <tr><td>Asunto</td><td class="an" data-l="Antes">«{{municipio}} y el Mediterráneo: ¿tenéis algo en marcha?»</td><td data-l="Ahora">«¿Mobiliario urbano en {{municipio}}?» Corto, en pregunta y con el nombre del municipio, según el estudio de Belkins sobre 5,5 millones de correos en frío.</td></tr>
+                <tr><td>Mensaje</td><td class="an" data-l="Antes">Presentación y casos (Calpe, Dénia, Benidorm). Pedía una reunión.</td><td data-l="Ahora">Una sola pregunta: «¿quién lo lleva?». Contrato menor y la foto de Benidorm dentro del correo; el seguimiento habla del presupuesto de 2027.</td></tr>
+                <tr><td>Ritmo</td><td class="an" data-l="Antes">8 correos al día, 2 ayuntamientos nuevos.</td><td data-l="Ahora" id="cmp-ritmo">10 al día: 7 nuevos y 3 seguimientos.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3 style="margin-top:0">Qué ha pasado</h3>
+            <p class="ley"><span><span class="sw ah"></span>Ahora, desde el 24/11</span><span><span class="sw"></span>Antes, del 15/09 al 24/11</span></p>
+            <div class="pares" id="pares"><div class="sk">…</div></div>
+            <p class="nota" id="pares-nota"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="g2">
+        <section aria-labelledby="h-plan">
+          <h2 id="h-plan">Frente al plan</h2>
+          <p class="sub">El plan son 7 ayuntamientos nuevos por día laborable desde el 25 de noviembre.</p>
+          <div class="bars fijo" id="ritmo"><div class="sk">…</div></div>
+          <p class="nota" id="ritmo-nota"></p>
+        </section>
+        <section aria-labelledby="h-obj">
+          <h2 id="h-obj">Objetivos del plan</h2>
+          <p class="sub">Los umbrales que fijó el plan del 24/11 para decidir si se cambia algo.</p>
+          <table class="obj stack">
+            <thead><tr><th>Indicador</th><th>Objetivo</th><th>Ahora</th><th>Estado</th></tr></thead>
+            <tbody id="objetivos"><tr><td colspan="4" class="sk">…</td></tr></tbody>
           </table>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================= HOY Y PENDIENTES ================= -->
+    <div class="tab" id="t-hoy" role="tabpanel" aria-labelledby="b-hoy" hidden>
+      <section aria-labelledby="h-hoy">
+        <h2 id="h-hoy">Qué hay que hacer hoy</h2>
+        <p class="sub">Lo que el panel detecta solo en cada pasada, con quién tiene que hacerlo.</p>
+        <div id="acciones"><div class="sk">…</div></div>
+      </section>
+      <section aria-labelledby="h-pend">
+        <h2 id="h-pend">Pendientes del proyecto</h2>
+        <p class="sub">Todo lo demás que sigue abierto. Esta lista se mantiene a mano: revisada el 2 de diciembre.</p>
+        <div id="pendientes"></div>
+      </section>
+    </div>
+
+    <!-- ================= SEGUIMIENTO ================= -->
+    <div class="tab" id="t-seguimiento" role="tabpanel" aria-labelledby="b-seguimiento" hidden>
+      <section aria-labelledby="h-env">
+        <h2 id="h-env">Qué está saliendo y cada cuánto</h2>
+        <p class="sub" id="env-sub">Los correos de la secuencia nueva, con la hora a la que Apollo los envió.</p>
+        <div class="tiles" id="tiles-seg">
+          <div class="tile"><div class="k">Correos 1 enviados</div><div class="v">—</div><div class="s"></div></div>
+          <div class="tile"><div class="k">Seguimientos enviados</div><div class="v">—</div><div class="s"></div></div>
+          <div class="tile"><div class="k">Último envío</div><div class="v">—</div><div class="s"></div></div>
+          <div class="tile"><div class="k">Espera en cola</div><div class="v">—</div><div class="s"></div></div>
         </div>
-        <div>
-          <h3 style="margin-top:0">Qué ha pasado</h3>
-          <p class="ley"><span><span class="sw ah"></span>Ahora, desde el 24/11</span><span><span class="sw"></span>Antes, del 15/09 al 24/11</span></p>
-          <div class="pares" id="pares"><div class="sk">…</div></div>
-          <p class="nota" id="pares-nota"></p>
+      </section>
+
+      <div class="g2">
+        <section aria-labelledby="h-dias">
+          <h2 id="h-dias">Entran y salen, día a día</h2>
+          <p class="ley"><span><span class="sw"></span>Entran en la secuencia</span><span><span class="sw ah"></span>Sale su correo 1</span></p>
+          <div id="entradas"><div class="sk">…</div></div>
+          <p class="nota" id="dias-nota"></p>
+        </section>
+        <section aria-labelledby="h-emb">
+          <h2 id="h-emb">Qué pasa después del envío</h2>
+          <p class="sub">El embudo de aperturas de la secuencia nueva. «Momentos distintos» son aperturas separadas por más de media hora.</p>
+          <div class="bars fijo" id="embudo"><div class="sk">…</div></div>
+          <p class="nota" id="emb-nota"></p>
+        </section>
+      </div>
+
+      <section aria-labelledby="h-cada">
+        <h2 id="h-cada">Cada envío y qué pasó después</h2>
+        <p class="sub">Un correo por fila, del más reciente al más antiguo.</p>
+        <div class="tabla"><table id="envios">
+          <thead><tr><th>Enviado</th><th>Ayuntamiento</th><th>Entrega</th><th>Primera apertura</th><th>Aperturas</th><th>Seguimiento</th><th>Respuesta</th></tr></thead>
+          <tbody><tr><td colspan="7" class="sk">…</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <div class="g2">
+        <section aria-labelledby="h-llamar">
+          <h2 id="h-llamar">Abren y no contestan</h2>
+          <p class="sub">Los de la secuencia nueva que han abierto el correo y siguen sin responder. A quien vuelve a abrirlo conviene llamarle.</p>
+          <div class="lista" id="llamar"><div class="sk">…</div></div>
+        </section>
+        <section aria-labelledby="h-prox">
+          <h2 id="h-prox">Seguimientos que tocan</h2>
+          <p class="sub">El segundo correo sale a los 7 días del primero, 3 al día como mucho y primero a quien abrió.</p>
+          <div class="lista" id="proximos"><div class="sk">…</div></div>
+        </section>
+      </div>
+
+      <div class="g2">
+        <section aria-labelledby="h-resp">
+          <h2 id="h-resp">Respuestas</h2>
+          <p class="sub" id="resp-sub">Todas las respuestas reales de la campaña, leídas una a una.</p>
+          <div class="lista" id="respuestas"><div class="sk">…</div></div>
+        </section>
+        <section aria-labelledby="h-viejos">
+          <h2 id="h-viejos">La lista antigua sigue abriendo</h2>
+          <p class="sub">Contactos de antes que han vuelto a abrir algún correo en los últimos 14 días y nunca contestaron. Candidatos a una llamada.</p>
+          <div class="lista" id="viejos"><div class="sk">…</div></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================= AYUNTAMIENTOS ================= -->
+    <div class="tab" id="t-ayuntamientos" role="tabpanel" aria-labelledby="b-ayuntamientos" hidden>
+      <section aria-labelledby="h-tabla">
+        <h2 id="h-tabla">Ayuntamiento a ayuntamiento</h2>
+        <p class="sub">Todos los contactos de la campaña. Empieza por la secuencia nueva; cada fila abre la ficha en HubSpot.</p>
+        <div class="filtros" id="filtros">
+          <button class="chip" aria-pressed="true" data-f="nueva">Secuencia nueva</button>
+          <button class="chip" aria-pressed="false" data-f="cola">En cola</button>
+          <button class="chip" aria-pressed="false" data-f="abrio">Abrieron</button>
+          <button class="chip" aria-pressed="false" data-f="resp">Respondieron</button>
+          <button class="chip" aria-pressed="false" data-f="reb">Rebotados</button>
+          <button class="chip" aria-pressed="false" data-f="antigua">Lista antigua</button>
+          <button class="chip" aria-pressed="false" data-f="">Todos</button>
+          <label class="vis" for="q">Buscar municipio</label>
+          <input class="buscar" id="q" type="search" placeholder="Buscar municipio o correo…" autocomplete="off">
         </div>
-      </div>
-    </section>
-
-    <div class="g2">
-      <section aria-labelledby="h-ritmo">
-        <h2 id="h-ritmo">Ritmo de envío</h2>
-        <p class="sub">El plan son 7 ayuntamientos nuevos por día laborable desde el 25 de noviembre.</p>
-        <div class="bars fijo" id="ritmo"><div class="sk">…</div></div>
-        <h3>Ayuntamientos que entran en la secuencia, por día laborable</h3>
-        <div id="entradas"><div class="sk">…</div></div>
-        <p class="nota" id="ritmo-nota"></p>
-      </section>
-      <section aria-labelledby="h-obj">
-        <h2 id="h-obj">Objetivos del plan</h2>
-        <p class="sub">Los umbrales que fijó el plan del 24/11 para decidir si se cambia algo. Con pocos envíos todavía no hay muestra.</p>
-        <table class="obj stack">
-          <thead><tr><th>Indicador</th><th>Objetivo</th><th>Ahora</th><th>Estado</th></tr></thead>
-          <tbody id="objetivos"><tr><td colspan="4" class="sk">…</td></tr></tbody>
-        </table>
+        <div class="tabla"><table id="tabla">
+          <thead><tr><th>Municipio</th><th>Secuencia</th><th>Estado</th><th>Correo 1</th><th>Abrió</th><th>Respondió</th><th>Negocio</th><th>Ficha</th></tr></thead>
+          <tbody><tr><td colspan="8" class="sk">…</td></tr></tbody>
+        </table></div>
       </section>
     </div>
 
-    <div class="g2">
-      <section aria-labelledby="h-resp">
-        <h2 id="h-resp">Respuestas</h2>
-        <p class="sub" id="resp-sub">Todas las respuestas reales de la campaña, leídas una a una.</p>
-        <div class="lista" id="respuestas"><div class="sk">…</div></div>
-      </section>
-      <section aria-labelledby="h-abren">
-        <h2 id="h-abren">Quién está abriendo</h2>
-        <p class="sub">Aperturas creíbles de los últimos 14 días. Quien abre varias veces y no contesta es a quien conviene llamar.</p>
-        <div class="lista" id="abren"><div class="sk">…</div></div>
-      </section>
-    </div>
-
-    <div class="g2">
-      <section aria-labelledby="h-neg">
-        <h2 id="h-neg">Negocios en HubSpot</h2>
-        <p class="sub">Pipeline «Mobiliario Urbano». HubSpot pasa un negocio a «Muestra interés» con cualquier respuesta, también con una baja: no es interés real.</p>
-        <div class="bars" id="negocios"><div class="sk">…</div></div>
-      </section>
-      <section aria-labelledby="h-salud">
-        <h2 id="h-salud">Salud del envío</h2>
-        <p class="sub">Lo que hace que un correo de Amaia llegue a la bandeja de entrada y no a spam.</p>
-        <div class="lista" id="salud"><div class="sk">…</div></div>
-      </section>
-    </div>
-
-    <section aria-labelledby="h-web">
-      <h2 id="h-web">La web: del banner al formulario</h2>
-      <p class="sub">Campaña aparte. El botón de la home lleva a la landing, que tiene dos versiones: la A enseña precios y la B no.</p>
-      <div class="tiles" id="tiles-web">
-        <div class="tile"><div class="k">Visitas a la landing</div><div class="v">—</div><div class="s"></div></div>
-        <div class="tile"><div class="k">Desde el banner</div><div class="v">—</div><div class="s"></div></div>
-        <div class="tile"><div class="k">Hoy</div><div class="v">—</div><div class="s"></div></div>
-        <div class="tile"><div class="k">Formularios</div><div class="v">—</div><div class="s"></div></div>
+    <!-- ================= WEB Y SISTEMA ================= -->
+    <div class="tab" id="t-sistema" role="tabpanel" aria-labelledby="b-sistema" hidden>
+      <div class="g2">
+        <section aria-labelledby="h-neg">
+          <h2 id="h-neg">Negocios en HubSpot</h2>
+          <p class="sub">Pipeline «Mobiliario Urbano». HubSpot pasa un negocio a «Muestra interés» con cualquier respuesta, también con una baja: no es interés real.</p>
+          <div class="bars" id="negocios"><div class="sk">…</div></div>
+        </section>
+        <section aria-labelledby="h-salud">
+          <h2 id="h-salud">Salud del envío</h2>
+          <p class="sub">Lo que hace que un correo de Amaia llegue a la bandeja de entrada y no a spam.</p>
+          <div class="lista" id="salud"><div class="sk">…</div></div>
+        </section>
       </div>
-      <p class="nota" id="web-nota"></p>
-      <div class="lista" id="leads" style="margin-top:12px" hidden></div>
-    </section>
-
-    <section aria-labelledby="h-tabla">
-      <h2 id="h-tabla">Ayuntamiento a ayuntamiento</h2>
-      <p class="sub">Todos los contactos de la campaña. Empieza por la secuencia nueva; cada fila abre la ficha en HubSpot.</p>
-      <div class="filtros" id="filtros">
-        <button class="chip" aria-pressed="true" data-f="nueva">Secuencia nueva</button>
-        <button class="chip" aria-pressed="false" data-f="cola">En cola</button>
-        <button class="chip" aria-pressed="false" data-f="abrio">Abrieron</button>
-        <button class="chip" aria-pressed="false" data-f="resp">Respondieron</button>
-        <button class="chip" aria-pressed="false" data-f="reb">Rebotados</button>
-        <button class="chip" aria-pressed="false" data-f="antigua">Lista antigua</button>
-        <button class="chip" aria-pressed="false" data-f="">Todos</button>
-        <label class="vis" for="q">Buscar municipio</label>
-        <input class="buscar" id="q" type="search" placeholder="Buscar municipio o correo…" autocomplete="off">
-      </div>
-      <div class="tabla"><table id="tabla">
-        <thead><tr><th>Municipio</th><th>Secuencia</th><th>Estado</th><th>Correo 1</th><th>Abrió</th><th>Respondió</th><th>Negocio</th><th>Ficha</th></tr></thead>
-        <tbody><tr><td colspan="8" class="sk">…</td></tr></tbody>
-      </table></div>
-    </section>
-
-    <details>
-      <summary>Cómo se mide cada cifra</summary>
-      <ul>
-        <li><b>Antes.</b> Todo lo enviado hasta el 24/11 a las 18:00 con la lista antigua. Sus cifras están cerradas y fijadas en el panel: 112 correos 1 enviados, 98 entregados y 14 rebotados (contadores de Apollo del 24/11 a las 18:51); 297 correos en total entre los cinco pasos; 46 contactos con alguna apertura creíble; 14 de los 31 que recibieron el correo 1 con píxel lo abrieron. Solo cambian sus respuestas, si llega alguna tardía.</li>
-        <li><b>Ahora.</b> La secuencia nueva: los contactos cuyo primer correo salió después del 24/11 a las 18:00, los que esperan en cola y los 7 contactos con nombre de la lista antigua que nunca habían recibido nada y entraron ese día. De esos 7 el panel no tiene la hora de envío: salieron entre el 27/11 y el 02/12.</li>
-        <li><b>Enviado.</b> Apollo registró el correo 1 en HubSpot. Comprobación en cada pasada: el contador del paso 1 de Apollo menos los 112 de antes. <span id="chk"></span></li>
-        <li><b>Abrió.</b> Alguna carga creíble del píxel propio después del envío. Se descartan las descargas automáticas de los 3 minutos siguientes al envío y las ráfagas internas. Quien lee con las imágenes bloqueadas no aparece: mide menos de lo real, no más. El píxel existe desde el 16/10.</li>
-        <li><b>Respondió.</b> Contacto con estado «respondido» o «reunión agendada» en HubSpot. El contador de respuestas de Apollo no se usa: cuenta de más.</li>
-        <li><b>Con interés.</b> Respuesta leída y clasificada a mano como interés, o reunión agendada. La etapa «Muestra interés» de HubSpot no cuenta.</li>
-        <li><b>Plan.</b> 7 ayuntamientos nuevos por día laborable desde el 25/11 y 3 seguimientos al día (plan del 24/11). Los festivos no se descuentan.</li>
-        <li><b>Salud del dominio.</b> 25 SPF + 25 DKIM propio (10 si firma Google) + 20 DMARC (10 si cubre menos del 100 %) + 20 rebotes bajo el 2 % desde el relanzamiento del 14/10 (10 bajo el 4 %) + 10 sin bloqueos de spam.</li>
-        <li><b>Fuentes.</b> Apollo: secuencia «OUTBOUND · Mobiliario Urbano — Ayuntamientos». HubSpot: contactos con <code>campana_apollo = mobiliario_urbano</code> y pipeline Mobiliario Urbano. Aperturas y visitas: receptor propio en Google Apps Script. DNS público del dominio. <span id="src-gen"></span></li>
-      </ul>
-    </details>
+      <section aria-labelledby="h-web">
+        <h2 id="h-web">La web: del banner al formulario</h2>
+        <p class="sub">Campaña aparte. El botón de la home lleva a la landing, que tiene dos versiones: la A enseña precios y la B no.</p>
+        <div class="tiles" id="tiles-web">
+          <div class="tile"><div class="k">Visitas a la landing</div><div class="v">—</div><div class="s"></div></div>
+          <div class="tile"><div class="k">Desde el banner</div><div class="v">—</div><div class="s"></div></div>
+          <div class="tile"><div class="k">Hoy</div><div class="v">—</div><div class="s"></div></div>
+          <div class="tile"><div class="k">Formularios</div><div class="v">—</div><div class="s"></div></div>
+        </div>
+        <p class="nota" id="web-nota"></p>
+        <div class="lista" id="leads" style="margin-top:12px" hidden></div>
+      </section>
+      <details open>
+        <summary>Cómo se mide cada cifra</summary>
+        <ul>
+          <li><b>Antes.</b> Todo lo enviado hasta el 24/11 a las 18:00 con la lista antigua. Sus cifras están cerradas y fijadas en el panel: 112 correos 1 enviados, 98 entregados y 14 rebotados (contadores de Apollo del 24/11 a las 18:51); 297 correos en total entre los cinco pasos; 46 contactos con alguna apertura creíble; 14 de los 31 que recibieron el correo 1 con píxel lo abrieron. Solo cambian sus respuestas, si llega alguna tardía.</li>
+          <li><b>Ahora.</b> La secuencia nueva: los contactos cuyo primer correo salió después del 24/11 a las 18:00, los que esperan en cola y los 7 contactos con nombre de la lista antigua que nunca habían recibido nada y entraron ese día.</li>
+          <li><b>Enviado.</b> Apollo registró el correo en HubSpot, con su hora. Comprobación en cada pasada: el contador del paso 1 de Apollo menos los 112 de antes. <span id="chk"></span></li>
+          <li><b>Abrió.</b> Alguna carga creíble del píxel propio después del envío. Se descartan las descargas automáticas de los 3 minutos siguientes al envío y las ráfagas internas. Quien lee con las imágenes bloqueadas no aparece: mide menos de lo real, no más. «Aperturas» son cargas; «momentos distintos», aperturas separadas por más de 30 minutos.</li>
+          <li><b>Respondió.</b> Contacto con estado «respondido» o «reunión agendada» en HubSpot. El contador de respuestas de Apollo no se usa: cuenta de más.</li>
+          <li><b>Con interés.</b> Respuesta leída y clasificada a mano como interés, o reunión agendada. La etapa «Muestra interés» de HubSpot no cuenta.</li>
+          <li><b>Plan.</b> 7 ayuntamientos nuevos por día laborable desde el 25/11 y 3 seguimientos al día, a los 7 días del correo 1 (plan del 24/11). Los festivos no se descuentan.</li>
+          <li><b>Salud del dominio.</b> 25 SPF + 25 DKIM propio (10 si firma Google) + 20 DMARC (10 si cubre menos del 100 %) + 20 rebotes bajo el 2 % desde el relanzamiento del 14/10 (10 bajo el 4 %) + 10 sin bloqueos de spam.</li>
+          <li><b>Fuentes.</b> Apollo: secuencia «OUTBOUND · Mobiliario Urbano — Ayuntamientos». HubSpot: contactos con <code>campana_apollo = mobiliario_urbano</code>, sus correos y el pipeline Mobiliario Urbano. Aperturas y visitas: receptor propio en Google Apps Script. DNS público del dominio. <span id="src-gen"></span></li>
+        </ul>
+      </details>
+    </div>
   </div>
 </main>
 
@@ -335,7 +444,7 @@ details b{font-weight:500;color:var(--fg)}
 // El puente (bridge/apollo_hubspot_bridge.py, fase PANEL) sustituye la línea siguiente por los datos reales.
 const D = /*DATOS*/null;
 
-/* ---------- lo que el panel fija a mano (ver «Cómo se mide») ---------- */
+/* ---------- lo que el panel fija a mano (ver «Cómo se mide» y panel/README.md) ---------- */
 const CORTE=new Date('2026-11-24T17:00:00Z');   // la secuencia nueva (v5) se aplicó en Apollo el 24/11 a las 18:00 de Madrid
 const PRIMER_DIA='2026-11-25';                  // primer día laborable completo de la secuencia nueva
 const NAVIDAD='2026-12-23';                     // lo que entre antes llega al cierre del presupuesto de 2027
@@ -344,8 +453,9 @@ const PLAN={nuevos:7,seguimientos:3,espera:7};
 const BASE={c1:112,c2:84};
 const ANTES={env:112,ent:98,reb:14,correos:297,abr:46,c1ent:31,c1abr:14};
 // Contactos con nombre de la lista antigua que nunca habían recibido un correo (les faltaba el
-// municipio en Apollo) y entraron en la secuencia nueva el 24/11. HubSpot no da su hora de envío.
-const NOMINALES=new Set(['rferre@calafell.org','etoledo@vilanova.cat','jtort@gava.cat','manuel.reyes@castelldefels.org','rpalomeque@palafrugell.net','susa.bonilla@calonge.cat','pbofill@guixols.cat']);
+// municipio en Apollo) y entraron en la secuencia nueva el 24/11, con la hora a la que salió su
+// correo 1 (leída en HubSpot el 02/12). Solo hace falta mientras el puente no mande `envios`.
+const HORA_C1={'etoledo@vilanova.cat':'2026-11-27T09:00:28Z','pbofill@guixols.cat':'2026-11-27T09:11:24Z','susa.bonilla@calonge.cat':'2026-11-30T09:02:02Z','rferre@calafell.org':'2026-12-01T09:02:57Z','manuel.reyes@castelldefels.org':'2026-12-01T09:13:45Z','jtort@gava.cat':'2026-12-02T09:07:16Z','rpalomeque@palafrugell.net':'2026-12-02T09:17:19Z'};
 // Qué dijo cada respuesta, leída a mano. Una respuesta que no esté aquí sale como «sin clasificar».
 const NOTAS={
   'ajuntament@salou.cat':{t:'proc',d:'El servicio de planeamiento remite a la sede electrónica y al perfil del contratante, donde salen las licitaciones.'},
@@ -355,11 +465,37 @@ const NOTAS={
   'sostenibilitat@almassora.es':{t:'deriv',d:'Sostenibilidad pide la baja y remite a Urbanismo y a la empresa municipal SMML.',s:'Escribir a urbanismo@almassora.es y a smml@almassora.es con la ficha técnica.'}
 };
 const TIPOS={int:['Interés','pos'],deriv:['Derivación','med'],proc:['Procedimiento','med'],pres:['Sin presupuesto','neg'],baja:['Baja','neg'],nuevo:['Sin clasificar','nv']};
+// Lo que sigue abierto en el proyecto y el panel no puede detectar solo. Revisado el 02/12.
+const PENDIENTES=[
+  ['Respuestas y contactos por atender',[
+    ['Amaia','Almassora: escribir a Urbanismo y a SMML.','Sostenibilidad remitió a urbanismo@almassora.es y a smml@almassora.es el 25/11. Es la única respuesta que señala quién lo lleva.'],
+    ['Amaia','Calvià: correo a mano sobre el presupuesto de 2027.','El jefe de playas contestó «no tenemos presupuesto» el 09/11. El plan del 24/11 lo dejó escrito.'],
+    ['Amaia','Correo a mano al técnico de Medio Ambiente al que Apollo nunca escribió.','También previsto y escrito en el plan del 24/11.'],
+    ['Amaia','Llamar a las 11 personas identificadas que no publican correo.','Concejales con nombre y delegación; la centralita los pasa (plan del 24/11).'],
+    ['Equipo','Buscar otra dirección para los 16 contactos rebotados.','15 de la lista antigua y Calonge i Sant Antoni, de la nueva.']
+  ]],
+  ['HubSpot',[
+    ['Equipo','Corregir los 3 negocios en «Muestra interés».','Salou, Alcúdia y Almassora están ahí por haber contestado: son dos bajas y una derivación. Falta también anotar la baja de sostenibilitat@almassora.es.'],
+    ['Decisión','Qué hacer con los 89 negocios descartados al recortar la secuencia.','Del 21 al 24/11 el puente los pasó a «Descartado» al terminar la secuencia corta. Varios habían abierto (Pollença, Telde, Muro, Vinaròs, Dénia, Benissa) y alguno recibió un solo correo. La propuesta: devolverlos a «Información enviada» y que el puente no descarte a quien abrió.']
+  ]],
+  ['Sistema',[
+    ['Equipo','Publicar la versión nueva del receptor en Apps Script.','Falta la de tracking/aperturas.gs con doPost: sin ella el puente no puede guardar el panel en el receptor.'],
+    ['Agente','Comprobar el saludo del correo 1 a una persona.','Ya han salido los primeros a contactos con nombre; falta leer uno enviado para ver que «Hola Nombre,» sale bien.'],
+    ['Decisión','La espera del seguimiento: 7 días naturales o laborables.','Los primeros seguimientos tocan el 02/12. Si Apollo cuenta laborables, salen dos días más tarde.'],
+    ['Amaia','Decidir si se mantiene el reparto de 7 nuevos y 3 seguimientos.','Con tres semanas de datos, según el plan.']
+  ]],
+  ['Mejoras propuestas, por decidir',[
+    ['Decisión','Respuesta en el día, en automático.','Que el puente clasifique cada respuesta y el agente deje el borrador a Amaia ese mismo día; las derivaciones entrarían solas como contactos nuevos.'],
+    ['Decisión','Mejores señales en la lista.','Municipios con un contrato menor de mobiliario urbano en los últimos 18 meses, y puertos pesqueros («las redes de vuestra propia flota»).'],
+    ['Decisión','Una oferta que esquive el «no hay presupuesto».','Un piloto pequeño por contrato menor, o mobiliario financiado por una marca.'],
+    ['Decisión','La web no convierte.','La landing tiene visitas desde el banner y ningún formulario desde el 15/09.']
+  ]]
+];
 
 const ETAPAS={'5948376264':'Información enviada','5948376265':'Muestra interés','5948376266':'Propuesta enviada','5948376267':'Reunión agendada','5948376268':'Negociación','5948376269':'Ganado','5948376270':'Descartado'};
 const ORDEN_ETAPAS=['5948376264','5948376265','5948376266','5948376267','5948376268','5948376269','5948376270'];
 const AVANZADAS=['5948376266','5948376267','5948376268','5948376269'];
-const TZ='Europe/Madrid', DIA=864e5;
+const TZ='Europe/Madrid', DIA=864e5, MIN=6e4;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fecha=v=>{ if(!v) return null; const d=new Date(/^\d+$/.test(String(v))?Number(v):v); return isNaN(d)?null:d; };
@@ -367,16 +503,36 @@ const fH=v=>{ const d=fecha(v); return d?d.toLocaleTimeString('es-ES',{hour:'2-d
 const dk=d=>d.toLocaleDateString('sv-SE',{timeZone:TZ});                 // AAAA-MM-DD en hora de Madrid
 const dm=k=>k.slice(8,10)+'/'+k.slice(5,7);
 const fD=v=>{ const d=fecha(v); return d?dm(dk(d)):'—'; };
+const mdd=d=>{ const [h,m]=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:TZ}).split(':').map(Number); return (h%24)*60+m; };
+const hm=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 const dec=(x,n=1)=>x.toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n});
 const pc=(a,b)=>{ if(!b) return '—'; const v=100*a/b; return (v<20&&v%1?dec(v,1):String(Math.round(v)))+'%'; };
 const pl=(n,uno,varios)=>`${n} ${n===1?uno:varios}`;
+const dur=ms=>{ const m=Math.max(1,Math.round(ms/MIN)); if(m<60) return `${m} min`; const h=Math.round(m/60); return h<48?`${h} h`:`${Math.round(h/24)} días`; };
 const sig=k=>{ const x=new Date(k+'T12:00:00Z'); x.setUTCDate(x.getUTCDate()+1); return x.toISOString().slice(0,10); };
 const esLab=k=>{ const w=new Date(k+'T12:00:00Z').getUTCDay(); return w>=1&&w<=5; };
 const laborables=(a,b)=>{ const o=[]; for(let k=a;k<=b;k=sig(k)) if(esLab(k)) o.push(k); return o; };
-const sumaLab=(k,n)=>{ let x=k; while(n>0){ x=sig(x); if(esLab(x)) n--; } return x; };
+const mediana=xs=>{ const s=xs.slice().sort((a,b)=>a-b); return s.length?(s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2):null; };
+const lista=xs=>xs.length>1?xs.slice(0,-1).join(', ')+' y '+xs[xs.length-1]:(xs[0]||'');
+
+/* ---------- pestañas ---------- */
+const TABS=['resumen','hoy','seguimiento','ayuntamientos','sistema'];
+function ver(t){
+  if(!TABS.includes(t)) t='resumen';
+  TABS.forEach(x=>{ $('#t-'+x).hidden=x!==t; const b=$('#b-'+x); b.setAttribute('aria-selected',String(x===t)); b.tabIndex=x===t?0:-1; });
+  $('#kpis').hidden=t!=='resumen';
+  const nav=document.querySelector('.tabs'); if(window.scrollY>nav.offsetTop) window.scrollTo(0,nav.offsetTop);
+  const b=$('#b-'+t), caja=$('#tabs'); if(b.offsetLeft<caja.scrollLeft||b.offsetLeft+b.offsetWidth>caja.scrollLeft+caja.clientWidth) caja.scrollLeft=Math.max(0,b.offsetLeft-16);
+}
+function ir(t){ ver(t); try{ if(location.hash.slice(1)!==t) history.replaceState(null,'','#'+t); }catch(e){} }
+$('#tabs').addEventListener('click',e=>{ const b=e.target.closest('button[data-t]'); if(b) ir(b.dataset.t); });
+$('#tabs').addEventListener('keydown',e=>{ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return; const i=TABS.indexOf(document.activeElement.dataset.t); if(i<0) return; const t=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length]; ir(t); $('#b-'+t).focus(); });
+$('#ir-hoy').addEventListener('click',()=>ir('hoy'));
+window.addEventListener('hashchange',()=>ver(location.hash.slice(1)));
+ver(location.hash.slice(1));
 
 if(!D){
-  $('#acciones').innerHTML='<div class="acc"><span class="q">Panel</span><span><b>Esta copia del panel no lleva datos.</b> La genera el puente Apollo ↔ HubSpot en cada pasada; hay que publicar la versión generada, no la plantilla.</span></div>';
+  $('#puntos').innerHTML='<div class="acc" style="grid-column:1/-1"><span class="q">Panel</span><span><b>Esta copia del panel no lleva datos.</b> La genera el puente Apollo ↔ HubSpot en cada pasada; hay que publicar la versión generada, no la plantilla.</span></div>';
   return;
 }
 
@@ -393,29 +549,32 @@ function barras(el,rows,max){
   const m=max||Math.max(1,...rows.map(r=>r.n));
   el.innerHTML=rows.map(r=>`<div class="bar ${r.cls||''}" title="${esc(r.lab)}: ${r.n}"><span class="lab">${esc(r.lab)}</span><div class="trk" role="img" aria-label="${esc(r.lab)}: ${r.n}"><div class="fil" style="width:${Math.min(100,Math.max(r.n?1.5:0,100*r.n/m))}%"></div></div><span class="n">${r.n}${r.s?`<small>${esc(r.s)}</small>`:''}</span></div>`).join('')||'<div class="sk">Sin datos todavía.</div>';
 }
+const tile=(sel,i,v,s)=>{ const t=$(sel).children[i]; t.querySelector('.v').textContent=v; t.querySelector('.s').textContent=s; };
 
-/* ---------- contactos: a qué secuencia pertenece cada uno ---------- */
+/* ---------- contactos: a qué secuencia pertenece cada uno y qué se le ha enviado ---------- */
 const apPor={};
 AP.forEach(a=>{ const e=(a.email||'').toLowerCase(), d=fecha(a.fecha); if(e&&d) (apPor[e]=apPor[e]||[]).push({d,paso:String(a.paso||'?')}); });
+const momentos=xs=>{ let n=0, ult=null; xs.forEach(a=>{ if(!ult||a.d-ult>30*MIN) n++; ult=a.d; }); return n; };
 const C=(H.contactos||[]).map(c=>{
   const e=(c.email||'').toLowerCase(), insc=fecha(c.insc), p='primer' in c?fecha(c.primer):null;
-  const enCurso=c.estado==='enviado'||c.estado==='abierto', nominal=NOMINALES.has(e);
-  let fase='antigua', c1=null, env=false, cola=false;
-  if('primer' in c){
-    if(p){ c1=p; env=true; fase=p>=CORTE?'nueva':'antigua'; }
-    else if((insc&&insc>=CORTE)||enCurso){ fase='nueva'; cola=enCurso; }
-  } else if(nominal){ fase='nueva'; env=true; }
-  else env=!!c.estado&&!enCurso;      // lista de septiembre: «enviado» sin más es que Apollo nunca llegó a enviar
+  const enCurso=c.estado==='enviado'||c.estado==='abierto';
+  // `envios` lo manda el puente desde diciembre: todas las horas de envío a ese contacto desde el relanzamiento.
+  const todos=Array.isArray(c.envios)?c.envios.map(fecha).filter(Boolean).sort((a,b)=>a-b):null;
+  let fase='antigua', cola=false;
+  if('primer' in c){ if(p) fase=p>=CORTE?'nueva':'antigua'; else if((insc&&insc>=CORTE)||enCurso){ fase='nueva'; cola=enCurso; } }
+  else if(HORA_C1[e]||(todos&&todos.length&&todos[0]>=CORTE)) fase='nueva';
+  const ev=fase!=='nueva'?[]:(todos?todos.filter(d=>d>=CORTE):[p||fecha(HORA_C1[e])].filter(d=>d&&d>=CORTE));
+  const c1=ev[0]||null, seg=ev[1]||null;
   const aps=(apPor[e]||[]).slice().sort((a,b)=>a.d-b.d);
-  const apsN=fase==='nueva'?aps.filter(x=>x.d>=CORTE):[];
+  const apsN=c1?aps.filter(x=>x.d>=c1):[];
   const r=fecha(c.resp), respondio=c.estado==='respondido'||c.estado==='reunion_agendada';
-  return {id:c.id,mun:c.mun||'(sin municipio)',who:c.who||'',e,estado:c.estado||'',insc,c1,env,cola,fase,nominal,aps,apsN,r,respondio,nota:NOTAS[e]||null};
+  return {id:c.id,mun:c.mun||'(sin municipio)',who:c.who||'',e,estado:c.estado||'',insc,c1,seg,env:!!c1,cola:cola&&!c1,fase,nominal:fase==='nueva'&&!('primer' in c),aps,apsN,mom:momentos(apsN),r,respondio,nota:NOTAS[e]||null};
 });
 const interes=c=>c.estado==='reunion_agendada'||(c.nota&&c.nota.t==='int');
 const NV=C.filter(c=>c.fase==='nueva');
-const nEnv=NV.filter(c=>c.env), nReb=nEnv.filter(c=>c.estado==='rebotado'), nEnt=nEnv.length-nReb.length;
+const nEnv=NV.filter(c=>c.env), nReb=nEnv.filter(c=>c.estado==='rebotado'), nEntL=nEnv.filter(c=>c.estado!=='rebotado'), nEnt=nEntL.length;
 const nCola=NV.filter(c=>c.cola).sort((a,b)=>(a.insc||0)-(b.insc||0));
-const nAbr=nEnv.filter(c=>c.estado!=='rebotado'&&c.apsN.length);
+const nAbr=nEntL.filter(c=>c.apsN.length);
 const nResp=NV.filter(c=>c.respondio&&(!c.r||c.r>=CORTE));
 const nInt=nResp.filter(interes);
 const RESP=C.filter(c=>c.respondio).sort((a,b)=>(b.r||0)-(a.r||0));
@@ -425,9 +584,13 @@ const avanz=N.filter(d=>AVANZADAS.includes(d.etapa)).length;
 const dosPasos=steps.length===2;
 const apC1=dosPasos?(+paso(1).delivered||0)+(+paso(1).bounced||0)-BASE.c1:null;
 const apSeg=dosPasos?(+paso(2).delivered||0)+(+paso(2).bounced||0)-BASE.c2:null;
+const nSeg=Math.max(nEnv.filter(c=>c.seg).length,apSeg||0);
 const diasLab=Math.max(1,laborables(PRIMER_DIA,hoyK).length);
 const planHoy=PLAN.nuevos*diasLab, ritmo=nEnv.length/diasLab;
 const muestra=nEnt<30;
+const sinResp=nAbr.filter(c=>!c.respondio).sort((a,b)=>(b.mom-a.mom)||(b.apsN.length-a.apsN.length));
+const calientes=sinResp.filter(c=>c.mom>=2||c.apsN.length>=3);
+const veces=c=>`${pl(c.apsN.length,'apertura','aperturas')}${c.mom>1?` en ${c.mom} momentos distintos`:''}`;
 
 /* ---------- cabecera ---------- */
 (function(){
@@ -448,8 +611,17 @@ const muestra=nEnt<30;
   pon(5,avanz,'negocios en propuesta, reunión, negociación o ganados');
 })();
 
-/* ---------- antes y ahora ---------- */
+/* ================= RESUMEN ================= */
 (function(){
+  const st=(c,t)=>`<span class="st ${c}">${t}</span>`;
+  const abrP=nEnt?nAbr.length/nEnt:0, vuelven=nAbr.filter(c=>c.mom>=2).length;
+  const p=[
+    ['Envíos',ritmo>=0.85*PLAN.nuevos?st('ok','Al ritmo'):st('act','Por debajo del plan'),`Han salido ${nEnv.length} de los ${planHoy} correos 1 previstos: ${dec(ritmo)} al día y el plan son ${PLAN.nuevos}.`+(nCola.length?` ${pl(nCola.length,'ayuntamiento inscrito espera','ayuntamientos inscritos esperan')} el suyo.`:'')],
+    ['Aperturas',nEnt<20?st('','Poca muestra'):(abrP<0.30?st('act','Bajas'):st('ok','Bien')),`Ha abierto el ${pc(nAbr.length,nEnt)} de los entregados (${nAbr.length} de ${nEnt}); antes, el ${pc(ANTES.c1abr,ANTES.c1ent)} en el correo 1.`+(vuelven?` ${vuelven===1?'Uno ha vuelto':`${vuelven} han vuelto`} a abrirlo en otro momento y no ${vuelven===1?'ha':'han'} contestado.`:'')],
+    ['Respuestas',nInt.length?st('ok','Con interés'):(nResp.length?st('','Sin interés'):(nEnv.length<60?st('','Poca muestra'):st('act','Sin respuesta'))),(nResp.length?`${pl(nResp.length,'respuesta','respuestas')} a la secuencia nueva, ${nInt.length} con interés.`:'Nadie ha contestado todavía a la secuencia nueva.')+` En toda la campaña van ${pl(RESP.length,'respuesta','respuestas')} y ${RESP.filter(interes).length} con interés.`]
+  ];
+  $('#puntos').innerHTML=p.map(x=>`<div class="punto"><h3>${x[0]} ${x[1]}</h3><p>${x[2]}</p></div>`).join('');
+
   $('#cmp-ritmo').innerHTML=`10 al día: 7 nuevos y 3 seguimientos.<small>En la práctica, ${dec(ritmo)} correos 1 al día desde el 25/11.</small>`;
   const fila=(nom,cls,a,b)=>`<div class="par-r" title="${nom}: ${a} de ${b}"><span class="nom">${nom}</span><div class="trk" role="img" aria-label="${nom}: ${pc(a,b)}, ${a} de ${b}"><div class="fil ${cls}" style="width:${b?Math.max(a?1.5:0,100*a/b):0}%"></div></div><span class="val">${pc(a,b)}<small>${a} de ${b}</small></span></div>`;
   const par=(t,de,ah,an)=>`<div class="par"><div class="par-t">${t}<small>${de}</small></div>${fila('Ahora','ah',ah[0],ah[1])}${fila('Antes','an',an[0],an[1])}</div>`;
@@ -458,30 +630,12 @@ const muestra=nEnt<30;
     +par('Responden','de los entregados',[nResp.length,nEnt],[aResp.length,ANTES.ent])
     +par('Responden con interés','de los entregados',[nInt.length,nEnt],[aInt.length,ANTES.ent]);
   $('#pares-nota').textContent=`Antes: ${ANTES.env} contactos y ${ANTES.correos} correos en diez semanas, hasta cinco por contacto; contando todos, abrió alguno el ${pc(ANTES.abr,ANTES.ent)} (${ANTES.abr} de ${ANTES.ent}). Ahora: ${pl(nEnv.length,'contacto','contactos')} y un solo correo cada uno de momento.`+(muestra?' Es poca muestra para comparar: el plan decide con unos 100 enviados.':'');
-})();
 
-/* ---------- ritmo ---------- */
-(function(){
   barras($('#ritmo'),[{lab:'Plan a hoy',n:planHoy,cls:'pl',s:`${PLAN.nuevos} al día`},{lab:'Inscritos',n:nEnv.length+nCola.length,s:'en la secuencia'},{lab:'Correos 1 enviados',n:nEnv.length,cls:'hi',s:`${dec(ritmo)} al día`}],Math.max(planHoy,nEnv.length+nCola.length,1));
-  const dias=laborables('2026-11-24',hoyK).slice(-14), m={};
-  NV.forEach(c=>{ const k=c.nominal?'2026-11-24':(c.insc?dk(c.insc):null); if(k) m[k]=(m[k]||0)+1; });
-  const vals=dias.map(k=>m[k]||0), max=Math.max(PLAN.nuevos,...vals), alto=118;
-  $('#entradas').innerHTML=`<div class="dias" role="img" aria-label="Ayuntamientos que entran en la secuencia por día laborable; el plan son ${PLAN.nuevos}">`
-    +`<div class="plan" style="bottom:${Math.round(alto*PLAN.nuevos/max)}px"><span>plan: ${PLAN.nuevos}</span></div>`
-    +dias.map((k,i)=>`<div class="dia" title="${dm(k)}: ${vals[i]}"><span class="n${vals[i]?'':' cero'}">${vals[i]}</span><span class="b" style="height:${Math.round(alto*vals[i]/max)}px"></span></div>`).join('')+'</div>'
-    +`<div class="dias-x">${dias.map(k=>`<span>${dm(k)}</span>`).join('')}</div>`;
-  const notas=[];
-  if(m['2026-11-24']&&dias.includes('2026-11-24')) notas.push(`El 24/11 entraron los 7 contactos con nombre de la lista antigua y los primeros de la lista nueva.`);
-  const conHora=nEnv.filter(c=>c.c1).sort((a,b)=>a.c1-b.c1);
-  if(apSeg!=null) notas.push(apSeg>0?`Seguimientos enviados: ${apSeg}.`:`Seguimientos enviados: 0.${conHora.length?` Los primeros tocan el ${fD(new Date(conHora[0].c1.getTime()+PLAN.espera*DIA))}, a los ${PLAN.espera} días del correo 1.`:''}`);
-  if(hoyK<NAVIDAD){ const q=laborables(sig(hoyK),NAVIDAD).length; notas.push(`Hasta el 23/12 quedan ${pl(q,'día laborable','días laborables')}: a ${PLAN.nuevos} al día caben ${PLAN.nuevos*q} ayuntamientos más; al ritmo actual, ${Math.round(ritmo*q)}.`); }
-  $('#ritmo-nota').textContent=notas.join(' ');
-})();
+  if(hoyK<NAVIDAD){ const q=laborables(sig(hoyK),NAVIDAD).length; $('#ritmo-nota').textContent=`El presupuesto municipal de 2027 se cierra entre diciembre y febrero: lo que salga antes de Navidad llega a tiempo. Hasta el 23/12 quedan ${pl(q,'día laborable','días laborables')}: a ${PLAN.nuevos} al día caben ${PLAN.nuevos*q} ayuntamientos más; al ritmo actual, ${Math.round(ritmo*q)}.`; }
 
-/* ---------- objetivos del plan ---------- */
-(function(){
-  const st=(c,t)=>`<span class="st ${c}">${t}</span>`, falta=(n,min,que)=>st('',`Sin muestra`)+`<small>${n} de ${min} ${que}</small>`;
-  const rebP=nEnv.length?nReb.length/nEnv.length:0, abrP=nEnt?nAbr.length/nEnt:0, resP=nEnt?nResp.length/nEnt:0;
+  const falta=(n,min,que)=>st('','Sin muestra')+`<small>${n} de ${min} ${que}</small>`;
+  const rebP=nEnv.length?nReb.length/nEnv.length:0, resP=nEnt?nResp.length/nEnt:0;
   const conNombre=nResp.filter(c=>c.nota&&(c.nota.t==='deriv'||c.nota.t==='int')).length;
   const filas=[
     ['Ritmo de entrada',`${PLAN.nuevos} nuevos al día`,`${dec(ritmo)} al día`,ritmo>=0.85*PLAN.nuevos?st('ok','Bien'):st('act','Actuar')],
@@ -493,32 +647,89 @@ const muestra=nEnt<30;
   $('#objetivos').innerHTML=filas.map(f=>`<tr><td>${f[0]}</td><td data-l="Objetivo">${f[1]}</td><td data-l="Ahora">${f[2]}</td><td>${f[3]}</td></tr>`).join('');
 })();
 
-/* ---------- respuestas ---------- */
+/* ================= SEGUIMIENTO ================= */
+const porDia={}; nEnv.forEach(c=>{ const k=dk(c.c1); porDia[k]=(porDia[k]||0)+1; });
+const diasEnvio=Object.keys(porDia).sort();
 (function(){
-  const ult=RESP[0]&&RESP[0].r, dias=ult?Math.floor((generado-ult)/DIA):null;
-  $('#resp-sub').textContent=RESP.length?`${pl(RESP.length,'respuesta real','respuestas reales')} en toda la campaña, ${RESP.filter(interes).length} con interés. La última, el ${fD(ult)}${dias!=null?` (hace ${pl(dias,'día','días')})`:''}. A la secuencia nueva: ${nResp.length}.`:'Todavía no ha contestado nadie.';
+  const orden=nEnv.slice().sort((a,b)=>b.c1-a.c1), ult=orden[0];
+  // cifras
+  tile('#tiles-seg',0,nEnv.length,diasEnvio.length?`en ${pl(diasEnvio.length,'día de envío','días de envío')}, desde el ${dm(diasEnvio[0])}`:'todavía ninguno');
+  const pendSeg=nEntL.filter(c=>!c.respondio&&!c.seg).map(c=>({c,toca:new Date(c.c1.getTime()+PLAN.espera*DIA)})).sort((a,b)=>a.toca-b.toca);
+  const vencidos=pendSeg.filter(x=>x.toca<=generado);
+  tile('#tiles-seg',1,nSeg,pendSeg.length?(vencidos.length?`${vencidos.length===1?'ya toca 1':`ya tocan ${vencidos.length}`}, desde el ${fD(vencidos[0].toca)}`:`el primero toca el ${fD(pendSeg[0].toca)} a las ${fH(pendSeg[0].toca)}`):'a los 7 días del correo 1');
+  tile('#tiles-seg',2,ult?fD(ult.c1):'—',ult?`a las ${fH(ult.c1)}, a ${ult.mun}${ult.who?` (${ult.who})`:''}`:'');
+  const esperaDe=c=>c.insc?laborables(sig(dk(c.insc)),hoyK).length:0, maxE=nCola.reduce((m,c)=>Math.max(m,esperaDe(c)),0);
+  tile('#tiles-seg',3,nCola.length?pl(maxE,'día','días'):'0 días',nCola.length?`laborables lleva esperando el más antiguo de la cola (${nCola[0].mun}, desde el ${fD(nCola[0].insc)}) · ${nCola.length} en cola`:'nadie espera su primer correo');
+
+  // cada cuánto sale un correo
+  const frases=[];
+  if(diasEnvio.length){
+    const u=diasEnvio.slice(-3), ns=u.map(k=>porDia[k]), hs=nEnv.filter(c=>u.includes(dk(c.c1))).map(c=>c.c1).sort((a,b)=>a-b);
+    const huecos=[]; hs.forEach((d,i)=>{ if(i&&dk(d)===dk(hs[i-1])) huecos.push((d-hs[i-1])/MIN); });
+    const mn=Math.min(...ns), mx=Math.max(...ns), mh=mediana(huecos);
+    frases.push(`En ${u.length===1?'el último día de envío':`los ${u.length} últimos días de envío`} Apollo ha mandado ${mn===mx?mn:`entre ${mn} y ${mx}`} ${mx===1?'correo 1':'correos 1'} al día, entre las ${hm(Math.min(...hs.map(mdd)))} y las ${hm(Math.max(...hs.map(mdd)))}`+(mh!=null?`, con unos ${Math.round(mh)} minutos entre uno y otro.`:'.'));
+    const hasta=mdd(generado)>=19*60?hoyK:dk(new Date(generado.getTime()-DIA));
+    const sin=laborables(PRIMER_DIA,hasta).filter(k=>!porDia[k]);
+    if(sin.length) frases.push(`${sin.length===1?'Un día laborable':`${sin.length} días laborables`} sin ningún envío: ${lista(sin.slice(-6).map(dm))}.`);
+    if(nCola.length) frases.push(`A este ritmo, los ${nCola.length} que esperan tardan ${pl(Math.ceil(nCola.length/Math.max(mn,1)),'día laborable','días laborables')} en recibir su correo; a ${PLAN.nuevos} al día, ${pl(Math.ceil(nCola.length/PLAN.nuevos),'día','días')}.`);
+  }
+  $('#env-sub').textContent=frases.join(' ')||'Todavía no ha salido ningún correo de la secuencia nueva.';
+
+  // entran y salen, día a día
+  const dias=laborables('2026-11-24',hoyK).slice(-12), ent={};
+  NV.forEach(c=>{ const k=c.nominal?'2026-11-24':(c.insc?dk(c.insc):null); if(k) ent[k]=(ent[k]||0)+1; });
+  const max=Math.max(PLAN.nuevos,...dias.map(k=>Math.max(ent[k]||0,porDia[k]||0))), alto=116;
+  const col=(v,cls,que)=>`<span class="col" title="${que}: ${v}"><span class="n${v?'':' cero'}">${v}</span><span class="b ${cls}" style="height:${Math.round(alto*v/max)}px"></span></span>`;
+  $('#entradas').innerHTML=`<div class="dias" role="img" aria-label="Por día laborable, ayuntamientos que entran en la secuencia y correos 1 que salen; el plan son ${PLAN.nuevos}">`
+    +`<div class="plan" style="bottom:${Math.round(alto*PLAN.nuevos/max)}px"><span>plan: ${PLAN.nuevos}</span></div>`
+    +dias.map(k=>`<div class="dia">${col(ent[k]||0,'',dm(k)+', entran')}${col(porDia[k]||0,'sale',dm(k)+', salen')}</div>`).join('')+'</div>'
+    +`<div class="dias-x">${dias.map(k=>`<span>${dm(k)}</span>`).join('')}</div>`;
+  $('#dias-nota').textContent=`Han entrado ${nEnv.length+nCola.length} y han salido ${nEnv.length}: la diferencia es la cola.`+(dias.includes('2026-11-24')?' El 24/11 entraron los 7 contactos con nombre de la lista antigua y los primeros de la lista nueva.':'');
+
+  // qué pasa después del envío
+  const mismoDia=nAbr.filter(c=>dk(c.apsN[0].d)===dk(c.c1)).length, dos=nAbr.filter(c=>c.mom>=2).length;
+  barras($('#embudo'),[{lab:'Entregados',n:nEnt,cls:'pl'},{lab:'Abrieron',n:nAbr.length,cls:'hi',s:pc(nAbr.length,nEnt)},{lab:'El mismo día del envío',n:mismoDia,cls:'hi',s:pc(mismoDia,nEnt)},{lab:'En dos o más momentos',n:dos,cls:'hi',s:pc(dos,nEnt)},{lab:'Respondieron',n:nResp.length,s:pc(nResp.length,nEnt)}],Math.max(nEnt,1));
+  const demoras=nAbr.map(c=>c.apsN[0].d-c.c1).sort((a,b)=>a-b);
+  $('#emb-nota').textContent=(demoras.length?`La primera apertura llega entre ${dur(demoras[0])} y ${dur(demoras[demoras.length-1])} después del envío (mediana, ${dur(mediana(demoras))}). `:'Todavía no ha abierto nadie. ')+`Antes pasaba lo mismo a mayor escala: abrió algún correo el ${pc(ANTES.abr,ANTES.ent)} y contestó el ${pc(aResp.length,ANTES.ent)}. El correo se abre; lo que falta es la respuesta.`;
+
+  // cada envío
+  $('#envios tbody').innerHTML=orden.map(c=>{ const reb=c.estado==='rebotado', a=c.apsN, x=pendSeg.find(y=>y.c===c);
+    return `<tr><td>${fD(c.c1)} · ${fH(c.c1)}</td><td class="mun">${esc(c.mun)}<span class="who">${esc(c.who||c.e)}</span></td>`
+      +`<td>${reb?'<span class="pill neg">Rebotado</span>':'<span class="pill pos">Entregado</span>'}</td>`
+      +`<td>${a.length?`${fD(a[0].d)} · ${fH(a[0].d)}<small>${dur(a[0].d-c.c1)} después</small>`:(reb?'—':'<span class="muted">sin abrir</span>')}</td>`
+      +`<td>${a.length?`${a.length}${c.mom>1?`<small>en ${c.mom} momentos · última ${fD(a[a.length-1].d)} ${fH(a[a.length-1].d)}</small>`:''}`:'—'}</td>`
+      +`<td>${c.seg?`enviado el ${fD(c.seg)}`:(x?`${x.toca<=generado?'tocaba':'toca'} el ${fD(x.toca)}`:'—')}</td>`
+      +`<td>${c.respondio?fD(c.r):(reb?'—':'<span class="muted">sin respuesta</span>')}</td></tr>`; }).join('')||'<tr><td colspan="7" class="muted">Todavía no ha salido ningún correo.</td></tr>';
+
+  // abren y no contestan
+  $('#llamar').innerHTML=sinResp.map(c=>{ const a=c.apsN, dias=Math.floor((generado-c.c1)/DIA);
+    return `<div class="it"><span class="m">${esc(c.mun)}${calientes.includes(c)?'<span class="pill tel">Llamar</span>':''}<small>${esc(c.who?c.who+' · '+c.e:c.e)}</small></span><span class="r">última ${fD(a[a.length-1].d)} · ${fH(a[a.length-1].d)}</span>`
+      +`<p><b>${veces(c)}</b>. Correo 1 enviado el ${fD(c.c1)} a las ${fH(c.c1)}; lo abrió ${dur(a[0].d-c.c1)} después. ${dias?`${pl(dias,'día','días')} sin respuesta.`:'Enviado hoy.'}</p></div>`; }).join('')||'<div class="sk" style="padding:10px 0">Nadie ha abierto todavía sin contestar.</div>';
+
+  // seguimientos que tocan
+  $('#proximos').innerHTML=pendSeg.slice(0,9).map(x=>`<div class="fila"><span class="q">${esc(x.c.mun)}<small>${esc(x.c.who||x.c.e)}</small></span><span class="d">${x.c.apsN.length?`abrió · ${pl(x.c.apsN.length,'apertura','aperturas')}`:'sin abrir'}</span><span class="d">${x.toca<=generado?'tocaba':'toca'} el ${fD(x.toca)}</span></div>`).join('')||'<div class="sk" style="padding:10px 0">Ningún seguimiento pendiente.</div>';
+
+  // respuestas
+  const u=RESP[0]&&RESP[0].r, dd=u?Math.floor((generado-u)/DIA):null;
+  $('#resp-sub').textContent=RESP.length?`${pl(RESP.length,'respuesta real','respuestas reales')} en toda la campaña, ${RESP.filter(interes).length} con interés. La última, el ${fD(u)}${dd!=null?` (hace ${pl(dd,'día','días')})`:''}. A la secuencia nueva: ${nResp.length}.`:'Todavía no ha contestado nadie.';
   $('#respuestas').innerHTML=RESP.map(c=>{ const t=TIPOS[interes(c)?'int':(c.nota?c.nota.t:'nuevo')];
     return `<div class="rsp"><span class="f">${fD(c.r)}</span><span class="m">${esc(c.mun)}<span class="pill ${t[1]}">${t[0]}</span><small>${esc(c.who||c.e)} · ${nResp.includes(c)?'secuencia nueva':'lista antigua'}</small></span>`
       +`<p>${c.nota?esc(c.nota.d):`Respuesta sin clasificar: léela en <a href="https://app.hubspot.com/contacts/26243090/record/0-1/${esc(c.id)}" target="_blank" rel="noopener">HubSpot ↗</a> y contesta hoy.`}</p>`
       +(c.nota&&c.nota.s?`<p class="sig">Siguiente paso: ${esc(c.nota.s)}</p>`:'')+'</div>'; }).join('')||'<div class="sk" style="padding:10px 0">Ninguna respuesta todavía.</div>';
-})();
 
-/* ---------- quién está abriendo ---------- */
-const calientes=nAbr.filter(c=>!c.respondio&&c.apsN.length>=3).sort((a,b)=>b.apsN.length-a.apsN.length);
-(function(){
+  // la lista antigua sigue abriendo
   const desde=generado.getTime()-14*DIA;
-  const filas=C.map(c=>{ const x=c.aps.filter(a=>a.d>=desde); return x.length?{c,n:x.length,ult:x[x.length-1].d,pasos:[...new Set(x.map(a=>a.paso))].sort()}:null; }).filter(Boolean).sort((a,b)=>b.ult-a.ult).slice(0,9);
-  const cuales=p=>p.length>1?`correos ${p.slice(0,-1).join(', ')} y ${p[p.length-1]}`:`correo ${p[0]}`;
-  $('#abren').innerHTML=filas.map(f=>`<div class="abre"><span class="q" title="${esc(f.c.e)}">${esc(f.c.mun)}<small>${esc(f.c.who||f.c.e)}</small></span><span class="d">${f.c.fase==='nueva'?'<span class="pill nv">Nueva</span>':'antigua'}</span><span class="d">${esc(cuales(f.pasos))} · ${pl(f.n,'vez','veces')}</span><span class="d">${fD(f.ult)} ${fH(f.ult)}</span></div>`).join('')||'<div class="sk" style="padding:10px 0">Ninguna apertura creíble en los últimos 14 días.</div>';
+  const cuales=p=>p.length>1?`correos ${lista(p)}`:`correo ${p[0]}`;
+  $('#viejos').innerHTML=C.filter(c=>c.fase==='antigua'&&!c.respondio&&c.estado!=='rebotado').map(c=>{ const x=c.aps.filter(a=>a.d>=desde); return x.length?{c,n:x.length,ult:x[x.length-1].d,pasos:[...new Set(x.map(a=>a.paso))].sort()}:null; }).filter(Boolean).sort((a,b)=>b.ult-a.ult).slice(0,8)
+    .map(f=>`<div class="fila"><span class="q" title="${esc(f.c.e)}">${esc(f.c.mun)}<small>${esc(f.c.who||f.c.e)}</small></span><span class="d">${esc(cuales(f.pasos))} · ${pl(f.n,'vez','veces')}</span><span class="d">${fD(f.ult)} ${fH(f.ult)}</span></div>`).join('')||'<div class="sk" style="padding:10px 0">Ninguna apertura de la lista antigua en los últimos 14 días.</div>';
 })();
 
-/* ---------- negocios ---------- */
+/* ================= WEB Y SISTEMA ================= */
 (function(){
   const nc={}; N.forEach(d=>{ nc[d.etapa]=(nc[d.etapa]||0)+1; });
   barras($('#negocios'),ORDEN_ETAPAS.map(k=>({lab:ETAPAS[k],n:nc[k]||0,cls:k==='5948376270'?'neg':(AVANZADAS.includes(k)?'hi':'')})));
 })();
-
-/* ---------- salud del envío (misma fórmula de siempre) ---------- */
+// Salud del envío: la misma fórmula de siempre, con los rebotes posteriores al relanzamiento.
 const tRel=(fecha(RELANZAMIENTO)||new Date()).getTime();
 const inscRel=(H.contactos||[]).filter(c=>c.insc&&fecha(c.insc)&&fecha(c.insc).getTime()>=tRel);
 const envRel=steps.filter(s=>s.position>1).reduce((s,x)=>s+(+x.delivered||0)+(+x.bounced||0),0)+inscRel.filter(c=>'primer' in c?!!c.primer:(c.estado&&c.estado!=='(sin)')).length;
@@ -539,23 +750,20 @@ const rebRel=steps.filter(s=>s.position>1).reduce((s,x)=>s+(+x.bounced||0),0)+in
   const b=$('#e-salud b'); b.classList.remove('sk');
   b.textContent=ok?`${(d.spf?25:0)+(d.dkim?25:10)+(d.dmarc?(pctD<100?10:20):0)+(pctR<0.02?20:(pctR<0.04?10:0))+(spam?0:10)} %`:'—';
 })();
-
-/* ---------- la web ---------- */
 const esBanner=v=>(v.utm_source||'').toLowerCase()==='home'&&(v.utm_medium||'').toLowerCase()==='banner';
 (function(){
-  const t=$('#tiles-web').children, pon=(i,v,s)=>{ t[i].querySelector('.v').textContent=v; t[i].querySelector('.s').textContent=s; };
   const ban=V.filter(esBanner).length, hoy=V.filter(v=>{ const d=fecha(v.fecha); return d&&dk(d)===hoyK; });
-  pon(0,V.length,D.visitas_desde?`desde el ${fD(D.visitas_desde)}, cuando empezó a medirse`:'desde que se mide');
-  pon(1,ban,V.length?`${pc(ban,V.length)} de las visitas`:'clics del botón de la home');
-  pon(2,hoy.length,`${hoy.filter(esBanner).length} desde el banner`);
-  pon(3,leads.length,leads.length?`${pc(leads.length,V.length)} de las visitas`:'ninguno desde el 15/09');
+  tile('#tiles-web',0,V.length,D.visitas_desde?`desde el ${fD(D.visitas_desde)}, cuando empezó a medirse`:'desde que se mide');
+  tile('#tiles-web',1,ban,V.length?`${pc(ban,V.length)} de las visitas`:'clics del botón de la home');
+  tile('#tiles-web',2,hoy.length,`${hoy.filter(esBanner).length} desde el banner`);
+  tile('#tiles-web',3,leads.length,leads.length?`${pc(leads.length,V.length)} de las visitas`:'ninguno desde el 15/09');
   const ab=p=>{ const vs=V.filter(v=>v.pagina===p), ls=leads.filter(l=>l.pagina===p).length; return `${vs.length} visitas y ${pl(ls,'formulario','formularios')}`; };
   const banner7=V.some(v=>esBanner(v)&&fecha(v.fecha)>generado.getTime()-7*DIA);
   $('#web-nota').textContent=`Versión A, con precios: ${ab('A')}. Versión B, sin precios: ${ab('B')}.`+(leads.length?'':' El formulario existe y valida; lo que falta es tráfico que llegue hasta él.')+(banner7?'':' En los últimos 7 días no ha llegado ninguna visita desde el banner: conviene comprobar el enlace de la home.')+((+IN.en_cadencia||0)?` ${IN.en_cadencia} lead(s) en la secuencia INBOUND.`:'');
   if(leads.length){ const el=$('#leads'); el.hidden=false; el.innerHTML=leads.slice(0,8).map(c=>`<div class="fila"><span class="q">${esc(c.nombre||c.email||'')}</span><span class="d">${esc(c.productos||'')}</span><span class="d">${fD(c.fecha)}</span><span class="d"><a href="https://app.hubspot.com/contacts/26243090/record/0-1/${esc(c.id)}" target="_blank" rel="noopener">HubSpot ↗</a></span></div>`).join(''); }
 })();
 
-/* ---------- tabla ---------- */
+/* ================= AYUNTAMIENTOS ================= */
 let filtro='nueva', q='';
 const estadoDe=c=>{
   if(c.estado==='rebotado') return ['Rebotado','neg'];
@@ -572,27 +780,26 @@ function renderTabla(){
   const pasa={nueva:c=>c.fase==='nueva',cola:c=>c.cola,abrio:c=>c.aps.length>0,resp:c=>c.respondio,reb:c=>c.estado==='rebotado',antigua:c=>c.fase==='antigua','':()=>true}[filtro];
   const rows=C.filter(c=>pasa(c)&&(!q||norm(c.mun+' '+c.who+' '+c.e).includes(norm(q)))).sort((a,b)=>((b.c1||b.insc||0)-(a.c1||a.insc||0))||a.mun.localeCompare(b.mun,'es'));
   $('#tabla tbody').innerHTML=rows.map(c=>{ const e=estadoDe(c), d=deal[c.mun.toLowerCase()], ult=c.aps.length?c.aps[c.aps.length-1].d:null;
-    const c1=c.c1?fD(c.c1):(c.cola?`en cola desde el ${fD(c.insc)}`:(c.fase==='nueva'&&c.env?'entre el 27/11 y el 02/12':'—'));
+    const c1=c.c1?`${fD(c.c1)} · ${fH(c.c1)}`:(c.cola?`en cola desde el ${fD(c.insc)}`:'—');
     return `<tr><td class="mun">${esc(c.mun)}<span class="who">${esc(c.who?c.who+' · '+c.e:c.e)}</span></td><td>${c.fase==='nueva'?'<span class="pill nv">Nueva</span>':'<span class="muted">Antigua</span>'}</td><td>${e?`<span class="pill ${e[1]}">${esc(e[0])}</span>`:'<span class="muted">sin inscribir</span>'}</td><td>${c1}</td><td>${ult?`${fD(ult)}${c.aps.length>1?` · ${c.aps.length} veces`:''}`:'—'}</td><td>${c.respondio?fD(c.r):'—'}</td><td>${d?esc(ETAPAS[d.etapa]||'—'):'<span class="muted">—</span>'}</td><td><a href="https://app.hubspot.com/contacts/26243090/record/0-1/${esc(c.id)}" target="_blank" rel="noopener">HubSpot ↗</a></td></tr>`; }).join('')||'<tr><td colspan="8" class="muted">Ningún contacto con ese filtro.</td></tr>';
 }
 renderTabla();
 $('#filtros').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; filtro=b.dataset.f; document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b))); renderTabla(); });
 $('#q').addEventListener('input',e=>{ q=e.target.value.trim(); renderTabla(); });
 
-/* ---------- qué hay que hacer hoy ---------- */
+/* ================= HOY Y PENDIENTES ================= */
 (function(){
-  const av=[], pon=(q,h)=>av.push(`<div class="acc"><span class="q">${q}</span><span>${h}</span></div>`);
+  const av=[], fila=(q,h)=>`<div class="acc"><span class="q">${q}</span><span>${h}</span></div>`, pon=(q,h)=>av.push(fila(q,h));
   const nombres=(xs,n)=>xs.slice(0,n).map(c=>esc(c.mun)).join(', ')+(xs.length>n?` y ${xs.length-n} más`:'');
   if(!A.active) pon('Amaia',`<b>La secuencia está pausada${A.status_reason?` (${esc(A.status_reason)})`:''}.</b> No sale ningún correo hasta que alguien la active en Apollo.`);
   if(A.max_emails_per_day!==TOPE) pon('Amaia',`<b>El tope de Apollo es ${esc(A.max_emails_per_day)} al día, no ${TOPE}.</b> Lo acordado son ${TOPE} correos al día contando los seguimientos.`);
   const viejos=nCola.filter(c=>c.insc&&laborables(sig(dk(c.insc)),hoyK).length>=2);
   if(viejos.length) pon('Amaia',`<b>Revisar el tope del correo 1 en Apollo: tiene que ser 10.</b> ${pl(viejos.length,'ayuntamiento lleva','ayuntamientos llevan')} dos o más días laborables esperando su primer correo (${nombres(viejos,5)}); el que más, desde el ${fD(viejos[0].insc)}. Están saliendo ${dec(ritmo)} correos 1 al día y el plan son ${PLAN.nuevos}.`);
-  const mad=+generado.toLocaleTimeString('en-GB',{hour:'2-digit',hour12:false,timeZone:TZ}).slice(0,2);
   const entranHoy=NV.filter(c=>!c.nominal&&c.insc&&dk(c.insc)===hoyK).length;
-  if(esLab(hoyK)&&mad>=10&&entranHoy<PLAN.nuevos) pon('Agente',`<b>Hoy ${entranHoy===1?'ha entrado 1 ayuntamiento':`han entrado ${entranHoy} ayuntamientos`} de ${PLAN.nuevos}.</b> Si la lista de envío de Apollo se ha quedado sin contactos, el agente de prospección tiene que cargar más, y para eso necesita poder escribir en Apollo. Si no es eso, mira la última pasada del puente.`);
+  if(esLab(hoyK)&&mdd(generado)>=10*60&&entranHoy<PLAN.nuevos) pon('Agente',`<b>Hoy ${entranHoy===1?'ha entrado 1 ayuntamiento':`han entrado ${entranHoy} ayuntamientos`} de ${PLAN.nuevos}.</b> Si la lista de envío de Apollo se ha quedado sin contactos, el agente de prospección tiene que cargar más, y para eso necesita poder escribir en Apollo (modo Auto en su sesión). Si no es eso, mira la última pasada del puente.`);
   RESP.filter(c=>!c.nota&&!interes(c)).forEach(c=>pon('Amaia',`<b>Respuesta de ${esc(c.mun)} sin clasificar</b> (${fD(c.r)}). Hay que leerla y contestar el mismo día.`));
   RESP.filter(c=>c.nota&&c.r&&generado-c.r<3*DIA).forEach(c=>pon('Amaia',`<b>Respuesta reciente de ${esc(c.mun)}</b> (${fD(c.r)}): ${esc(c.nota.d)}`));
-  if(calientes.length) pon('Amaia',`<b>Llamar a quien abre y no contesta.</b> ${calientes.map(c=>`${esc(c.mun)}${c.who?` (${esc(c.who)})`:''} ha abierto el correo 1 ${c.apsN.length} veces, la última el ${fD(c.apsN[c.apsN.length-1].d)}`).join('; ')}.`);
+  if(calientes.length) pon('Amaia',`<b>Llamar a quien abre y no contesta.</b> ${calientes.map(c=>`${esc(c.mun)}${c.who?` (${esc(c.who)})`:''}: ${veces(c)}, la última el ${fD(c.apsN[c.apsN.length-1].d)}`).join('; ')}.`);
   if(nEnv.length>=20&&nReb.length/nEnv.length>=0.05) pon('Agente',`<b>Rebote de la lista nueva al ${pc(nReb.length,nEnv.length)}.</b> El plan dice parar la alimentación y limpiar la lista al llegar al 5 %.`);
   if(nEnt>=20&&nAbr.length/nEnt<0.30) pon('Amaia',`<b>El correo 1 lo abre el ${pc(nAbr.length,nEnt)}.</b> Por debajo del 30 % el plan propone volver al asunto original.`);
   if(nEnv.length>=60&&nEnt&&nResp.length/nEnt<0.04) pon('Equipo',`<b>Respuesta al ${pc(nResp.length,nEnt)} con ${nEnv.length} enviados.</b> El plan dice cambiar una sola cosa, el perfil o el correo 1, y volver a medir.`);
@@ -604,6 +811,9 @@ $('#q').addEventListener('input',e=>{ q=e.target.value.trim(); renderTabla(); })
   else if(apC1!==nEnv.length) pon('Panel',`<b>Descuadre de envíos.</b> Apollo cuenta ${apC1} correos 1 desde el 24/11 y el panel identifica ${nEnv.length}. La diferencia son correos que HubSpot todavía no ha registrado, o contactos fuera de la lista.`);
   $('#chk').textContent=dosPasos?`Hoy: Apollo ${apC1}, panel ${nEnv.length}.`:'';
   $('#acciones').innerHTML=av.join('')||'<div class="acc"><span class="q">Todo bien</span><span><b>Nada que hacer hoy.</b> La secuencia envía al ritmo previsto y no hay respuestas pendientes.</span></div>';
+  const n=$('#n-hoy'); n.hidden=!av.length; n.textContent=av.length;
+  $('#ir-hoy').textContent=av.length?`Ver qué hay que hacer hoy (${av.length})`:'Ver los pendientes del proyecto';
+  $('#pendientes').innerHTML=PENDIENTES.map(g=>`<div class="grupo"><h3 style="margin-top:0">${esc(g[0])}</h3>${g[1].map(x=>fila(esc(x[0]),`<b>${esc(x[1])}</b> ${esc(x[2])}`)).join('')}</div>`).join('');
 })();
 })();
 </script>

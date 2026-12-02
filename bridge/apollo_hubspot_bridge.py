@@ -1652,6 +1652,48 @@ def _dns_txt(nombre):
     return out
 
 
+def hs_envios_a(emails, desde):
+    """Horas a las que salió cada correo a cada dirección desde `desde` (texto
+    ISO): {email: [datetime, ...]}, de menor a mayor. Sale de los correos
+    salientes que Apollo registra en HubSpot al enviarlos."""
+    envios = {}
+    for lote in _chunks(sorted({e.lower() for e in emails if e}), 50):
+        after = None
+        while True:
+            body = {"filterGroups": [{"filters": [
+                        {"propertyName": "hs_email_direction", "operator": "EQ", "value": "EMAIL"},
+                        {"propertyName": "hs_email_to_email", "operator": "IN", "values": lote},
+                        {"propertyName": "hs_timestamp", "operator": "GTE", "value": desde}]}],
+                    "properties": ["hs_email_to_email", "hs_timestamp"], "limit": 100}
+            if after:
+                body["after"] = after
+            res = hs("POST", "/crm/v3/objects/emails/search", body)
+            for e in res.get("results", []):
+                p = e.get("properties") or {}
+                para = (p.get("hs_email_to_email") or "").strip().lower()
+                t = _ts(p.get("hs_timestamp"))
+                if t and para in lote:
+                    envios.setdefault(para, []).append(t)
+            after = res.get("paging", {}).get("next", {}).get("after")
+            if not after:
+                break
+    return {e: sorted(horas) for e, horas in envios.items()}
+
+
+def anotar_envios(contactos, envios, rel):
+    """Pone en cada contacto del panel `envios` (todas sus horas de envío) y,
+    en los inscritos desde el relanzamiento, `primer`: la hora del primer
+    correo posterior a su inscripción, o None si todavía espera en cola."""
+    for c in contactos:
+        horas = envios.get((c["email"] or "").lower()) or []
+        if horas:
+            c["envios"] = [t.strftime("%Y-%m-%dT%H:%M:%SZ") for t in horas]
+        insc = _ts(c["insc"])
+        if c["email"] and insc and insc >= rel:
+            tras = [t for t in horas if t >= insc]
+            c["primer"] = tras[0].strftime("%Y-%m-%dT%H:%M:%SZ") if tras else None
+
+
 def datos_panel():
     """Todo lo que pinta el panel, en un solo diccionario."""
     ahora = datetime.now(timezone.utc)
@@ -1779,34 +1821,14 @@ def datos_panel():
     # Contándolos como enviados, la tasa de rebote desde el relanzamiento
     # salía más baja de lo que es. `primer` = hora del primer correo que
     # Apollo registró en HubSpot tras la inscripción, o None si aún no hay.
-    rel = _ts(RELANZAMIENTO + "T00:00:00Z")
-    nuevos = {}
-    for c in contactos:
-        insc = _ts(c["insc"])
-        if c["email"] and insc and insc >= rel:
-            c["primer"] = None
-            nuevos[c["email"].lower()] = (c, insc)
-    for lote in _chunks(list(nuevos), 50):
-        after = None
-        while True:
-            body = {"filterGroups": [{"filters": [
-                        {"propertyName": "hs_email_direction", "operator": "EQ", "value": "EMAIL"},
-                        {"propertyName": "hs_email_to_email", "operator": "IN", "values": lote},
-                        {"propertyName": "hs_timestamp", "operator": "GTE",
-                         "value": RELANZAMIENTO + "T00:00:00Z"}]}],
-                    "properties": ["hs_email_to_email", "hs_timestamp"], "limit": 100}
-            if after:
-                body["after"] = after
-            res = hs("POST", "/crm/v3/objects/emails/search", body)
-            for e in res.get("results", []):
-                p = e.get("properties") or {}
-                c, insc = nuevos.get((p.get("hs_email_to_email") or "").strip().lower(), (None, None))
-                t = _ts(p.get("hs_timestamp"))
-                if c and t and t >= insc and (c["primer"] is None or t < _ts(c["primer"])):
-                    c["primer"] = t.strftime("%Y-%m-%dT%H:%M:%SZ")
-            after = res.get("paging", {}).get("next", {}).get("after")
-            if not after:
-                break
+    #
+    # `envios` = todas las horas de envío a ese contacto desde el
+    # relanzamiento, inscrito cuando sea. Hace falta para los contactos con
+    # nombre de la lista antigua que entraron en la secuencia nueva el 24/11
+    # (inscritos en septiembre, sin `primer`) y para ver el seguimiento: el
+    # segundo envío posterior al 24/11 es el correo 2.
+    anotar_envios(contactos, hs_envios_a([c["email"] for c in contactos], RELANZAMIENTO + "T00:00:00Z"),
+                  _ts(RELANZAMIENTO + "T00:00:00Z"))
     negocios = []
     for d in hs_search_deals(
             [{"filters": [{"propertyName": "pipeline", "operator": "EQ", "value": PIPELINE}]}],

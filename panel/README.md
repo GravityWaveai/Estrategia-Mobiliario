@@ -3,11 +3,21 @@
 `plantilla.html` es el panel de seguimiento de la campaña de Mobiliario
 Urbano. Desde el 02/12 está ordenado para contestar a una pregunta: cómo va
 la secuencia nueva (la v5, desde el 24/11) y en qué se diferencia de lo
-anterior. De arriba abajo: el titular con el hallazgo y el embudo en seis
-cifras, qué hay que hacer hoy, «antes y ahora», el ritmo de envío frente al
-plan, los objetivos del plan, las respuestas, quién está abriendo, los
-negocios de HubSpot, la salud del envío, la web y la lista completa de
-ayuntamientos.
+anterior. Arriba, el titular con el hallazgo y el estado; debajo, cinco
+pestañas (cada una con su ancla, `#resumen`, `#hoy`, `#seguimiento`,
+`#ayuntamientos` y `#sistema`):
+
+- **Resumen**: el embudo de la secuencia nueva en seis cifras, en qué punto
+  está, «antes y ahora» y los objetivos del plan.
+- **Hoy y pendientes**: lo que el panel detecta solo en cada pasada, y la
+  lista de pendientes del proyecto, que se mantiene a mano (`PENDIENTES`).
+- **Seguimiento**: qué sale y cada cuánto, lo que entra y lo que sale cada
+  día, el embudo de aperturas tras el envío, cada envío con lo que pasó
+  después, quién abre y no contesta, los seguimientos que tocan y las
+  respuestas.
+- **Ayuntamientos**: la lista completa, con filtros.
+- **Web y sistema**: negocios de HubSpot, salud del envío, la web y cómo se
+  mide cada cifra.
 
 No pide datos a nadie. La fase **PANEL** del puente
 (`bridge/apollo_hubspot_bridge.py`, cada media hora) los junta con sus
@@ -49,7 +59,7 @@ dato dentro, la página se ve igual en claude.ai, en el receptor
 | `aperturas_descartadas` | Cargas del píxel descartadas por automáticas (3 min tras el envío) o por ráfaga interna |
 | `solo_cargas_automaticas` | Ayuntamientos que solo tienen cargas descartadas; el panel los enseña aparte y no cuentan como abiertos |
 | `visitas[]` | `fecha`, `pagina` (`A` con precios o `B` sin precios), `utm_source`, `utm_medium`, `utm_campaign`, `referente`; solo la landing, sin pruebas, sin la vista previa de Tag Manager, un origen cada 90 s (la redirección del test A/B cuenta una vez, en la versión de destino) |
-| `hubspot.contactos[]` | `id`, `mun`, `who`, `email`, `estado` (apollo_estado), `insc`, `resp`; y `primer` en los inscritos desde el relanzamiento: hora del primer correo que Apollo registró en HubSpot, o `null` si aún espera en cola («enviado» en HubSpot quiere decir inscrito, no enviado) |
+| `hubspot.contactos[]` | `id`, `mun`, `who`, `email`, `estado` (apollo_estado), `insc`, `resp`; y `primer` en los inscritos desde el relanzamiento: hora del primer correo que Apollo registró en HubSpot, o `null` si aún espera en cola («enviado» en HubSpot quiere decir inscrito, no enviado); y `envios` en los que han recibido algo desde el relanzamiento: todas las horas de envío, de menor a mayor |
 | `hubspot.negocios[]` | `id`, `nombre`, `etapa` (id de etapa del pipeline), `creado` |
 | `hubspot.leads[]` | Leads del formulario web desde el 15/09: `id`, `email`, `nombre`, `productos`, `fecha`, `pagina` (`A`, `B` o `null` si HubSpot no guardó qué versión vieron) |
 | `inbound` | Secuencia INBOUND: `en_cadencia`, `terminados`, `respondieron`, `entregados`, `spam` |
@@ -62,8 +72,10 @@ La página reparte cada contacto en una de dos secuencias:
 - **Ahora** (la secuencia nueva): el primer correo salió después del corte
   (`CORTE`, 24/11 a las 17:00 UTC), o está inscrito y espera en cola, o es
   uno de los 7 contactos con nombre de la lista antigua que nunca habían
-  recibido nada y entraron ese día (`NOMINALES`: no tienen `primer` porque
-  se inscribieron antes del relanzamiento).
+  recibido nada y entraron ese día. Esos 7 no tienen `primer`, porque se
+  inscribieron antes del relanzamiento: la página los reconoce por `envios`
+  (su primer envío es posterior al corte) y, mientras el puente no lo mande,
+  por `HORA_C1`, que lleva la hora de su correo 1 leída en HubSpot el 02/12.
 - **Antes**: todos los demás. Sus cifras están cerradas y van fijas en la
   plantilla (`ANTES` y `BASE`): 112 correos 1 enviados, 98 entregados y 14
   rebotados según los contadores de Apollo del 24/11 a las 18:51; 297
@@ -72,16 +84,21 @@ La página reparte cada contacto en una de dos secuencias:
   se borraron en Apollo ya no cuentan. Solo sus respuestas se siguen leyendo
   de `D`.
 
-Lo que calcula a partir de `D`: enviado = con `primer` posterior al corte (o
-de `NOMINALES`); entregado = enviado y no rebotado; abrió = alguna apertura
-creíble posterior al corte; respondió = estado `respondido` o
-`reunion_agendada`; con interés = respuesta clasificada como interés en
-`NOTAS` o reunión agendada. En cada pasada compara su cuenta de enviados con
-el contador del paso 1 de Apollo menos `BASE.c1` y avisa si no cuadran.
+Lo que calcula a partir de `D`: correo 1 = el primer envío posterior al
+corte y seguimiento = el segundo (de `envios`; sin él, el correo 1 sale de
+`primer` o de `HORA_C1` y el seguimiento solo se cuenta por el paso 2 de
+Apollo); entregado = enviado y no rebotado; abrió = alguna apertura creíble
+posterior a su correo 1; «momentos distintos» = aperturas separadas por más
+de 30 minutos; respondió = estado `respondido` o `reunion_agendada`; con
+interés = respuesta clasificada como interés en `NOTAS` o reunión agendada.
+En cada pasada compara su cuenta de enviados con el contador del paso 1 de
+Apollo menos `BASE.c1` y avisa si no cuadran.
 
-`NOTAS` es lo único que se mantiene a mano: qué dijo cada respuesta, por
-correo del contacto. Una respuesta que no esté ahí sale como «sin
-clasificar» y aparece en «Qué hay que hacer hoy».
+Dos cosas se mantienen a mano en la plantilla. `NOTAS`: qué dijo cada
+respuesta, por correo del contacto; una respuesta que no esté ahí sale como
+«sin clasificar» y aparece en «Qué hay que hacer hoy». Y `PENDIENTES`: lo
+que sigue abierto en el proyecto y los datos no pueden detectar, con la
+fecha de la última revisión en el texto de la pestaña.
 
 El plan (`PLAN`: 7 nuevos por día laborable desde el 25/11) y sus umbrales
 vienen de `campana/plan.md`. La salud del dominio no cambia: 25 SPF + 25 DKIM
