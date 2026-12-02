@@ -819,6 +819,16 @@ def enroll_outbound(sender_id):
         log(f"OUTBOUND: {len(sin_municipio)} contacto(s) de la lista SIN municipio en Apollo, "
             f"NO se inscriben hasta que alguien lo rellene: " + "; ".join(sin_municipio))
 
+    # Lista agotada: todos los de la lista están ya en alguna secuencia (o sin
+    # municipio). Sin esta salida, la búsqueda de abajo iba a HubSpot con un
+    # IN vacío y HubSpot contestaba 400 «filters are invalid»: la pasada salía
+    # en rojo cada día desde el 01/12 sin que hubiera nada roto.
+    if not candidatos:
+        log(f"OUTBOUND: no queda nadie por inscribir en la lista de Apollo"
+            + (f" ({ya_hoy} ya inscritos hoy)" if ya_hoy else "")
+            + "; hay que subir más ayuntamientos a la lista para que sigan entrando")
+        return
+
     # No basta con que Apollo diga "sin secuencia activa": si ya se procesó
     # antes (respondió, se descartó, rebotó...) hay que saberlo aunque Apollo
     # haya limpiado el campo al terminar. Sin este filtro, un ayuntamiento ya
@@ -873,6 +883,11 @@ def enroll_outbound(sender_id):
     # -no fiable para pueblos pequeños-, no el campo "Municipio" verificado
     # a mano. Sin este paso, varios negocios saldrían con el nombre del
     # pueblo mal o en blanco aunque el correo esté perfecto.
+    # Si Apollo los ha saltado a todos no queda nadie que marcar, y un IN
+    # vacío es un 400 de HubSpot.
+    if not municipio_de:
+        log("OUTBOUND: Apollo no ha inscrito a ninguno; nada que marcar en HubSpot")
+        return
     en_hubspot = hs_search_contacts(
         [{"filters": [{"propertyName": "email", "operator": "IN", "values": list(municipio_de)}]}],
         ["email", "campana_apollo", "municipio", "apollo_estado"],
