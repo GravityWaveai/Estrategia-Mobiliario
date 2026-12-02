@@ -45,7 +45,7 @@ dato dentro, la página se ve igual en claude.ai, en el receptor
 | `visitas_desde` | Desde cuándo mide visitas el receptor (16/10) o `null` si no respondió |
 | `apollo` | `active`, `status_reason`, `max_emails_per_day`, `contact_statuses` (active, paused, finished, bounced, not_sent), `unique_replied`, `unique_bounced`, `unique_spam_blocked`, `steps[]` (position, wait_time, delivered, bounced, replied), `pixel_ok` (las cinco plantillas llevan el píxel), `no_enviados[]` (municipio, organizacion, quien, motivo: los que Apollo ya no envió por `snippets_missing`), `sin_municipio[]` (organizacion, quien, paso: en cadencia sin municipio, fallarán cuando les toque) |
 | `lista.total` | Ayuntamientos en la lista OUTBOUND de Apollo |
-| `aperturas[]` | Solo las cargas **creíbles** del píxel (ver `tracking/README.md`, «Qué cuenta como apertura»): `fecha`, `contacto` (id Apollo), `email`, `municipio`, `paso`; solo contactos de la lista, últimos 45 días |
+| `aperturas[]` | Solo las cargas **creíbles** del píxel (ver `tracking/README.md`, «Qué cuenta como apertura»): `fecha`, `contacto` (id Apollo), `email`, `municipio`, `paso`; solo contactos de la lista, desde el 16/10 (el primer día del píxel) |
 | `aperturas_descartadas` | Cargas del píxel descartadas por automáticas (3 min tras el envío) o por ráfaga interna |
 | `solo_cargas_automaticas` | Ayuntamientos que solo tienen cargas descartadas; el panel los enseña aparte y no cuentan como abiertos |
 | `visitas[]` | `fecha`, `pagina` (`A` con precios o `B` sin precios), `utm_source`, `utm_medium`, `utm_campaign`, `referente`; solo la landing, sin pruebas, sin la vista previa de Tag Manager, un origen cada 90 s (la redirección del test A/B cuenta una vez, en la versión de destino) |
@@ -68,9 +68,9 @@ La página reparte cada contacto en una de dos secuencias:
   plantilla (`ANTES` y `BASE`): 112 correos 1 enviados, 98 entregados y 14
   rebotados según los contadores de Apollo del 24/11 a las 18:51; 297
   correos entre los cinco pasos; 46 contactos con alguna apertura; 14 de 31
-  abrieron el correo 1. Fijas, porque `aperturas[]` solo trae 45 días y los
-  pasos borrados de Apollo ya no cuentan. Solo sus respuestas se siguen
-  leyendo de `D`.
+  abrieron el correo 1. Fijas, porque es un periodo cerrado y los pasos que
+  se borraron en Apollo ya no cuentan. Solo sus respuestas se siguen leyendo
+  de `D`.
 
 Lo que calcula a partir de `D`: enviado = con `primer` posterior al corte (o
 de `NOMINALES`); entregado = enviado y no rebotado; abrió = alguna apertura
