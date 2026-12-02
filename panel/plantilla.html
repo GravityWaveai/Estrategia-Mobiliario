@@ -165,9 +165,26 @@ h3{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:-.01
 .rsp{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
 .rsp .f{font:900 14px var(--display);font-variant-numeric:tabular-nums}
 .rsp .m{font:900 15px var(--display);letter-spacing:-.01em;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
-.rsp .m small{font:400 12px var(--body);color:var(--muted);letter-spacing:0}
+.rsp .m small{font:400 12px var(--body);color:var(--muted);letter-spacing:0;flex-basis:100%}
 .rsp p{grid-column:2}
 .rsp .sig{color:var(--muted);font-size:13px}
+/* nivel de positividad de una respuesta: medidor de 0 a 4 y reparto por nivel */
+.niv{display:inline-flex;gap:2px;flex:none}
+.niv i{width:8px;height:13px;border-radius:2px;background:var(--line)}
+.niv i.on{background:var(--fg)}
+.nivt{font:500 12.5px var(--display);letter-spacing:.01em;white-space:nowrap}
+.nvs{border-top:2px solid var(--fg)}
+.nv-f{display:grid;grid-template-columns:112px minmax(0,1fr) 20px;gap:3px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.nv-k{font:500 14px var(--display);white-space:nowrap}
+.nv-k b{font-weight:900;margin-right:7px;font-variant-numeric:tabular-nums}
+.nv-b{display:flex;height:14px}
+.nv-b i{display:block;height:100%}
+.nv-b i.an{background:var(--antes)} .nv-b i.ah{background:var(--accent)}
+.nv-b i:last-child{border-radius:0 4px 4px 0}
+.nv-n{font:900 15px var(--display);text-align:right;font-variant-numeric:tabular-nums}
+.nv-n.cero{color:var(--muted);font-weight:400}
+.nv-f small{grid-column:1/-1;color:var(--muted);font-size:12.5px;line-height:1.45}
+.nv-f small b{color:var(--fg);font-weight:500}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font:500 11px var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--surface-2);color:var(--fg);white-space:nowrap}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--deep-2)}
 .pill.pos::before{background:var(--accent)}
@@ -279,6 +296,22 @@ details b{font-weight:500;color:var(--fg)}
             <h3 style="margin-top:8px">En porcentaje</h3>
             <div class="pares" id="pares"><div class="sk">…</div></div>
             <p class="nota" id="pares-nota"></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-rsum">
+        <h2 id="h-rsum">Las respuestas, una a una</h2>
+        <p class="sub" id="rsum-sub">Todas las respuestas reales de la campaña, leídas una a una y puntuadas de 0 a 4 según lo que abren.</p>
+        <div class="g2">
+          <div>
+            <h3 style="margin-top:8px">Cuáles son</h3>
+            <div class="lista" id="rsum"><div class="sk">…</div></div>
+          </div>
+          <div>
+            <h3 style="margin-top:8px">Nivel de positividad</h3>
+            <div id="niveles"><div class="sk">…</div></div>
+            <p class="nota" id="niveles-nota"></p>
           </div>
         </div>
       </section>
@@ -546,6 +579,9 @@ const NOTAS={
   'sostenibilitat@almassora.es':{t:'deriv',d:'Sostenibilidad pide la baja y remite a Urbanismo y a la empresa municipal SMML.',s:'Escribir a urbanismo@almassora.es y a smml@almassora.es con la ficha técnica.'}
 };
 const TIPOS={int:['Interés','pos'],deriv:['Derivación','med'],proc:['Procedimiento','med'],pres:['Sin presupuesto','neg'],baja:['Baja','neg'],nuevo:['Sin clasificar','nv']};
+// Nivel de positividad de una respuesta, de 0 a 4. Sale del tipo que se le pone a mano en NOTAS.
+const NIVEL={int:4,deriv:3,proc:2,pres:1,baja:0};
+const NIVELES=[['Rechazo','Pide que no se le escriba más.'],['Negativa','Dice que no y da un motivo que puede cambiar, como el presupuesto.'],['Neutra','Remite al trámite formal sin valorar la propuesta.'],['Útil','No dice que sí, pero dice a quién escribir.'],['Positiva','Pide información, precio, una muestra o una reunión.']];
 // Lo que sigue abierto en el proyecto y el panel no puede detectar solo. Revisado el 02/12.
 const PENDIENTES=[
   ['Respuestas y contactos por atender',[
@@ -663,6 +699,12 @@ const nResp=NV.filter(c=>c.respondio&&(!c.r||c.r>=CORTE));
 const nInt=nResp.filter(interes);
 const RESP=C.filter(c=>c.respondio).sort((a,b)=>(b.r||0)-(a.r||0));
 const aResp=RESP.filter(c=>!nResp.includes(c)), aInt=aResp.filter(interes);
+const nivel=c=>interes(c)?4:(c.nota&&c.nota.t in NIVEL?NIVEL[c.nota.t]:null);
+const medidor=n=>`<span class="niv" aria-hidden="true">${[1,2,3,4].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`;
+const filaResp=(c,conPaso)=>{ const n=nivel(c), t=TIPOS[interes(c)?'int':(c.nota?c.nota.t:'nuevo')];
+  return `<div class="rsp"><span class="f">${fD(c.r)}</span><span class="m">${esc(c.mun)}${n==null?`<span class="pill nv">${t[0]}</span>`:`${medidor(n)}<span class="nivt">${n} de 4 · ${NIVELES[n][0]}</span>`}<small>${n==null?'':t[0]+' · '}${esc(c.who?c.who+' · '+c.e:c.e)} · ${nResp.includes(c)?'secuencia nueva':'lista antigua'}</small></span>`
+    +`<p>${c.nota?esc(c.nota.d):`Respuesta sin clasificar: léela en <a href="https://app.hubspot.com/contacts/26243090/record/0-1/${esc(c.id)}" target="_blank" rel="noopener">HubSpot ↗</a> y contesta hoy.`}</p>`
+    +(conPaso&&c.nota&&c.nota.s?`<p class="sig">Siguiente paso: ${esc(c.nota.s)}</p>`:'')+'</div>'; };
 const avanz=N.filter(d=>AVANZADAS.includes(d.etapa)).length;
 // Comprobación contra Apollo: correos 1 y seguimientos desde el corte según sus contadores por paso.
 const dosPasos=steps.length===2;
@@ -730,6 +772,16 @@ const colHtml=(v,cls,que,alto,max)=>`<span class="col" title="${que}: ${v}"><spa
     +par('Responden','de los entregados',[aResp.length,ANTES.ent],[nResp.length,nEnt])
     +par('Responden con interés','de los entregados',[aInt.length,ANTES.ent],[nInt.length,nEnt]);
   $('#pares-nota').textContent=`El correo 1 de antes solo se pudo medir en ${ANTES.c1ent} contactos; contando los cinco correos, abrió alguno el ${pc(ANTES.abr,ANTES.ent)} (${ANTES.abr} de ${ANTES.ent}).`+(muestra?' Lo de ahora es poca muestra para comparar: el plan decide con unos 100 enviados.':'');
+
+  // las respuestas, una a una, y su nivel de positividad
+  const rsCon=RESP.filter(c=>nivel(c)!=null), rsSin=RESP.length-rsCon.length;
+  $('#rsum-sub').textContent=RESP.length?`${pl(RESP.length,'respuesta real','respuestas reales')} en toda la campaña: ${aResp.length} a la lista antigua y ${nResp.length} a la secuencia nueva. Cada una, leída y puntuada de 0 a 4 según lo que abre.`:'Todavía no ha contestado nadie, ni a la lista antigua ni a la secuencia nueva.';
+  $('#rsum').innerHTML=RESP.map(c=>filaResp(c,false)).join('')||'<div class="sk" style="padding:10px 0">Ninguna respuesta todavía.</div>';
+  const porNivel=n=>RESP.filter(c=>nivel(c)===n), rsTope=Math.max(1,...[0,1,2,3,4].map(n=>porNivel(n).length));
+  $('#niveles').innerHTML=`<p class="ley"><span><span class="sw"></span>A la lista antigua</span><span><span class="sw ah"></span>A la secuencia nueva</span></p><div class="nvs">`+[4,3,2,1,0].map(n=>{ const cs=porNivel(n), h=cs.filter(c=>nResp.includes(c)).length, a=cs.length-h;
+    return `<div class="nv-f"><span class="nv-k"><b>${n}</b>${NIVELES[n][0]}</span><span class="nv-b" role="img" aria-label="${pl(cs.length,'respuesta','respuestas')}: ${a} a la lista antigua y ${h} a la secuencia nueva">${a?`<i class="an" style="width:${100*a/rsTope}%"></i>`:''}${h?`<i class="ah" style="width:${100*h/rsTope}%"></i>`:''}</span><span class="nv-n${cs.length?'':' cero'}">${cs.length}</span><small>${NIVELES[n][1]}${cs.length?` <b>${esc(lista(cs.map(c=>c.mun)))}.</b>`:''}</small></div>`; }).join('')+'</div>';
+  const rsMax=rsCon.length?Math.max(...rsCon.map(nivel)):null;
+  $('#niveles-nota').textContent=!RESP.length?'':((rsCon.length?(rsMax===4?`${pl(porNivel(4).length,'respuesta es positiva','respuestas son positivas')}: ${lista(porNivel(4).map(c=>c.mun))}.`:`Ninguna es positiva: la más alta se queda en ${rsMax} de 4 (${lista(porNivel(rsMax).map(c=>c.mun))}).`)+(rsCon.length>1?` Media de las ${rsCon.length}: ${dec(rsCon.reduce((s,c)=>s+nivel(c),0)/rsCon.length)} sobre 4.`:''):'')+(rsSin?` ${pl(rsSin,'respuesta está','respuestas están')} sin clasificar.`:'')+' El nivel se pone a mano al leer cada respuesta, con esta escala.').trim();
 
   // correos por semana
   const lunes=k=>{ const x=new Date(k+'T12:00:00Z'); x.setUTCDate(x.getUTCDate()-(x.getUTCDay()+6)%7); return x.toISOString().slice(0,10); };
@@ -852,10 +904,7 @@ const diasEnvio=Object.keys(porDia).sort();
   // respuestas
   const u=RESP[0]&&RESP[0].r, dd=u?Math.floor((generado-u)/DIA):null;
   $('#resp-sub').textContent=RESP.length?`${pl(RESP.length,'respuesta real','respuestas reales')} en toda la campaña, ${RESP.filter(interes).length} con interés. La última, el ${fD(u)}${dd!=null?` (hace ${pl(dd,'día','días')})`:''}. A la secuencia nueva: ${nResp.length}.`:'Todavía no ha contestado nadie.';
-  $('#respuestas').innerHTML=RESP.map(c=>{ const t=TIPOS[interes(c)?'int':(c.nota?c.nota.t:'nuevo')];
-    return `<div class="rsp"><span class="f">${fD(c.r)}</span><span class="m">${esc(c.mun)}<span class="pill ${t[1]}">${t[0]}</span><small>${esc(c.who||c.e)} · ${nResp.includes(c)?'secuencia nueva':'lista antigua'}</small></span>`
-      +`<p>${c.nota?esc(c.nota.d):`Respuesta sin clasificar: léela en <a href="https://app.hubspot.com/contacts/26243090/record/0-1/${esc(c.id)}" target="_blank" rel="noopener">HubSpot ↗</a> y contesta hoy.`}</p>`
-      +(c.nota&&c.nota.s?`<p class="sig">Siguiente paso: ${esc(c.nota.s)}</p>`:'')+'</div>'; }).join('')||'<div class="sk" style="padding:10px 0">Ninguna respuesta todavía.</div>';
+  $('#respuestas').innerHTML=RESP.map(c=>filaResp(c,true)).join('')||'<div class="sk" style="padding:10px 0">Ninguna respuesta todavía.</div>';
 
   // la lista antigua sigue abriendo
   const desde=generado.getTime()-14*DIA;
@@ -926,7 +975,7 @@ $('#ir-antes').addEventListener('click',()=>{ filtro='antigua'; document.querySe
   if(!A.active) pon('Amaia',`<b>La secuencia está pausada${A.status_reason?` (${esc(A.status_reason)})`:''}.</b> No sale ningún correo hasta que alguien la active en Apollo.`);
   if(A.max_emails_per_day!==TOPE) pon('Amaia',`<b>El tope de Apollo es ${esc(A.max_emails_per_day)} al día, no ${TOPE}.</b> Lo acordado son ${TOPE} correos al día contando los seguimientos.`);
   const viejos=nCola.filter(c=>c.insc&&laborables(sig(dk(c.insc)),hoyK).length>=2);
-  if(viejos.length||(tope1!=null&&tope1<PLAN.nuevos)) pon('Amaia',(tope1!=null&&tope1<PLAN.nuevos?`<b>Subir el tope del correo 1 en Apollo: está en ${tope1} al día y tiene que ser 10.</b> `:`<b>Revisar el tope del correo 1 en Apollo: tiene que ser 10.</b> `)+(!viejos.length?'':`${pl(viejos.length,'ayuntamiento lleva','ayuntamientos llevan')} dos o más días laborables esperando su primer correo (${nombres(viejos,5)}); el que más, desde el ${fD(viejos[0].insc)}. `)+`Están saliendo ${dec(ritmo)} correos 1 al día y el plan son ${PLAN.nuevos}.`);
+  if(viejos.length||(tope1!=null&&tope1<PLAN.nuevos)) pon('Amaia',(tope1!=null&&tope1<PLAN.nuevos?`<b>Subir el tope del correo 1 en Apollo: está en ${tope1} al día y el plan dice ${PLAN.nuevos}.</b> `:`<b>Revisar el tope del correo 1 en Apollo: el plan dice ${PLAN.nuevos} al día.</b> `)+(!viejos.length?'':`${pl(viejos.length,'ayuntamiento lleva','ayuntamientos llevan')} dos o más días laborables esperando su primer correo (${nombres(viejos,5)}); el que más, desde el ${fD(viejos[0].insc)}. `)+`Están saliendo ${dec(ritmo)} correos 1 al día y el plan son ${PLAN.nuevos}.`);
   const entranHoy=NV.filter(c=>!c.nominal&&c.insc&&dk(c.insc)===hoyK).length;
   if(esLab(hoyK)&&mdd(generado)>=10*60&&entranHoy<PLAN.nuevos) pon('Agente',`<b>Hoy ${entranHoy===1?'ha entrado 1 ayuntamiento':`han entrado ${entranHoy} ayuntamientos`} de ${PLAN.nuevos}.</b> Si la lista de envío de Apollo se ha quedado sin contactos, el agente de prospección tiene que cargar más, y para eso necesita poder escribir en Apollo (modo Auto en su sesión). Si no es eso, mira la última pasada del puente.`);
   RESP.filter(c=>!c.nota&&!interes(c)).forEach(c=>pon('Amaia',`<b>Respuesta de ${esc(c.mun)} sin clasificar</b> (${fD(c.r)}). Hay que leerla y contestar el mismo día.`));

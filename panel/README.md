@@ -8,9 +8,10 @@ pestañas (cada una con su ancla, `#resumen`, `#hoy`, `#seguimiento`,
 `#ayuntamientos` y `#sistema`):
 
 - **Resumen**: el embudo de la secuencia nueva en seis cifras, en qué punto
-  está, «antes y ahora» en números y en porcentaje, los correos enviados por
-  semana, a quién se escribe, qué ha cambiado, los objetivos del plan y la
-  lista de contactos de la secuencia nueva con el origen de cada uno.
+  está, «antes y ahora» en números y en porcentaje, las respuestas una a una
+  con su nivel de positividad, los correos enviados por semana, a quién se
+  escribe, qué ha cambiado, los objetivos del plan y la lista de contactos de
+  la secuencia nueva con el origen de cada uno.
 - **Hoy y pendientes**: lo que el panel detecta solo en cada pasada, y la
   lista de pendientes del proyecto, que se mantiene a mano (`PENDIENTES`).
 - **Seguimiento**: qué sale y cada cuánto, lo que entra y lo que sale cada
@@ -104,7 +105,11 @@ el 02/12): solo se usa cuando el contacto llega sin esos campos.
 
 Dos cosas se mantienen a mano en la plantilla. `NOTAS`: qué dijo cada
 respuesta, por correo del contacto; una respuesta que no esté ahí sale como
-«sin clasificar» y aparece en «Qué hay que hacer hoy». Y `PENDIENTES`: lo
+«sin clasificar» y aparece en «Qué hay que hacer hoy». El tipo que se le pone
+ahí (`t`) da su nivel de positividad, de 0 a 4 (`NIVEL` y `NIVELES`): 4
+positiva (pide información, precio, muestra o reunión), 3 útil (dice a quién
+escribir), 2 neutra (remite al trámite formal), 1 negativa (un no con un
+motivo que puede cambiar) y 0 rechazo (pide la baja). Y `PENDIENTES`: lo
 que sigue abierto en el proyecto y los datos no pueden detectar, con la
 fecha de la última revisión en el texto de la pestaña.
 
