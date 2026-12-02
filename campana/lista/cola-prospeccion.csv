@@ -36,12 +36,12 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 35,07022,Felanitx,Felanitx,Illes Balears,1,http://www.ajfelanitx.net,pendiente,0,2,2026-12-01,la web de la cola da un 404: buscar la oficial
 36,07039,Muro,Muro,Illes Balears,1,http://www.ajmuro.net/,por cargar,3,2,2026-12-01,"un técnico de Medi Ambient y dos de Obres con correo en el organigrama, leídos el 1/12; pendientes de cargar en Apollo"
 37,07042,Pollença,Pollença,Illes Balears,1,http://www.ajpollenca.net/,cubierto,3,1,2026-11-20,
-38,07059,"Salines, Ses",Ses Salines,Illes Balears,1,http://www.ajsessalines.net/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-39,07050,Sant Joan de Labritja,Sant Joan de Labritja,Illes Balears,1,http://www.sant-joan.com/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-40,07051,Sant Llorenç des Cardassar,Sant Llorenç des Cardassar,Illes Balears,1,http://www.santllorenc.es,pendiente,0,1,2026-11-20,leída
-41,07052,Sant Lluís,Sant Lluís,Illes Balears,1,http://www.ajsantlluis.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+38,07059,"Salines, Ses",Ses Salines,Illes Balears,1,http://www.ajsessalines.net/,pendiente,0,2,2026-12-02,leída el 2/12: tres correos y ninguno del área
+39,07050,Sant Joan de Labritja,Sant Joan de Labritja,Illes Balears,1,http://www.sant-joan.com/,pendiente,0,2,2026-12-02,sin acceso el 2/12; tampoco entra el rastreador
+40,07051,Sant Llorenç des Cardassar,Sant Llorenç des Cardassar,Illes Balears,1,http://www.santllorenc.es,pendiente,0,2,2026-12-02,leída dos veces: cuatro correos y ninguno del área
+41,07052,Sant Lluís,Sant Lluís,Illes Balears,1,http://www.ajsantlluis.org/,pendiente,0,2,2026-12-02,sin acceso el 2/12; tampoco entra el rastreador
 42,07054,Santa Eulària des Riu,Santa Eulària des Riu,Illes Balears,1,http://www.santaeulalia.net/,cubierto,2,1,2026-11-20,
-43,07055,Santa Margalida,Santa Margalida,Illes Balears,1,http://www.ajsantamargalida.net,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+43,07055,Santa Margalida,Santa Margalida,Illes Balears,1,http://www.ajsantamargalida.net,pendiente,0,2,2026-12-02,el rastreador recibe un 403
 44,07057,Santanyí,Santanyí,Illes Balears,1,http://www.ajsantanyi.net/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
 45,07062,Son Servera,Son Servera,Illes Balears,1,http://www.sonservera.es,pendiente,0,1,2026-11-20,leída
 46,43004,Alcanar,Alcanar,Tarragona,1,http://www.alcanar.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
