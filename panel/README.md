@@ -1,10 +1,23 @@
 # Panel de la campaña
 
 `plantilla.html` es el panel de seguimiento de la campaña de Mobiliario
-Urbano: secuencia de Apollo, aperturas, respuestas, rebotes, salud del
-dominio, inbound de la web (visitas a la landing, clics del banner de la
-home, leads del formulario), negocios en HubSpot y la lista completa de
-ayuntamientos con su estado.
+Urbano. Desde el 02/12 está ordenado para contestar a una pregunta: cómo va
+la secuencia nueva (la v5, desde el 24/11) y en qué se diferencia de lo
+anterior. Arriba, el titular con el hallazgo y el estado; debajo, cinco
+pestañas (cada una con su ancla, `#resumen`, `#hoy`, `#seguimiento`,
+`#ayuntamientos` y `#sistema`):
+
+- **Resumen**: el embudo de la secuencia nueva en seis cifras, en qué punto
+  está, «antes y ahora» y los objetivos del plan.
+- **Hoy y pendientes**: lo que el panel detecta solo en cada pasada, y la
+  lista de pendientes del proyecto, que se mantiene a mano (`PENDIENTES`).
+- **Seguimiento**: qué sale y cada cuánto, lo que entra y lo que sale cada
+  día, el embudo de aperturas tras el envío, cada envío con lo que pasó
+  después, quién abre y no contesta, los seguimientos que tocan y las
+  respuestas.
+- **Ayuntamientos**: la lista completa, con filtros.
+- **Web y sistema**: negocios de HubSpot, salud del envío, la web y cómo se
+  mide cada cifra.
 
 No pide datos a nadie. La fase **PANEL** del puente
 (`bridge/apollo_hubspot_bridge.py`, cada media hora) los junta con sus
@@ -42,26 +55,59 @@ dato dentro, la página se ve igual en claude.ai, en el receptor
 | `visitas_desde` | Desde cuándo mide visitas el receptor (16/10) o `null` si no respondió |
 | `apollo` | `active`, `status_reason`, `max_emails_per_day`, `contact_statuses` (active, paused, finished, bounced, not_sent), `unique_replied`, `unique_bounced`, `unique_spam_blocked`, `steps[]` (position, wait_time, delivered, bounced, replied), `pixel_ok` (las cinco plantillas llevan el píxel), `no_enviados[]` (municipio, organizacion, quien, motivo: los que Apollo ya no envió por `snippets_missing`), `sin_municipio[]` (organizacion, quien, paso: en cadencia sin municipio, fallarán cuando les toque) |
 | `lista.total` | Ayuntamientos en la lista OUTBOUND de Apollo |
-| `aperturas[]` | Solo las cargas **creíbles** del píxel (ver `tracking/README.md`, «Qué cuenta como apertura»): `fecha`, `contacto` (id Apollo), `email`, `municipio`, `paso`; solo contactos de la lista, últimos 45 días |
+| `aperturas[]` | Solo las cargas **creíbles** del píxel (ver `tracking/README.md`, «Qué cuenta como apertura»): `fecha`, `contacto` (id Apollo), `email`, `municipio`, `paso`; solo contactos de la lista, desde el 16/10 (el primer día del píxel) |
 | `aperturas_descartadas` | Cargas del píxel descartadas por automáticas (3 min tras el envío) o por ráfaga interna |
 | `solo_cargas_automaticas` | Ayuntamientos que solo tienen cargas descartadas; el panel los enseña aparte y no cuentan como abiertos |
 | `visitas[]` | `fecha`, `pagina` (`A` con precios o `B` sin precios), `utm_source`, `utm_medium`, `utm_campaign`, `referente`; solo la landing, sin pruebas, sin la vista previa de Tag Manager, un origen cada 90 s (la redirección del test A/B cuenta una vez, en la versión de destino) |
-| `hubspot.contactos[]` | `id`, `mun`, `who`, `email`, `estado` (apollo_estado), `insc`, `resp`; y `primer` en los inscritos desde el relanzamiento: hora del primer correo que Apollo registró en HubSpot, o `null` si aún espera en cola («enviado» en HubSpot quiere decir inscrito, no enviado) |
+| `hubspot.contactos[]` | `id`, `mun`, `who`, `email`, `estado` (apollo_estado), `insc`, `resp`; y `primer` en los inscritos desde el relanzamiento: hora del primer correo que Apollo registró en HubSpot, o `null` si aún espera en cola («enviado» en HubSpot quiere decir inscrito, no enviado); y `envios` en los que han recibido algo desde el relanzamiento: todas las horas de envío, de menor a mayor |
 | `hubspot.negocios[]` | `id`, `nombre`, `etapa` (id de etapa del pipeline), `creado` |
 | `hubspot.leads[]` | Leads del formulario web desde el 15/09: `id`, `email`, `nombre`, `productos`, `fecha`, `pagina` (`A`, `B` o `null` si HubSpot no guardó qué versión vieron) |
 | `inbound` | Secuencia INBOUND: `en_cadencia`, `terminados`, `respondieron`, `entregados`, `spam` |
 | `dns` | `consultado`, y los TXT `spf`, `dmarc`, `dkim` (`null` si no existen) |
 
-Lo que calcula la página a partir de eso: enviados = entregados + rebotados
-de cada paso; abiertos = contactos distintos con alguna apertura;
-pendientes = lista menos los que ya están en la secuencia; clics del banner =
-visitas con `utm_source=home&utm_medium=banner`; salud del dominio = 25 SPF
-+ 25 DKIM propio (10 si firma Google) + 20 DMARC (10 si `pct<100`) + 20
-rebotes <2 % (10 si <4 %) + 10 sin spam. Los rebotes de la salud son los
-**posteriores al relanzamiento** (seguimientos del correo 2 en adelante más
-los primeros correos que ya han salido a los inscritos desde el 14/10; los
-que esperan en cola no cuentan como enviados): los de septiembre venían de
-la lista sin verificar y se enseñan aparte, como acumulado.
+## Antes y ahora
+
+La página reparte cada contacto en una de dos secuencias:
+
+- **Ahora** (la secuencia nueva): el primer correo salió después del corte
+  (`CORTE`, 24/11 a las 17:00 UTC), o está inscrito y espera en cola, o es
+  uno de los 7 contactos con nombre de la lista antigua que nunca habían
+  recibido nada y entraron ese día. Esos 7 no tienen `primer`, porque se
+  inscribieron antes del relanzamiento: la página los reconoce por `envios`
+  (su primer envío es posterior al corte) y, mientras el puente no lo mande,
+  por `HORA_C1`, que lleva la hora de su correo 1 leída en HubSpot el 02/12.
+- **Antes**: todos los demás. Sus cifras están cerradas y van fijas en la
+  plantilla (`ANTES` y `BASE`): 112 correos 1 enviados, 98 entregados y 14
+  rebotados según los contadores de Apollo del 24/11 a las 18:51; 297
+  correos entre los cinco pasos; 46 contactos con alguna apertura; 14 de 31
+  abrieron el correo 1. Fijas, porque es un periodo cerrado y los pasos que
+  se borraron en Apollo ya no cuentan. Solo sus respuestas se siguen leyendo
+  de `D`.
+
+Lo que calcula a partir de `D`: correo 1 = el primer envío posterior al
+corte y seguimiento = el segundo (de `envios`; sin él, el correo 1 sale de
+`primer` o de `HORA_C1` y el seguimiento solo se cuenta por el paso 2 de
+Apollo); entregado = enviado y no rebotado; abrió = alguna apertura creíble
+posterior a su correo 1; «momentos distintos» = aperturas separadas por más
+de 30 minutos; respondió = estado `respondido` o `reunion_agendada`; con
+interés = respuesta clasificada como interés en `NOTAS` o reunión agendada.
+En cada pasada compara su cuenta de enviados con el contador del paso 1 de
+Apollo menos `BASE.c1` y avisa si no cuadran.
+
+Dos cosas se mantienen a mano en la plantilla. `NOTAS`: qué dijo cada
+respuesta, por correo del contacto; una respuesta que no esté ahí sale como
+«sin clasificar» y aparece en «Qué hay que hacer hoy». Y `PENDIENTES`: lo
+que sigue abierto en el proyecto y los datos no pueden detectar, con la
+fecha de la última revisión en el texto de la pestaña.
+
+El plan (`PLAN`: 7 nuevos por día laborable desde el 25/11) y sus umbrales
+vienen de `campana/plan.md`. La salud del dominio no cambia: 25 SPF + 25 DKIM
+propio (10 si firma Google) + 20 DMARC (10 si `pct<100`) + 20 rebotes <2 %
+(10 si <4 %) + 10 sin spam, con los rebotes **posteriores al relanzamiento**
+del 14/10 (seguimientos del correo 2 en adelante más los primeros correos
+que ya han salido a los inscritos desde esa fecha; los que esperan en cola
+no cuentan como enviados). Clics del banner = visitas con
+`utm_source=home&utm_medium=banner`.
 
 ## Cambiar la plantilla
 
@@ -70,3 +116,13 @@ script (`node --check` sobre el bloque `<script>` o abriéndola en el
 navegador: sin datos enseña el aviso y nada más) y en la siguiente pasada
 del puente sale ya rellena. El hueco `/*DATOS*/null` tiene que seguir ahí
 tal cual; si no, la fase PANEL se para y lo dice.
+
+Para probarla con datos reales sin esperar a una pasada:
+
+```
+python3 panel/rerender.py <panel ya generado.html> > nuevo.html
+```
+
+Saca los datos de un panel que generó el puente y los mete en la plantilla
+actual. Vale también para publicar con la plantilla nueva un panel generado
+con la anterior.
