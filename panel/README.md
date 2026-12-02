@@ -1,10 +1,13 @@
 # Panel de la campaña
 
 `plantilla.html` es el panel de seguimiento de la campaña de Mobiliario
-Urbano: secuencia de Apollo, aperturas, respuestas, rebotes, salud del
-dominio, inbound de la web (visitas a la landing, clics del banner de la
-home, leads del formulario), negocios en HubSpot y la lista completa de
-ayuntamientos con su estado.
+Urbano. Desde el 02/12 está ordenado para contestar a una pregunta: cómo va
+la secuencia nueva (la v5, desde el 24/11) y en qué se diferencia de lo
+anterior. De arriba abajo: el titular con el hallazgo y el embudo en seis
+cifras, qué hay que hacer hoy, «antes y ahora», el ritmo de envío frente al
+plan, los objetivos del plan, las respuestas, quién está abriendo, los
+negocios de HubSpot, la salud del envío, la web y la lista completa de
+ayuntamientos.
 
 No pide datos a nadie. La fase **PANEL** del puente
 (`bridge/apollo_hubspot_bridge.py`, cada media hora) los junta con sus
@@ -52,16 +55,42 @@ dato dentro, la página se ve igual en claude.ai, en el receptor
 | `inbound` | Secuencia INBOUND: `en_cadencia`, `terminados`, `respondieron`, `entregados`, `spam` |
 | `dns` | `consultado`, y los TXT `spf`, `dmarc`, `dkim` (`null` si no existen) |
 
-Lo que calcula la página a partir de eso: enviados = entregados + rebotados
-de cada paso; abiertos = contactos distintos con alguna apertura;
-pendientes = lista menos los que ya están en la secuencia; clics del banner =
-visitas con `utm_source=home&utm_medium=banner`; salud del dominio = 25 SPF
-+ 25 DKIM propio (10 si firma Google) + 20 DMARC (10 si `pct<100`) + 20
-rebotes <2 % (10 si <4 %) + 10 sin spam. Los rebotes de la salud son los
-**posteriores al relanzamiento** (seguimientos del correo 2 en adelante más
-los primeros correos que ya han salido a los inscritos desde el 14/10; los
-que esperan en cola no cuentan como enviados): los de septiembre venían de
-la lista sin verificar y se enseñan aparte, como acumulado.
+## Antes y ahora
+
+La página reparte cada contacto en una de dos secuencias:
+
+- **Ahora** (la secuencia nueva): el primer correo salió después del corte
+  (`CORTE`, 24/11 a las 17:00 UTC), o está inscrito y espera en cola, o es
+  uno de los 7 contactos con nombre de la lista antigua que nunca habían
+  recibido nada y entraron ese día (`NOMINALES`: no tienen `primer` porque
+  se inscribieron antes del relanzamiento).
+- **Antes**: todos los demás. Sus cifras están cerradas y van fijas en la
+  plantilla (`ANTES` y `BASE`): 112 correos 1 enviados, 98 entregados y 14
+  rebotados según los contadores de Apollo del 24/11 a las 18:51; 297
+  correos entre los cinco pasos; 46 contactos con alguna apertura; 14 de 31
+  abrieron el correo 1. Fijas, porque `aperturas[]` solo trae 45 días y los
+  pasos borrados de Apollo ya no cuentan. Solo sus respuestas se siguen
+  leyendo de `D`.
+
+Lo que calcula a partir de `D`: enviado = con `primer` posterior al corte (o
+de `NOMINALES`); entregado = enviado y no rebotado; abrió = alguna apertura
+creíble posterior al corte; respondió = estado `respondido` o
+`reunion_agendada`; con interés = respuesta clasificada como interés en
+`NOTAS` o reunión agendada. En cada pasada compara su cuenta de enviados con
+el contador del paso 1 de Apollo menos `BASE.c1` y avisa si no cuadran.
+
+`NOTAS` es lo único que se mantiene a mano: qué dijo cada respuesta, por
+correo del contacto. Una respuesta que no esté ahí sale como «sin
+clasificar» y aparece en «Qué hay que hacer hoy».
+
+El plan (`PLAN`: 7 nuevos por día laborable desde el 25/11) y sus umbrales
+vienen de `campana/plan.md`. La salud del dominio no cambia: 25 SPF + 25 DKIM
+propio (10 si firma Google) + 20 DMARC (10 si `pct<100`) + 20 rebotes <2 %
+(10 si <4 %) + 10 sin spam, con los rebotes **posteriores al relanzamiento**
+del 14/10 (seguimientos del correo 2 en adelante más los primeros correos
+que ya han salido a los inscritos desde esa fecha; los que esperan en cola
+no cuentan como enviados). Clics del banner = visitas con
+`utm_source=home&utm_medium=banner`.
 
 ## Cambiar la plantilla
 
@@ -70,3 +99,13 @@ script (`node --check` sobre el bloque `<script>` o abriéndola en el
 navegador: sin datos enseña el aviso y nada más) y en la siguiente pasada
 del puente sale ya rellena. El hueco `/*DATOS*/null` tiene que seguir ahí
 tal cual; si no, la fase PANEL se para y lo dice.
+
+Para probarla con datos reales sin esperar a una pasada:
+
+```
+python3 panel/rerender.py <panel ya generado.html> > nuevo.html
+```
+
+Saca los datos de un panel que generó el puente y los mete en la plantilla
+actual. Vale también para publicar con la plantilla nueva un panel generado
+con la anterior.
