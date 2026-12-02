@@ -198,6 +198,23 @@ h3{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:-.01
 .tabla td.mun{font-family:var(--display);font-weight:900;letter-spacing:-.01em;white-space:nowrap}
 .tabla td .who{display:block;font:400 12px var(--body);color:var(--muted);letter-spacing:0}
 .tabla td small{display:block;color:var(--muted);font-size:12px}
+/* categorías ordenadas, de lejos a cerca de quien compra, y el texto que va dentro de cada tramo */
+:root{--s1:#9DBAC1;--s2:#7FA3AC;--s3:#5B7F88;--s4:#1E6778;--i1:#101820;--i2:#101820;--i3:#FFFFFF;--i4:#FFFFFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#4E8C9A;--s2:#7FA3AC;--s3:#A9C3C9;--s4:#D6E6E9;--i1:#FFFFFF;--i2:#101820;--i3:#101820;--i4:#101820}}
+:root[data-theme="dark"]{--s1:#4E8C9A;--s2:#7FA3AC;--s3:#A9C3C9;--s4:#D6E6E9;--i1:#FFFFFF;--i2:#101820;--i3:#101820;--i4:#101820}
+.seg{display:flex;gap:2px;height:28px;margin-top:6px}
+.sg{display:flex;align-items:center;padding-left:8px;font:900 13px var(--display);border-radius:4px;white-space:nowrap}
+.sg.s1,.sw.s1{background:var(--s1)} .sg.s2,.sw.s2{background:var(--s2)} .sg.s3,.sw.s3{background:var(--s3)} .sg.s4,.sw.s4{background:var(--s4)} .sg.s5,.sw.s5{background:var(--accent)}
+.sg.s1{color:var(--i1)} .sg.s2{color:var(--i2)} .sg.s3{color:var(--i3)} .sg.s4{color:var(--i4)} .sg.s5{color:#101820}
+.seg-t{font-size:13px;color:var(--muted);margin-top:14px}
+.seg-t b{color:var(--fg);font:900 14.5px var(--display);margin-right:8px}
+.dias.ancho .col{flex-basis:26px}
+.dia .b + .b{border-radius:0;margin-top:2px}
+.dias-x.ajusta span{white-space:normal;line-height:1.25}
+#nuevos{table-layout:fixed}
+#nuevos td.mun{white-space:normal}
+#nuevos td{overflow-wrap:anywhere}
+.apila{display:grid;gap:34px;align-content:start}
 details{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
 summary{cursor:pointer;font:900 14px var(--display);color:var(--fg);text-transform:uppercase;letter-spacing:-.01em}
 details ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;max-width:92ch}
@@ -207,8 +224,8 @@ details b{font-weight:500;color:var(--fg)}
 <header class="band">
   <div class="wrap">
     <div class="tit">
-      <p class="eyebrow">Mobiliario urbano · Ayuntamientos del Mediterráneo</p>
-      <h1><span id="titular">Estado de la campaña</span> <small id="subtit">…</small></h1>
+      <p class="eyebrow">Ayuntamientos del Mediterráneo · desde el 24 de noviembre</p>
+      <h1>Campaña mobiliario urbano nueva <small id="subtit">…</small></h1>
     </div>
     <div class="estado" id="estado" aria-live="polite">
       <div id="e-seq"><span>Secuencia</span><b class="sk">…</b></div>
@@ -251,25 +268,15 @@ details b{font-weight:500;color:var(--fg)}
       <section aria-labelledby="h-cmp">
         <h2 id="h-cmp">Antes y ahora</h2>
         <p class="sub">«Antes» es todo lo enviado del 15 de septiembre al 24 de noviembre, con la lista antigua. «Ahora» es la secuencia nueva, en marcha desde el 24 de noviembre a las 18:00, tras el diagnóstico del 20/11.</p>
-        <div class="g2 cmpg">
+        <p class="ley"><span><span class="sw"></span>Antes, del 15/09 al 24/11</span><span><span class="sw ah"></span>Ahora, desde el 24/11</span></p>
+        <div class="g2">
           <div>
-            <h3 style="margin-top:0">Qué ha cambiado</h3>
-            <table class="cmp stack">
-              <thead><tr><th></th><th><span class="sw"></span>Antes</th><th><span class="sw ah"></span>Ahora</th></tr></thead>
-              <tbody>
-                <tr><td>A quién</td><td class="an" data-l="Antes">Al buzón que hubiera: 70 de los 93 contactados eran la puerta genérica (info@, ajuntament@) o contratación y registro.</td><td data-l="Ahora">Al área que compra y mantiene el mobiliario (Servicios, Vía Pública, Medio Ambiente, Playas) o a su concejal delegado. Dos por municipio.</td></tr>
-                <tr><td>Municipios</td><td class="an" data-l="Antes">Costeros, sin filtro de tamaño.</td><td data-l="Ahora">Costeros de 5.000 a 50.000 habitantes: 177, y primero los 111 con Bandera Azul.</td></tr>
-                <tr><td>Lista</td><td class="an" data-l="Antes">Importada de una vez y sin verificar: 11 rebotes en la tanda de septiembre.</td><td data-l="Ahora">La lee el agente de prospección en las webs municipales, 5 municipios al día.</td></tr>
-                <tr><td>Correos</td><td class="an" data-l="Antes">5 a lo largo de 23 días (3 desde el 20/11).</td><td data-l="Ahora">2: el correo 1 y un seguimiento a los 7 días, primero para quien abrió.</td></tr>
-                <tr><td>Asunto</td><td class="an" data-l="Antes">«{{municipio}} y el Mediterráneo: ¿tenéis algo en marcha?»</td><td data-l="Ahora">«¿Mobiliario urbano en {{municipio}}?» Corto, en pregunta y con el nombre del municipio, según el estudio de Belkins sobre 5,5 millones de correos en frío.</td></tr>
-                <tr><td>Mensaje</td><td class="an" data-l="Antes">Presentación y casos (Calpe, Dénia, Benidorm). Pedía una reunión.</td><td data-l="Ahora">Una sola pregunta: «¿quién lo lleva?». Contrato menor y la foto de Benidorm dentro del correo; el seguimiento habla del presupuesto de 2027.</td></tr>
-                <tr><td>Ritmo</td><td class="an" data-l="Antes">8 correos al día, 2 ayuntamientos nuevos.</td><td data-l="Ahora" id="cmp-ritmo">10 al día: 7 nuevos y 3 seguimientos.</td></tr>
-              </tbody>
-            </table>
+            <h3 style="margin-top:8px">En números</h3>
+            <div id="columnas"><div class="sk">…</div></div>
+            <p class="nota" id="columnas-nota"></p>
           </div>
           <div>
-            <h3 style="margin-top:0">Qué ha pasado</h3>
-            <p class="ley"><span><span class="sw ah"></span>Ahora, desde el 24/11</span><span><span class="sw"></span>Antes, del 15/09 al 24/11</span></p>
+            <h3 style="margin-top:8px">En porcentaje</h3>
             <div class="pares" id="pares"><div class="sk">…</div></div>
             <p class="nota" id="pares-nota"></p>
           </div>
@@ -277,21 +284,64 @@ details b{font-weight:500;color:var(--fg)}
       </section>
 
       <div class="g2">
-        <section aria-labelledby="h-plan">
-          <h2 id="h-plan">Frente al plan</h2>
-          <p class="sub">El plan son 7 ayuntamientos nuevos por día laborable desde el 25 de noviembre.</p>
-          <div class="bars fijo" id="ritmo"><div class="sk">…</div></div>
-          <p class="nota" id="ritmo-nota"></p>
+        <section aria-labelledby="h-sem">
+          <h2 id="h-sem">Correos enviados por semana</h2>
+          <p class="sub">Todos los correos de la campaña desde el relanzamiento de octubre, por la semana en que salieron.</p>
+          <div id="semanas"><div class="sk">…</div></div>
+          <p class="nota" id="sem-nota"></p>
         </section>
-        <section aria-labelledby="h-obj">
-          <h2 id="h-obj">Objetivos del plan</h2>
-          <p class="sub">Los umbrales que fijó el plan del 24/11 para decidir si se cambia algo.</p>
-          <table class="obj stack">
-            <thead><tr><th>Indicador</th><th>Objetivo</th><th>Ahora</th><th>Estado</th></tr></thead>
-            <tbody id="objetivos"><tr><td colspan="4" class="sk">…</td></tr></tbody>
-          </table>
+        <section aria-labelledby="h-quien">
+          <h2 id="h-quien">A quién se escribe</h2>
+          <p class="sub">De la puerta genérica, que abre y no puede comprar, a la persona del área que lleva el mobiliario.</p>
+          <div id="quien"><div class="sk">…</div></div>
         </section>
       </div>
+
+      <div class="g2 cmpg">
+        <section aria-labelledby="h-cambio">
+          <h2 id="h-cambio">Qué ha cambiado</h2>
+          <p class="sub">Lo que se decidió tras el diagnóstico del 20/11.</p>
+          <table class="cmp stack">
+            <thead><tr><th></th><th><span class="sw"></span>Antes</th><th><span class="sw ah"></span>Ahora</th></tr></thead>
+            <tbody>
+              <tr><td>A quién</td><td class="an" data-l="Antes">Al buzón que hubiera: 70 de los 93 contactados eran la puerta genérica (info@, ajuntament@) o contratación y registro.</td><td data-l="Ahora">Al área que compra y mantiene el mobiliario (Servicios, Vía Pública, Medio Ambiente, Playas) o a su concejal delegado. Dos por municipio.</td></tr>
+              <tr><td>Municipios</td><td class="an" data-l="Antes">Costeros, sin filtro de tamaño.</td><td data-l="Ahora">Costeros de 5.000 a 50.000 habitantes: 177, y primero los 111 con Bandera Azul.</td></tr>
+              <tr><td>Lista</td><td class="an" data-l="Antes">Importada de una vez y sin verificar: 11 rebotes en la tanda de septiembre.</td><td data-l="Ahora">La lee el agente de prospección en las webs municipales, 5 municipios al día.</td></tr>
+              <tr><td>Correos</td><td class="an" data-l="Antes">5 a lo largo de 23 días (3 desde el 20/11).</td><td data-l="Ahora">2: el correo 1 y un seguimiento a los 7 días, primero para quien abrió.</td></tr>
+              <tr><td>Asunto</td><td class="an" data-l="Antes">«{{municipio}} y el Mediterráneo: ¿tenéis algo en marcha?»</td><td data-l="Ahora">«¿Mobiliario urbano en {{municipio}}?» Corto, en pregunta y con el nombre del municipio, según el estudio de Belkins sobre 5,5 millones de correos en frío.</td></tr>
+              <tr><td>Mensaje</td><td class="an" data-l="Antes">Presentación y casos (Calpe, Dénia, Benidorm). Pedía una reunión.</td><td data-l="Ahora">Una sola pregunta: «¿quién lo lleva?». Contrato menor y la foto de Benidorm dentro del correo; el seguimiento habla del presupuesto de 2027.</td></tr>
+              <tr><td>Ritmo</td><td class="an" data-l="Antes">8 correos al día, 2 ayuntamientos nuevos.</td><td data-l="Ahora" id="cmp-ritmo">10 al día: 7 nuevos y 3 seguimientos.</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <div class="apila">
+          <section aria-labelledby="h-plan">
+            <h2 id="h-plan">Frente al plan</h2>
+            <p class="sub">El plan son 7 ayuntamientos nuevos por día laborable desde el 25 de noviembre.</p>
+            <div class="bars fijo" id="ritmo"><div class="sk">…</div></div>
+            <p class="nota" id="ritmo-nota"></p>
+          </section>
+          <section aria-labelledby="h-obj">
+            <h2 id="h-obj">Objetivos del plan</h2>
+            <p class="sub">Los umbrales que fijó el plan del 24/11 para decidir si se cambia algo.</p>
+            <table class="obj stack">
+              <thead><tr><th>Indicador</th><th>Objetivo</th><th>Ahora</th><th>Estado</th></tr></thead>
+              <tbody id="objetivos"><tr><td colspan="4" class="sk">…</td></tr></tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+
+      <section aria-labelledby="h-nuevos">
+        <h2 id="h-nuevos">Los contactos de la secuencia nueva</h2>
+        <p class="sub" id="nuevos-sub">A quién se está escribiendo ahora y de dónde sale cada contacto.</p>
+        <div id="origen"></div>
+        <div class="tabla" style="margin-top:14px"><table id="nuevos">
+          <thead><tr><th style="width:17%">Ayuntamiento</th><th style="width:22%">Contacto</th><th style="width:22%">Cargo</th><th style="width:17%">De dónde sale</th><th style="width:11%">Correo 1</th><th style="width:11%">Estado</th></tr></thead>
+          <tbody><tr><td colspan="6" class="sk">…</td></tr></tbody>
+        </table></div>
+        <button class="ir" id="ir-antes" type="button">Ver los contactos de antes</button>
+      </section>
     </div>
 
     <!-- ================= HOY Y PENDIENTES ================= -->
@@ -430,6 +480,7 @@ details b{font-weight:500;color:var(--fg)}
           <li><b>Abrió.</b> Alguna carga creíble del píxel propio después del envío. Se descartan las descargas automáticas de los 3 minutos siguientes al envío y las ráfagas internas. Quien lee con las imágenes bloqueadas no aparece: mide menos de lo real, no más. «Aperturas» son cargas; «momentos distintos», aperturas separadas por más de 30 minutos.</li>
           <li><b>Respondió.</b> Contacto con estado «respondido» o «reunión agendada» en HubSpot. El contador de respuestas de Apollo no se usa: cuenta de más.</li>
           <li><b>Con interés.</b> Respuesta leída y clasificada a mano como interés, o reunión agendada. La etapa «Muestra interés» de HubSpot no cuenta.</li>
+          <li><b>De dónde sale cada contacto.</b> De Apollo: «volcado de septiembre» es el CSV importado el 02/09; «agente semanal de Apollo», una persona encontrada en la base de datos de Apollo por la rutina semanal; «agente de prospección», un contacto leído en la web del ayuntamiento. Que Apollo dé un correo por verificado no garantiza que llegue.</li>
           <li><b>Plan.</b> 7 ayuntamientos nuevos por día laborable desde el 25/11 y 3 seguimientos al día, a los 7 días del correo 1 (plan del 24/11). Los festivos no se descuentan.</li>
           <li><b>Salud del dominio.</b> 25 SPF + 25 DKIM propio (10 si firma Google) + 20 DMARC (10 si cubre menos del 100 %) + 20 rebotes bajo el 2 % desde el relanzamiento del 14/10 (10 bajo el 4 %) + 10 sin bloqueos de spam.</li>
           <li><b>Fuentes.</b> Apollo: secuencia «OUTBOUND · Mobiliario Urbano — Ayuntamientos». HubSpot: contactos con <code>campana_apollo = mobiliario_urbano</code>, sus correos y el pipeline Mobiliario Urbano. Aperturas y visitas: receptor propio en Google Apps Script. DNS público del dominio. <span id="src-gen"></span></li>
@@ -456,6 +507,36 @@ const ANTES={env:112,ent:98,reb:14,correos:297,abr:46,c1ent:31,c1abr:14};
 // municipio en Apollo) y entraron en la secuencia nueva el 24/11, con la hora a la que salió su
 // correo 1 (leída en HubSpot el 02/12). Solo hace falta mientras el puente no mande `envios`.
 const HORA_C1={'etoledo@vilanova.cat':'2026-11-27T09:00:28Z','pbofill@guixols.cat':'2026-11-27T09:11:24Z','susa.bonilla@calonge.cat':'2026-11-30T09:02:02Z','rferre@calafell.org':'2026-12-01T09:02:57Z','manuel.reyes@castelldefels.org':'2026-12-01T09:13:45Z','jtort@gava.cat':'2026-12-02T09:07:16Z','rpalomeque@palafrugell.net':'2026-12-02T09:17:19Z'};
+// Cargo y origen de los contactos de la secuencia nueva, leídos en Apollo el 02/12:
+// [cargo, origen, papel, nombre, alta en Apollo, aviso]. Solo hace falta mientras el puente
+// no mande `cargo`, `alta`, `fuente` y `v2`; con ellos la página lo deduce sola.
+const FICHA={
+  'operez@lalfas.com':['Concejal delegado de Servicios Técnicos y Limpieza Viaria','web','concejal','Óscar Pérez Quesada','2026-11-24'],
+  'lmmorant@lalfas.com':['Concejal de Medio Ambiente y Playas','web','concejal','Luis Miguel Morant Aparisi','2026-09-02'],
+  'mediambient@sitges.cat':['Buzón de Medio Ambiente','csv','buzon','','2026-09-02'],
+  'canet.mediambient@canetdemar.cat':['Buzón de Medio Ambiente','csv','buzon','','2026-09-02'],
+  'mediambient@ametllamar.cat':['Buzón de Medio Ambiente','csv','buzon','','2026-09-02'],
+  'ccid@vila-seca.cat':['Concejala de Innovación y Servicios al Territorio','apollo','concejal','Cristina Cid','2026-10-12'],
+  'rfabra@tarragona.cat':['Arquitecta en Servicios Técnicos de Urbanismo','apollo','otro','Rut Fabra','2026-10-12','141.000 habitantes: el plan dejaba fuera las ciudades de más de 100.000'],
+  'a.munoz@torredembarra.cat':['Concejala de Sostenibilidad, Salubridad y Bienestar Animal','apollo','concejal','Angie Muñoz','2026-10-12'],
+  'ngonzalez@elvendrell.net':['Arquitecta urbanista','apollo','otro','Noelia González','2026-10-12'],
+  'jrabat@svmontalt.cat':['Auxiliar administrativo en la Concejalía de Urbanismo y Medio Ambiente','apollo','otro','Joan Rabat Fajardo','2026-10-12'],
+  'amerino@ajmataro.cat':['Gerente municipal','apollo','otro','Toni Merino','2026-10-12','132.000 habitantes: el plan dejaba fuera las ciudades de más de 100.000'],
+  'lluchtj@premiademar.cat':['Jefe del Servicio de Medio Ambiente, Salud Pública y Bienestar Animal','apollo','tecnico','Jordi Lluch','2026-10-12'],
+  'perezjp@elprat.cat':['Teniente de alcalde de Acción Institucional, Proyectos Urbanos y Movilidad','apollo','concejal','Juan Pérez Castro','2026-10-12'],
+  'rferre@calafell.org':['Alcalde','apollo','alcalde','Ramon Ferre','2026-09-28'],
+  'etoledo@vilanova.cat':['Técnica de Medio Ambiente','apollo','tecnico','Ester Toledo','2026-09-28'],
+  'jtort@gava.cat':['Teniente de alcaldesa de Planificación Territorial y Medio Ambiente','apollo','concejal','Jordi Tort','2026-09-28'],
+  'manuel.reyes@castelldefels.org':['Alcalde','apollo','alcalde','Manu Reyes','2026-09-28'],
+  'rpalomeque@palafrugell.net':['Técnica de Medio Ambiente','apollo','tecnico','Rut Palomeque','2026-09-21'],
+  'susa.bonilla@calonge.cat':['Técnica de Medio Ambiente, Parques y Jardines','apollo','tecnico','Susa Bonilla','2026-09-21'],
+  'pbofill@guixols.cat':['Técnico de Medio Ambiente','apollo','tecnico','Pere Bofill Arbusa','2026-09-21']
+};
+const V2_DESDE=new Date('2026-11-20T00:00:00Z');   // el agente de prospección empezó a cargar contactos ese día
+// A quién se escribía antes, por tipo de buzón (diagnóstico del 20/11, 93 contactados).
+const TIPOS_Q=[['Puerta genérica','s1'],['Contratación y registro','s2'],['Alcaldía','s3'],['Buzón del área','s4'],['Persona con nombre','s5']];
+const ANTES_Q=[53,17,6,13,4];
+const ORIGEN={apollo:['Agente semanal de Apollo','s3'],csv:['Volcado de septiembre','s1'],web:['Agente de prospección, en la web municipal','s5'],otro:['Sin dato','s2']};
 // Qué dijo cada respuesta, leída a mano. Una respuesta que no esté aquí sale como «sin clasificar».
 const NOTAS={
   'ajuntament@salou.cat':{t:'proc',d:'El servicio de planeamiento remite a la sede electrónica y al perfil del contratante, donde salen las licitaciones.'},
@@ -554,6 +635,7 @@ const tile=(sel,i,v,s)=>{ const t=$(sel).children[i]; t.querySelector('.v').text
 /* ---------- contactos: a qué secuencia pertenece cada uno y qué se le ha enviado ---------- */
 const apPor={};
 AP.forEach(a=>{ const e=(a.email||'').toLowerCase(), d=fecha(a.fecha); if(e&&d) (apPor[e]=apPor[e]||[]).push({d,paso:String(a.paso||'?')}); });
+const papelDe=(cargo,who)=>!cargo&&!who?'buzon':(/tinent|teniente|concej|regidor/i.test(cargo)?'concejal':(/alcald/i.test(cargo)?'alcalde':(/t[eè]cnic|cap de servei|jefe|responsable/i.test(cargo)?'tecnico':'otro')));
 const momentos=xs=>{ let n=0, ult=null; xs.forEach(a=>{ if(!ult||a.d-ult>30*MIN) n++; ult=a.d; }); return n; };
 const C=(H.contactos||[]).map(c=>{
   const e=(c.email||'').toLowerCase(), insc=fecha(c.insc), p='primer' in c?fecha(c.primer):null;
@@ -568,7 +650,9 @@ const C=(H.contactos||[]).map(c=>{
   const aps=(apPor[e]||[]).slice().sort((a,b)=>a.d-b.d);
   const apsN=c1?aps.filter(x=>x.d>=c1):[];
   const r=fecha(c.resp), respondio=c.estado==='respondido'||c.estado==='reunion_agendada';
-  return {id:c.id,mun:c.mun||'(sin municipio)',who:c.who||'',e,estado:c.estado||'',insc,c1,seg,env:!!c1,cola:cola&&!c1,fase,nominal:fase==='nueva'&&!('primer' in c),aps,apsN,mom:momentos(apsN),r,respondio,nota:NOTAS[e]||null};
+  const f=FICHA[e]||[], cargo=c.cargo||f[0]||'', who=c.who||f[3]||'', alta=fecha(c.alta)||fecha(f[4]);
+  const origen=!c.fuente?(f[1]||''):(c.fuente==='csv_import'?'csv':(c.fuente==='api'&&alta&&alta<V2_DESDE?'apollo':(c.v2?'web':(c.fuente==='api'?'apollo':'otro'))));
+  return {cargo,alta,origen,papel:c.cargo?papelDe(cargo,who):(f[2]||papelDe(cargo,who)),aviso:f[5]||'',verif:c.verif||'',v2:!!c.v2,todos:todos||[],id:c.id,mun:c.mun||'(sin municipio)',who,e,estado:c.estado||'',insc,c1,seg,env:!!c1,cola:cola&&!c1,fase,nominal:fase==='nueva'&&!('primer' in c),aps,apsN,mom:momentos(apsN),r,respondio,nota:NOTAS[e]||null};
 });
 const interes=c=>c.estado==='reunion_agendada'||(c.nota&&c.nota.t==='int');
 const NV=C.filter(c=>c.fase==='nueva');
@@ -591,12 +675,22 @@ const muestra=nEnt<30;
 const sinResp=nAbr.filter(c=>!c.respondio).sort((a,b)=>(b.mom-a.mom)||(b.apsN.length-a.apsN.length));
 const calientes=sinResp.filter(c=>c.mom>=2||c.apsN.length>=3);
 const veces=c=>`${pl(c.apsN.length,'apertura','aperturas')}${c.mom>1?` en ${c.mom} momentos distintos`:''}`;
+const estadoDe=c=>{
+  if(c.estado==='rebotado') return ['Rebotado','neg'];
+  if(c.respondio) return [c.estado==='reunion_agendada'?'Reunión':'Respondió','pos'];
+  if(c.cola) return ['En cola',''];
+  if(c.fase==='nueva') return c.apsN.length?['Abrió','med']:(c.env?['Correo 1 enviado','']:['Sin enviar','neg']);
+  if(c.estado==='finalizado') return ['Sin respuesta','neg'];
+  if(c.estado==='enviado'||c.estado==='abierto') return ['Inscrito, sin enviar','neg'];
+  return c.estado?[c.estado,'']:null;
+};
+const tope1=paso(1).tope;   // el tope diario del correo 1 en Apollo, si el puente lo manda
+const colHtml=(v,cls,que,alto,max)=>`<span class="col" title="${que}: ${v}"><span class="n${v?'':' cero'}">${v}</span><span class="b ${cls}" style="height:${v?Math.max(2,Math.round(alto*v/max)):0}px"></span></span>`;
 
 /* ---------- cabecera ---------- */
 (function(){
   const t=nInt.length?`${pl(nInt.length,'respuesta','respuestas')} con interés`:(nResp.length?`${pl(nResp.length,'respuesta','respuestas')}, ninguna con interés`:'Sin respuestas todavía');
-  $('#titular').textContent=t;
-  $('#subtit').textContent=`La secuencia nueva lleva ${pl(nEnv.length,'correo enviado','correos enviados')} desde el 24 de noviembre`+(nEnv.length<0.6*planHoy?`; el plan eran ${planHoy}.`:'.')+(nCola.length?` ${pl(nCola.length,'ayuntamiento inscrito espera','ayuntamientos inscritos esperan')} el suyo.`:'');
+  $('#subtit').textContent=`${t}. La secuencia nueva lleva ${pl(nEnv.length,'correo enviado','correos enviados')} desde el 24 de noviembre`+(nEnv.length<0.6*planHoy?`; el plan eran ${planHoy}.`:'.')+(nCola.length?` ${pl(nCola.length,'ayuntamiento inscrito espera','ayuntamientos inscritos esperan')} el suyo.`:'');
   $('#e-seq').innerHTML=`<span>Secuencia</span><b>${A.active?'Activa':'Pausada'}</b>`;
   $('#e-cap').innerHTML=`<span>Tope de Apollo</span><b>${esc(A.max_emails_per_day??'—')} al día</b>`;
   const horas=(Date.now()-generado.getTime())/36e5;
@@ -616,21 +710,56 @@ const veces=c=>`${pl(c.apsN.length,'apertura','aperturas')}${c.mom>1?` en ${c.mo
   const st=(c,t)=>`<span class="st ${c}">${t}</span>`;
   const abrP=nEnt?nAbr.length/nEnt:0, vuelven=nAbr.filter(c=>c.mom>=2).length;
   const p=[
-    ['Envíos',ritmo>=0.85*PLAN.nuevos?st('ok','Al ritmo'):st('act','Por debajo del plan'),`Han salido ${nEnv.length} de los ${planHoy} correos 1 previstos: ${dec(ritmo)} al día y el plan son ${PLAN.nuevos}.`+(nCola.length?` ${pl(nCola.length,'ayuntamiento inscrito espera','ayuntamientos inscritos esperan')} el suyo.`:'')],
+    ['Envíos',ritmo>=0.85*PLAN.nuevos?st('ok','Al ritmo'):st('act','Por debajo del plan'),`Han salido ${nEnv.length} de los ${planHoy} correos 1 previstos: ${dec(ritmo)} al día y el plan son ${PLAN.nuevos}.`+(tope1!=null&&tope1<PLAN.nuevos?` El correo 1 tiene su propio tope en Apollo y está en ${tope1} al día.`:'')+(nCola.length?` ${pl(nCola.length,'ayuntamiento inscrito espera','ayuntamientos inscritos esperan')} el suyo.`:'')],
     ['Aperturas',nEnt<20?st('','Poca muestra'):(abrP<0.30?st('act','Bajas'):st('ok','Bien')),`Ha abierto el ${pc(nAbr.length,nEnt)} de los entregados (${nAbr.length} de ${nEnt}); antes, el ${pc(ANTES.c1abr,ANTES.c1ent)} en el correo 1.`+(vuelven?` ${vuelven===1?'Uno ha vuelto':`${vuelven} han vuelto`} a abrirlo en otro momento y no ${vuelven===1?'ha':'han'} contestado.`:'')],
     ['Respuestas',nInt.length?st('ok','Con interés'):(nResp.length?st('','Sin interés'):(nEnv.length<60?st('','Poca muestra'):st('act','Sin respuesta'))),(nResp.length?`${pl(nResp.length,'respuesta','respuestas')} a la secuencia nueva, ${nInt.length} con interés.`:'Nadie ha contestado todavía a la secuencia nueva.')+` En toda la campaña van ${pl(RESP.length,'respuesta','respuestas')} y ${RESP.filter(interes).length} con interés.`]
   ];
   $('#puntos').innerHTML=p.map(x=>`<div class="punto"><h3>${x[0]} ${x[1]}</h3><p>${x[2]}</p></div>`).join('');
 
-  $('#cmp-ritmo').innerHTML=`10 al día: 7 nuevos y 3 seguimientos.<small>En la práctica, ${dec(ritmo)} correos 1 al día desde el 25/11.</small>`;
-  const fila=(nom,cls,a,b)=>`<div class="par-r" title="${nom}: ${a} de ${b}"><span class="nom">${nom}</span><div class="trk" role="img" aria-label="${nom}: ${pc(a,b)}, ${a} de ${b}"><div class="fil ${cls}" style="width:${b?Math.max(a?1.5:0,100*a/b):0}%"></div></div><span class="val">${pc(a,b)}<small>${a} de ${b}</small></span></div>`;
-  const par=(t,de,ah,an)=>`<div class="par"><div class="par-t">${t}<small>${de}</small></div>${fila('Ahora','ah',ah[0],ah[1])}${fila('Antes','an',an[0],an[1])}</div>`;
-  $('#pares').innerHTML=par('Llegan','de los enviados',[nEnt,nEnv.length],[ANTES.ent,ANTES.env])
-    +par('Abren el correo 1','de los entregados',[nAbr.length,nEnt],[ANTES.c1abr,ANTES.c1ent])
-    +par('Responden','de los entregados',[nResp.length,nEnt],[aResp.length,ANTES.ent])
-    +par('Responden con interés','de los entregados',[nInt.length,nEnt],[aInt.length,ANTES.ent]);
-  $('#pares-nota').textContent=`Antes: ${ANTES.env} contactos y ${ANTES.correos} correos en diez semanas, hasta cinco por contacto; contando todos, abrió alguno el ${pc(ANTES.abr,ANTES.ent)} (${ANTES.abr} de ${ANTES.ent}). Ahora: ${pl(nEnv.length,'contacto','contactos')} y un solo correo cada uno de momento.`+(muestra?' Es poca muestra para comparar: el plan decide con unos 100 enviados.':'');
+  // antes y ahora, en números
+  const G=[['Correos 1 enviados',ANTES.env,nEnv.length],['Entregados',ANTES.ent,nEnt],['Abrieron',ANTES.abr,nAbr.length],['Respondieron',aResp.length,nResp.length],['Con interés',aInt.length,nInt.length]];
+  const mx=Math.max(1,...G.flatMap(g=>[g[1],g[2]]));
+  $('#columnas').innerHTML=`<div class="dias ancho" role="img" aria-label="${G.map(g=>`${g[0]}: antes ${g[1]}, ahora ${g[2]}`).join('; ')}">`+G.map(g=>`<div class="dia">${colHtml(g[1],'',g[0]+', antes',122,mx)}${colHtml(g[2],'sale',g[0]+', ahora',122,mx)}</div>`).join('')+`</div><div class="dias-x ajusta">${['Enviados','Entregados','Abrieron','Respuestas','Con interés'].map(x=>`<span>${x}</span>`).join('')}</div>`;
+  $('#columnas-nota').textContent=`Antes se escribió a ${ANTES.env} contactos en diez semanas. Ahora, a ${nEnv.length} en ${pl(diasLab,'día laborable','días laborables')}`+(nCola.length?`, y otros ${nCola.length} esperan su correo`:'')+`. «Abrieron» cuenta antes cualquiera de los hasta cinco correos; ahora solo ha salido el primero.`;
 
+  // antes y ahora, en porcentaje
+  const fila=(nom,cls,a,b)=>`<div class="par-r" title="${nom}: ${a} de ${b}"><span class="nom">${nom}</span><div class="trk" role="img" aria-label="${nom}: ${pc(a,b)}, ${a} de ${b}"><div class="fil ${cls}" style="width:${b?Math.max(a?1.5:0,100*a/b):0}%"></div></div><span class="val">${pc(a,b)}<small>${a} de ${b}</small></span></div>`;
+  const par=(t,de,an,ah)=>`<div class="par"><div class="par-t">${t}<small>${de}</small></div>${fila('Antes','an',an[0],an[1])}${fila('Ahora','ah',ah[0],ah[1])}</div>`;
+  $('#pares').innerHTML=par('Llegan','de los enviados',[ANTES.ent,ANTES.env],[nEnt,nEnv.length])
+    +par('Abren el correo 1','de los entregados',[ANTES.c1abr,ANTES.c1ent],[nAbr.length,nEnt])
+    +par('Responden','de los entregados',[aResp.length,ANTES.ent],[nResp.length,nEnt])
+    +par('Responden con interés','de los entregados',[aInt.length,ANTES.ent],[nInt.length,nEnt]);
+  $('#pares-nota').textContent=`El correo 1 de antes solo se pudo medir en ${ANTES.c1ent} contactos; contando los cinco correos, abrió alguno el ${pc(ANTES.abr,ANTES.ent)} (${ANTES.abr} de ${ANTES.ent}).`+(muestra?' Lo de ahora es poca muestra para comparar: el plan decide con unos 100 enviados.':'');
+
+  // correos por semana
+  const lunes=k=>{ const x=new Date(k+'T12:00:00Z'); x.setUTCDate(x.getUTCDate()-(x.getUTCDay()+6)%7); return x.toISOString().slice(0,10); };
+  const mas7=k=>{ const x=new Date(k+'T12:00:00Z'); x.setUTCDate(x.getUTCDate()+7); return x.toISOString().slice(0,10); };
+  const todos=C.flatMap(c=>c.todos);
+  if(todos.length){
+    const an={}, ah={}; let primero=todos[0];
+    todos.forEach(d=>{ if(d<primero) primero=d; const k=lunes(dk(d)), m=d>=CORTE?ah:an; m[k]=(m[k]||0)+1; });
+    const sems=[]; for(let k=lunes(dk(primero)); k<=lunes(hoyK); k=mas7(k)) sems.push(k);
+    const m=Math.max(1,...sems.map(k=>(an[k]||0)+(ah[k]||0))), alto=122;
+    $('#semanas').innerHTML=`<p class="ley"><span><span class="sw"></span>Con la secuencia de antes</span><span><span class="sw ah"></span>Con la nueva</span></p><div class="dias ancho" role="img" aria-label="Correos enviados por semana: ${sems.map(k=>`semana del ${dm(k)}, ${(an[k]||0)+(ah[k]||0)}`).join('; ')}">`
+      +sems.map(k=>{ const a=an[k]||0, h=ah[k]||0; return `<div class="dia"><span class="col" title="Semana del ${dm(k)}: ${a+h} correos${h?`, ${h} con la secuencia nueva`:''}"><span class="n${a+h?'':' cero'}">${a+h}</span>${h?`<span class="b sale" style="height:${Math.max(2,Math.round(alto*h/m))}px"></span>`:''}${a?`<span class="b" style="height:${Math.max(2,Math.round(alto*a/m))}px"></span>`:''}</span></div>`; }).join('')
+      +`</div><div class="dias-x">${sems.map(k=>`<span>${dm(k)}</span>`).join('')}</div>`;
+    const llenas=sems.slice(1).filter(k=>mas7(k)<=lunes(dk(CORTE))).map(k=>an[k]||0), med=mediana(llenas);
+    const nuevos=Object.values(ah).reduce((x,y)=>x+y,0), esta=(an[lunes(hoyK)]||0)+(ah[lunes(hoyK)]||0);
+    $('#sem-nota').textContent=(med!=null?`Hasta el 24/11 salían unos ${Math.round(med)} correos a la semana: el tope de entonces, 8 al día. `:'')+`Con la secuencia nueva han salido ${nuevos} en total; esta semana, ${esta}. Cada columna es la semana que empieza ese lunes. De la tanda de septiembre no hay fecha por correo.`;
+  } else $('#h-sem').closest('section').hidden=true;
+
+  // a quién se escribe
+  const ahoraQ=[0,0,0,0,0], porPapel={}; NV.forEach(c=>{ ahoraQ[c.papel==='buzon'?3:(c.papel==='alcalde'?2:4)]++; porPapel[c.papel]=(porPapel[c.papel]||0)+1; });
+  const tram=(vals,tot)=>`<div class="seg" role="img" aria-label="${TIPOS_Q.map((t,i)=>`${t[0]}: ${vals[i]}`).join(', ')}">`+vals.map((v,i)=>v?`<span class="sg ${TIPOS_Q[i][1]}" style="flex:${v} 1 0" title="${TIPOS_Q[i][0]}: ${v} de ${tot} (${pc(v,tot)})">${v/tot>=0.09?v:''}</span>`:'').join('')+'</div>';
+  const totA=ANTES_Q.reduce((a,b)=>a+b,0);
+  const pp=(k,uno,varios)=>porPapel[k]?[pl(porPapel[k],uno,varios)]:[];
+  $('#quien').innerHTML=`<p class="ley">${TIPOS_Q.map(t=>`<span><span class="sw ${t[1]}"></span>${t[0]}</span>`).join('')}</p>`
+    +`<p class="seg-t"><b>Antes</b>${totA} contactados hasta el 20/11</p>${tram(ANTES_Q,totA)}`
+    +`<p class="seg-t"><b>Ahora</b>${NV.length} en la secuencia nueva</p>${tram(ahoraQ,NV.length)}`
+    +`<p class="nota">Antes: ${ANTES_Q[0]} puertas genéricas, ${ANTES_Q[1]} buzones de contratación y registro, ${ANTES_Q[3]} buzones del área, ${ANTES_Q[2]} de alcaldía y ${ANTES_Q[4]} personas con nombre. Ahora: ${lista([...pp('tecnico','técnico de medio ambiente','técnicos de medio ambiente'),...pp('concejal','concejal o teniente de alcalde','concejales o tenientes de alcalde'),...pp('alcalde','alcalde','alcaldes'),...pp('otro','persona de otro puesto','personas de otros puestos'),...pp('buzon','buzón del área','buzones del área')])}.</p>`;
+
+  // qué ha cambiado y frente al plan
+  $('#cmp-ritmo').innerHTML=`10 al día: 7 nuevos y 3 seguimientos.<small>En la práctica, ${dec(ritmo)} correos 1 al día desde el 25/11.</small>`;
   barras($('#ritmo'),[{lab:'Plan a hoy',n:planHoy,cls:'pl',s:`${PLAN.nuevos} al día`},{lab:'Inscritos',n:nEnv.length+nCola.length,s:'en la secuencia'},{lab:'Correos 1 enviados',n:nEnv.length,cls:'hi',s:`${dec(ritmo)} al día`}],Math.max(planHoy,nEnv.length+nCola.length,1));
   if(hoyK<NAVIDAD){ const q=laborables(sig(hoyK),NAVIDAD).length; $('#ritmo-nota').textContent=`El presupuesto municipal de 2027 se cierra entre diciembre y febrero: lo que salga antes de Navidad llega a tiempo. Hasta el 23/12 quedan ${pl(q,'día laborable','días laborables')}: a ${PLAN.nuevos} al día caben ${PLAN.nuevos*q} ayuntamientos más; al ritmo actual, ${Math.round(ritmo*q)}.`; }
 
@@ -645,6 +774,16 @@ const veces=c=>`${pl(c.apsN.length,'apertura','aperturas')}${c.mom>1?` en ${c.mo
     ['Respuestas que dan un nombre','una de cada tres',`${conNombre} de ${nResp.length}`,nResp.length<15?falta(nResp.length,15,'respuestas'):(conNombre?st('ok','Bien'):st('act','Actuar'))]
   ];
   $('#objetivos').innerHTML=filas.map(f=>`<tr><td>${f[0]}</td><td data-l="Objetivo">${f[1]}</td><td data-l="Ahora">${f[2]}</td><td>${f[3]}</td></tr>`).join('');
+
+  // los contactos de la secuencia nueva y de dónde sale cada uno
+  const porO={}; NV.forEach(c=>{ const k=c.origen||'otro'; porO[k]=(porO[k]||0)+1; });
+  const ks=['apollo','csv','web','otro'].filter(k=>porO[k]);
+  $('#origen').innerHTML=`<div class="seg" role="img" aria-label="${ks.map(k=>`${ORIGEN[k][0]}: ${porO[k]}`).join(', ')}">`+ks.map(k=>`<span class="sg ${ORIGEN[k][1]}" style="flex:${porO[k]} 1 0" title="${ORIGEN[k][0]}: ${porO[k]} de ${NV.length}"></span>`).join('')+`</div><p class="ley" style="margin-top:8px">${ks.map(k=>`<span><span class="sw ${ORIGEN[k][1]}"></span>${ORIGEN[k][0]}: ${porO[k]}</span>`).join('')}</p>`;
+  const ver=NV.filter(c=>c.verif==='verified').length;
+  $('#nuevos-sub').textContent=`${pl(NV.length,'contacto','contactos')} en la secuencia nueva.`+(porO.apollo?` ${porO.apollo===1?'A uno lo encontró':`A ${porO.apollo} los encontró`} el agente semanal en la base de datos de Apollo, en septiembre y octubre.`:'')+(porO.csv?` ${porO.csv===1?'Uno viene':`${porO.csv} vienen`} del volcado de septiembre.`:'')+(porO.web?` ${porO.web===1?'Uno sale':`${porO.web} salen`} del agente de prospección, que lee las webs municipales.`:'')+(NV.some(c=>c.verif)?` Apollo da por verificados ${ver} de los ${NV.length} correos${nReb.length?`; aun así, ${nReb.length===1?'uno ha rebotado':`${nReb.length} han rebotado`}`:''}.`:'');
+  const deDonde=c=>c.origen==='apollo'?`Agente semanal de Apollo${c.alta?`, el ${fD(c.alta)}`:''}${c.v2?'; confirmado en la web municipal':''}`:(c.origen==='csv'?`Volcado de septiembre${c.v2?'; confirmado en la web municipal':''}`:(c.origen==='web'?'Agente de prospección, en la web municipal':'—'));
+  $('#nuevos tbody').innerHTML=NV.slice().sort((a,b)=>((a.c1?0:1)-(b.c1?0:1))||((a.c1||a.insc||0)-(b.c1||b.insc||0))).map(c=>{ const e=estadoDe(c);
+    return `<tr><td class="mun">${esc(c.mun)}${c.aviso?`<span class="who">${esc(c.aviso)}</span>`:''}</td><td>${esc(c.who||'Buzón')}<small>${esc(c.e)}</small></td><td>${esc(c.cargo||'—')}</td><td>${esc(deDonde(c))}</td><td>${c.c1?`${fD(c.c1)} · ${fH(c.c1)}`:(c.cola?`en cola desde el ${fD(c.insc)}`:'—')}</td><td>${e?`<span class="pill ${e[1]}">${esc(e[0])}</span>`:'—'}</td></tr>`; }).join('')||'<tr><td colspan="6" class="muted">Todavía no hay nadie en la secuencia nueva.</td></tr>';
 })();
 
 /* ================= SEGUIMIENTO ================= */
@@ -671,6 +810,7 @@ const diasEnvio=Object.keys(porDia).sort();
     const hasta=mdd(generado)>=19*60?hoyK:dk(new Date(generado.getTime()-DIA));
     const sin=laborables(PRIMER_DIA,hasta).filter(k=>!porDia[k]);
     if(sin.length) frases.push(`${sin.length===1?'Un día laborable':`${sin.length} días laborables`} sin ningún envío: ${lista(sin.slice(-6).map(dm))}.`);
+    if(tope1!=null) frases.push(`El tope del correo 1 en Apollo está en ${tope1} al día.`);
     if(nCola.length) frases.push(`A este ritmo, los ${nCola.length} que esperan tardan ${pl(Math.ceil(nCola.length/Math.max(mn,1)),'día laborable','días laborables')} en recibir su correo; a ${PLAN.nuevos} al día, ${pl(Math.ceil(nCola.length/PLAN.nuevos),'día','días')}.`);
   }
   $('#env-sub').textContent=frases.join(' ')||'Todavía no ha salido ningún correo de la secuencia nueva.';
@@ -765,15 +905,6 @@ const esBanner=v=>(v.utm_source||'').toLowerCase()==='home'&&(v.utm_medium||'').
 
 /* ================= AYUNTAMIENTOS ================= */
 let filtro='nueva', q='';
-const estadoDe=c=>{
-  if(c.estado==='rebotado') return ['Rebotado','neg'];
-  if(c.respondio) return [c.estado==='reunion_agendada'?'Reunión':'Respondió','pos'];
-  if(c.cola) return ['En cola',''];
-  if(c.fase==='nueva') return c.apsN.length?['Abrió','med']:(c.env?['Correo 1 enviado','']:['Sin enviar','neg']);
-  if(c.estado==='finalizado') return ['Sin respuesta','neg'];
-  if(c.estado==='enviado'||c.estado==='abierto') return ['Inscrito, sin enviar','neg'];
-  return c.estado?[c.estado,'']:null;
-};
 function renderTabla(){
   const deal={}; N.forEach(d=>{ const n=(d.nombre||'').replace(/^Mobiliario urbano\s*[—-]\s*/i,'').trim().toLowerCase(); if(n) deal[n]=d; });
   const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -781,11 +912,12 @@ function renderTabla(){
   const rows=C.filter(c=>pasa(c)&&(!q||norm(c.mun+' '+c.who+' '+c.e).includes(norm(q)))).sort((a,b)=>((b.c1||b.insc||0)-(a.c1||a.insc||0))||a.mun.localeCompare(b.mun,'es'));
   $('#tabla tbody').innerHTML=rows.map(c=>{ const e=estadoDe(c), d=deal[c.mun.toLowerCase()], ult=c.aps.length?c.aps[c.aps.length-1].d:null;
     const c1=c.c1?`${fD(c.c1)} · ${fH(c.c1)}`:(c.cola?`en cola desde el ${fD(c.insc)}`:'—');
-    return `<tr><td class="mun">${esc(c.mun)}<span class="who">${esc(c.who?c.who+' · '+c.e:c.e)}</span></td><td>${c.fase==='nueva'?'<span class="pill nv">Nueva</span>':'<span class="muted">Antigua</span>'}</td><td>${e?`<span class="pill ${e[1]}">${esc(e[0])}</span>`:'<span class="muted">sin inscribir</span>'}</td><td>${c1}</td><td>${ult?`${fD(ult)}${c.aps.length>1?` · ${c.aps.length} veces`:''}`:'—'}</td><td>${c.respondio?fD(c.r):'—'}</td><td>${d?esc(ETAPAS[d.etapa]||'—'):'<span class="muted">—</span>'}</td><td><a href="https://app.hubspot.com/contacts/26243090/record/0-1/${esc(c.id)}" target="_blank" rel="noopener">HubSpot ↗</a></td></tr>`; }).join('')||'<tr><td colspan="8" class="muted">Ningún contacto con ese filtro.</td></tr>';
+    return `<tr><td class="mun">${esc(c.mun)}<span class="who">${esc(c.who?c.who+' · '+c.e:c.e)}</span>${c.cargo?`<span class="who">${esc(c.cargo)}</span>`:''}</td><td>${c.fase==='nueva'?'<span class="pill nv">Nueva</span>':'<span class="muted">Antigua</span>'}</td><td>${e?`<span class="pill ${e[1]}">${esc(e[0])}</span>`:'<span class="muted">sin inscribir</span>'}</td><td>${c1}</td><td>${ult?`${fD(ult)}${c.aps.length>1?` · ${c.aps.length} veces`:''}`:'—'}</td><td>${c.respondio?fD(c.r):'—'}</td><td>${d?esc(ETAPAS[d.etapa]||'—'):'<span class="muted">—</span>'}</td><td><a href="https://app.hubspot.com/contacts/26243090/record/0-1/${esc(c.id)}" target="_blank" rel="noopener">HubSpot ↗</a></td></tr>`; }).join('')||'<tr><td colspan="8" class="muted">Ningún contacto con ese filtro.</td></tr>';
 }
 renderTabla();
 $('#filtros').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; filtro=b.dataset.f; document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b))); renderTabla(); });
 $('#q').addEventListener('input',e=>{ q=e.target.value.trim(); renderTabla(); });
+$('#ir-antes').addEventListener('click',()=>{ filtro='antigua'; document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f==='antigua'))); renderTabla(); ir('ayuntamientos'); });
 
 /* ================= HOY Y PENDIENTES ================= */
 (function(){
@@ -794,7 +926,7 @@ $('#q').addEventListener('input',e=>{ q=e.target.value.trim(); renderTabla(); })
   if(!A.active) pon('Amaia',`<b>La secuencia está pausada${A.status_reason?` (${esc(A.status_reason)})`:''}.</b> No sale ningún correo hasta que alguien la active en Apollo.`);
   if(A.max_emails_per_day!==TOPE) pon('Amaia',`<b>El tope de Apollo es ${esc(A.max_emails_per_day)} al día, no ${TOPE}.</b> Lo acordado son ${TOPE} correos al día contando los seguimientos.`);
   const viejos=nCola.filter(c=>c.insc&&laborables(sig(dk(c.insc)),hoyK).length>=2);
-  if(viejos.length) pon('Amaia',`<b>Revisar el tope del correo 1 en Apollo: tiene que ser 10.</b> ${pl(viejos.length,'ayuntamiento lleva','ayuntamientos llevan')} dos o más días laborables esperando su primer correo (${nombres(viejos,5)}); el que más, desde el ${fD(viejos[0].insc)}. Están saliendo ${dec(ritmo)} correos 1 al día y el plan son ${PLAN.nuevos}.`);
+  if(viejos.length||(tope1!=null&&tope1<PLAN.nuevos)) pon('Amaia',(tope1!=null&&tope1<PLAN.nuevos?`<b>Subir el tope del correo 1 en Apollo: está en ${tope1} al día y tiene que ser 10.</b> `:`<b>Revisar el tope del correo 1 en Apollo: tiene que ser 10.</b> `)+(!viejos.length?'':`${pl(viejos.length,'ayuntamiento lleva','ayuntamientos llevan')} dos o más días laborables esperando su primer correo (${nombres(viejos,5)}); el que más, desde el ${fD(viejos[0].insc)}. `)+`Están saliendo ${dec(ritmo)} correos 1 al día y el plan son ${PLAN.nuevos}.`);
   const entranHoy=NV.filter(c=>!c.nominal&&c.insc&&dk(c.insc)===hoyK).length;
   if(esLab(hoyK)&&mdd(generado)>=10*60&&entranHoy<PLAN.nuevos) pon('Agente',`<b>Hoy ${entranHoy===1?'ha entrado 1 ayuntamiento':`han entrado ${entranHoy} ayuntamientos`} de ${PLAN.nuevos}.</b> Si la lista de envío de Apollo se ha quedado sin contactos, el agente de prospección tiene que cargar más, y para eso necesita poder escribir en Apollo (modo Auto en su sesión). Si no es eso, mira la última pasada del puente.`);
   RESP.filter(c=>!c.nota&&!interes(c)).forEach(c=>pon('Amaia',`<b>Respuesta de ${esc(c.mun)} sin clasificar</b> (${fD(c.r)}). Hay que leerla y contestar el mismo día.`));

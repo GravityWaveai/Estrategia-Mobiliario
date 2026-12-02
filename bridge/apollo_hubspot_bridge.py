@@ -1680,6 +1680,33 @@ def hs_envios_a(emails, desde):
     return {e: sorted(horas) for e, horas in envios.items()}
 
 
+# Listas «V2 · …» de Apollo: las del agente de prospección, que lee las webs
+# municipales (campana/agente-prospeccion.md). Quien está en alguna pasó por él.
+LISTAS_V2 = {"6b05ad7fe36010001090c27a", "6b05afe23f10330014ba9177", "6b05af812376ca0010c7052a",
+             "6b05afecb69ae10014e36577", "6b05ad7fe36010001090c27b", "6b05b0451815c30018c5ece2",
+             "6b05ad7fe36010001090c27c", "6b05affd7a0aab001837b151"}
+
+
+def anotar_apollo(contactos, indice):
+    """Pone en cada contacto del panel lo que Apollo sabe de él: `cargo`,
+    `alta` (cuándo se creó en Apollo), `fuente` (csv_import, api, crm),
+    `verif` (el estado que Apollo da al correo) y `v2` si está en alguna lista
+    del agente de prospección. Y el nombre, cuando HubSpot no lo tiene. Con eso
+    el panel dice de dónde sale cada contacto sin llevarlo apuntado a mano."""
+    for c in contactos:
+        a = indice.get((c["email"] or "").lower())
+        if not a:
+            continue
+        for clave, campo in (("cargo", "title"), ("alta", "created_at"), ("fuente", "source"),
+                             ("verif", "email_status")):
+            if a.get(campo):
+                c[clave] = a[campo]
+        if LISTAS_V2 & set(a.get("label_ids") or []):
+            c["v2"] = True
+        if not c.get("who"):
+            c["who"] = " ".join(x for x in (a.get("first_name"), a.get("last_name")) if x)
+
+
 def anotar_envios(contactos, envios, rel):
     """Pone en cada contacto del panel `envios` (todas sus horas de envío) y,
     en los inscritos desde el relanzamiento, `primer`: la hora del primer
@@ -1705,6 +1732,10 @@ def datos_panel():
     for s in sorted(det.get("emailer_steps") or [], key=lambda s: s.get("position") or 0):
         t = toques.get(s.get("id")) or {}
         pasos.append({"position": s.get("position"), "wait_time": s.get("wait_time") or 0,
+                      # Cada paso tiene su propio tope diario, aparte del de la
+                      # secuencia. El 02/12 el del correo 1 estaba en 2 y por
+                      # eso salían 2 al día con el tope general en 10.
+                      "tope": s.get("max_emails_per_day"),
                       "delivered": _n(t.get("unique_delivered")),
                       "bounced": _n(t.get("unique_bounced")),
                       "replied": _n(t.get("unique_replied"))})
@@ -1829,6 +1860,7 @@ def datos_panel():
     # segundo envío posterior al 24/11 es el correo 2.
     anotar_envios(contactos, hs_envios_a([c["email"] for c in contactos], RELANZAMIENTO + "T00:00:00Z"),
                   _ts(RELANZAMIENTO + "T00:00:00Z"))
+    anotar_apollo(contactos, indice)
     negocios = []
     for d in hs_search_deals(
             [{"filters": [{"propertyName": "pipeline", "operator": "EQ", "value": PIPELINE}]}],

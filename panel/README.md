@@ -8,7 +8,9 @@ pestañas (cada una con su ancla, `#resumen`, `#hoy`, `#seguimiento`,
 `#ayuntamientos` y `#sistema`):
 
 - **Resumen**: el embudo de la secuencia nueva en seis cifras, en qué punto
-  está, «antes y ahora» y los objetivos del plan.
+  está, «antes y ahora» en números y en porcentaje, los correos enviados por
+  semana, a quién se escribe, qué ha cambiado, los objetivos del plan y la
+  lista de contactos de la secuencia nueva con el origen de cada uno.
 - **Hoy y pendientes**: lo que el panel detecta solo en cada pasada, y la
   lista de pendientes del proyecto, que se mantiene a mano (`PENDIENTES`).
 - **Seguimiento**: qué sale y cada cuánto, lo que entra y lo que sale cada
@@ -53,13 +55,13 @@ dato dentro, la página se ve igual en claude.ai, en el receptor
 | `tope_esperado` | Correos al día acordados para Apollo (`OUTBOUND_MAX_EMAILS_PER_DAY`, 8 desde el 20/10); el panel avisa si Apollo tiene otro |
 | `nuevos_por_dia` | Ayuntamientos nuevos que inscribe el puente por día laborable (`OUTBOUND_DAILY_CAP`) |
 | `visitas_desde` | Desde cuándo mide visitas el receptor (16/10) o `null` si no respondió |
-| `apollo` | `active`, `status_reason`, `max_emails_per_day`, `contact_statuses` (active, paused, finished, bounced, not_sent), `unique_replied`, `unique_bounced`, `unique_spam_blocked`, `steps[]` (position, wait_time, delivered, bounced, replied), `pixel_ok` (las cinco plantillas llevan el píxel), `no_enviados[]` (municipio, organizacion, quien, motivo: los que Apollo ya no envió por `snippets_missing`), `sin_municipio[]` (organizacion, quien, paso: en cadencia sin municipio, fallarán cuando les toque) |
+| `apollo` | `active`, `status_reason`, `max_emails_per_day`, `contact_statuses` (active, paused, finished, bounced, not_sent), `unique_replied`, `unique_bounced`, `unique_spam_blocked`, `steps[]` (position, wait_time, `tope` = el tope diario propio de ese paso, delivered, bounced, replied), `pixel_ok` (las cinco plantillas llevan el píxel), `no_enviados[]` (municipio, organizacion, quien, motivo: los que Apollo ya no envió por `snippets_missing`), `sin_municipio[]` (organizacion, quien, paso: en cadencia sin municipio, fallarán cuando les toque) |
 | `lista.total` | Ayuntamientos en la lista OUTBOUND de Apollo |
 | `aperturas[]` | Solo las cargas **creíbles** del píxel (ver `tracking/README.md`, «Qué cuenta como apertura»): `fecha`, `contacto` (id Apollo), `email`, `municipio`, `paso`; solo contactos de la lista, desde el 16/10 (el primer día del píxel) |
 | `aperturas_descartadas` | Cargas del píxel descartadas por automáticas (3 min tras el envío) o por ráfaga interna |
 | `solo_cargas_automaticas` | Ayuntamientos que solo tienen cargas descartadas; el panel los enseña aparte y no cuentan como abiertos |
 | `visitas[]` | `fecha`, `pagina` (`A` con precios o `B` sin precios), `utm_source`, `utm_medium`, `utm_campaign`, `referente`; solo la landing, sin pruebas, sin la vista previa de Tag Manager, un origen cada 90 s (la redirección del test A/B cuenta una vez, en la versión de destino) |
-| `hubspot.contactos[]` | `id`, `mun`, `who`, `email`, `estado` (apollo_estado), `insc`, `resp`; y `primer` en los inscritos desde el relanzamiento: hora del primer correo que Apollo registró en HubSpot, o `null` si aún espera en cola («enviado» en HubSpot quiere decir inscrito, no enviado); y `envios` en los que han recibido algo desde el relanzamiento: todas las horas de envío, de menor a mayor |
+| `hubspot.contactos[]` | `id`, `mun`, `who`, `email`, `estado` (apollo_estado), `insc`, `resp`; y `primer` en los inscritos desde el relanzamiento: hora del primer correo que Apollo registró en HubSpot, o `null` si aún espera en cola («enviado» en HubSpot quiere decir inscrito, no enviado); y `envios` en los que han recibido algo desde el relanzamiento: todas las horas de envío, de menor a mayor. De Apollo, cuando el contacto está en la lista: `cargo`, `alta` (cuándo se creó allí), `fuente` (`csv_import`, `api` o `crm`), `verif` (el estado que Apollo da al correo) y `v2` si está en alguna lista del agente de prospección; y el nombre en `who` si HubSpot no lo tiene |
 | `hubspot.negocios[]` | `id`, `nombre`, `etapa` (id de etapa del pipeline), `creado` |
 | `hubspot.leads[]` | Leads del formulario web desde el 15/09: `id`, `email`, `nombre`, `productos`, `fecha`, `pagina` (`A`, `B` o `null` si HubSpot no guardó qué versión vieron) |
 | `inbound` | Secuencia INBOUND: `en_cadencia`, `terminados`, `respondieron`, `entregados`, `spam` |
@@ -93,6 +95,12 @@ de 30 minutos; respondió = estado `respondido` o `reunion_agendada`; con
 interés = respuesta clasificada como interés en `NOTAS` o reunión agendada.
 En cada pasada compara su cuenta de enviados con el contador del paso 1 de
 Apollo menos `BASE.c1` y avisa si no cuadran.
+
+De dónde sale cada contacto lo deduce de `fuente`, `alta` y `v2`: `csv_import`
+es el volcado de septiembre; `api` anterior al 20/11, el agente semanal de
+Apollo; con `v2`, el agente de prospección. `FICHA` lleva lo mismo apuntado a
+mano para los 20 primeros contactos de la secuencia nueva (leído en Apollo
+el 02/12): solo se usa cuando el contacto llega sin esos campos.
 
 Dos cosas se mantienen a mano en la plantilla. `NOTAS`: qué dijo cada
 respuesta, por correo del contacto; una respuesta que no esté ahí sale como
