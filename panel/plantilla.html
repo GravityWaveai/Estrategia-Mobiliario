@@ -51,13 +51,14 @@ h1 small{display:block;font-weight:400;font-size:16px;letter-spacing:0;text-tran
 .tabs{background:var(--band);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-top:1px solid rgba(255,255,255,.14)}
 .tabs .wrap{display:flex;gap:0 28px;overflow-x:auto;scrollbar-width:none}
 .tabs .wrap::-webkit-scrollbar{display:none}
-.tabs button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--band-muted);font:500 14.5px var(--display);letter-spacing:.01em;padding:14px 0 11px;cursor:pointer;white-space:nowrap}
+.tabs button{flex:none;appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--band-muted);font:500 14.5px var(--display);letter-spacing:.01em;padding:14px 0 11px;cursor:pointer;white-space:nowrap}
 .tabs button:hover{color:var(--band-fg)}
 .tabs button[aria-selected="true"]{color:var(--band-fg);border-bottom-color:var(--accent)}
 .tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .tabs .c{display:none}
 .tabs .num{display:inline-block;margin-left:7px;min-width:19px;padding:0 5px;border-radius:999px;background:var(--accent);color:#01313D;font:900 11px/19px var(--display);text-align:center;vertical-align:1px}
-@media (max-width:600px){.tabs .l{display:none}.tabs .c{display:inline}.tabs .wrap{gap:0 20px}.tabs button{font-size:14px}}
+@media (max-width:600px){.tabs .l{display:none}.tabs .c{display:inline}.tabs .wrap{gap:0 12px}.tabs button{font-size:13.5px}
+  .tabs::after{content:"";position:absolute;top:0;bottom:0;right:0;width:20px;background:linear-gradient(90deg,transparent,var(--band));pointer-events:none}}
 main .wrap{padding-block:30px 56px}
 .tab{display:grid;grid-template-columns:minmax(0,1fr);gap:38px}
 h2{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:-.02em;line-height:1.1;margin:0 0 4px;text-transform:uppercase}
@@ -185,6 +186,49 @@ h3{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:-.01
 .nv-n.cero{color:var(--muted);font-weight:400}
 .nv-f small{grid-column:1/-1;color:var(--muted);font-size:12.5px;line-height:1.45}
 .nv-f small b{color:var(--fg);font-weight:500}
+/* pestaña de mensajes: cada correo en una tarjeta, con el color de su serie arriba */
+.msg,.plie{border:1px solid var(--line);border-top:3px solid var(--antes);background:var(--surface);min-width:0}
+.msg{display:flex;flex-direction:column}
+.msg.ah,.plie.ah{border-top-color:var(--accent)}
+.msg-h{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:baseline;padding:12px 16px 10px;font-size:13px;color:var(--muted)}
+.msg-h b,.plie summary b{font:900 15px var(--display);color:var(--fg);letter-spacing:-.01em}
+.msg-h .ser{font:500 11px var(--display);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.msg-as{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;padding:9px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);font-size:14px}
+.msg-as span{color:var(--muted)}
+.msg-as b{font-weight:500}
+.msg-c{padding:14px 16px 4px;font-size:14.5px;line-height:1.55}
+.msg-c p{margin:0 0 10px;white-space:pre-line}
+.msg-c .alt{display:block;color:var(--muted);font-size:12px}
+.var{background:var(--surface-2);border-radius:3px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.lk{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.lk::after{content:" ↗";color:var(--muted);font-size:.85em}
+.msg-foto{margin:0 0 10px;border:1px dashed var(--deep-2);background:var(--bg);padding:18px 12px;text-align:center;color:var(--muted);font-size:13px}
+.msg-foto span{display:block;font:500 11px var(--display);letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
+.msg-pie{padding:0 16px 12px;font-size:11.5px;line-height:1.5;color:var(--muted);white-space:pre-line}
+.msg-m{margin-top:auto;border-top:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted)}
+.msg-m b{color:var(--fg);font-weight:500}
+.msg-col{display:grid;gap:10px;align-content:start;min-width:0}
+.plie{padding:0;font-size:inherit;color:inherit}
+.plie summary{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:baseline;padding:11px 16px;font:400 13px var(--body);text-transform:none;letter-spacing:0;color:var(--muted);list-style:none}
+.plie summary::-webkit-details-marker{display:none}
+.plie summary::after{content:"+";margin-left:auto;font:900 17px/1 var(--display);color:var(--fg)}
+.plie[open] summary::after{content:"–"}
+.plie .msg-as{border-top:1px solid var(--line)}
+/* cuándo llega cada correo */
+.tls{display:grid;gap:10px;margin-top:10px}
+.tl{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 12px;align-items:center}
+.tl-n{font:500 13px var(--display);color:var(--muted);white-space:nowrap}
+.tl-t{position:relative;height:50px;margin:0 16px}
+.tl-t::before{content:"";position:absolute;left:-16px;right:-16px;top:23px;border-top:2px solid var(--line)}
+.tl-p{position:absolute;top:0;width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tl-p b{font:900 12px/14px var(--display);white-space:nowrap}
+.tl-p .pt{flex:none;width:13px;height:13px;border-radius:50%;background:var(--antes);box-shadow:0 0 0 2px var(--bg)}
+.tl-t.ah .pt{background:var(--accent)}
+.tl-p.no .pt{background:var(--bg);box-shadow:none;border:2px solid var(--antes)}
+.tl-p i{font:400 12px/14px var(--body);font-style:normal;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eje{font-size:12px;color:var(--muted);text-align:right;margin-top:2px}
+.bar.no .fil{background:transparent;border:2px solid var(--antes)}
+#m5{max-width:760px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font:500 11px var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--surface-2);color:var(--fg);white-space:nowrap}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--deep-2)}
 .pill.pos::before{background:var(--accent)}
@@ -265,6 +309,7 @@ details b{font-weight:500;color:var(--fg)}
     <button role="tab" id="b-resumen" aria-controls="t-resumen" data-t="resumen">Resumen</button>
     <button role="tab" id="b-hoy" aria-controls="t-hoy" data-t="hoy"><span class="l">Hoy y pendientes</span><span class="c">Hoy</span><span class="num" id="n-hoy" hidden></span></button>
     <button role="tab" id="b-seguimiento" aria-controls="t-seguimiento" data-t="seguimiento">Seguimiento</button>
+    <button role="tab" id="b-mensajes" aria-controls="t-mensajes" data-t="mensajes">Mensajes</button>
     <button role="tab" id="b-ayuntamientos" aria-controls="t-ayuntamientos" data-t="ayuntamientos"><span class="l">Ayuntamientos</span><span class="c">Lista</span></button>
     <button role="tab" id="b-sistema" aria-controls="t-sistema" data-t="sistema"><span class="l">Web y sistema</span><span class="c">Sistema</span></button>
   </div>
@@ -340,12 +385,13 @@ details b{font-weight:500;color:var(--fg)}
               <tr><td>A quién</td><td class="an" data-l="Antes">Al buzón que hubiera: 70 de los 93 contactados eran la puerta genérica (info@, ajuntament@) o contratación y registro.</td><td data-l="Ahora">Al área que compra y mantiene el mobiliario (Servicios, Vía Pública, Medio Ambiente, Playas) o a su concejal delegado. Dos por municipio.</td></tr>
               <tr><td>Municipios</td><td class="an" data-l="Antes">Costeros, sin filtro de tamaño.</td><td data-l="Ahora">Costeros de 5.000 a 50.000 habitantes: 177, y primero los 111 con Bandera Azul.</td></tr>
               <tr><td>Lista</td><td class="an" data-l="Antes">Importada de una vez y sin verificar: 11 rebotes en la tanda de septiembre.</td><td data-l="Ahora">La lee el agente de prospección en las webs municipales, 5 municipios al día.</td></tr>
-              <tr><td>Correos</td><td class="an" data-l="Antes">5 a lo largo de 23 días (3 desde el 20/11).</td><td data-l="Ahora">2: el correo 1 y un seguimiento a los 7 días, primero para quien abrió.</td></tr>
+              <tr><td>Correos</td><td class="an" data-l="Antes">Hasta 5, uno cada 15 días; el quinto no llegó a salir. Tres desde el 20/11.</td><td data-l="Ahora">2: el correo 1 y un seguimiento a los 7 días, primero para quien abrió.</td></tr>
               <tr><td>Asunto</td><td class="an" data-l="Antes">«{{municipio}} y el Mediterráneo: ¿tenéis algo en marcha?»</td><td data-l="Ahora">«¿Mobiliario urbano en {{municipio}}?» Corto, en pregunta y con el nombre del municipio, según el estudio de Belkins sobre 5,5 millones de correos en frío.</td></tr>
-              <tr><td>Mensaje</td><td class="an" data-l="Antes">Presentación y casos (Calpe, Dénia, Benidorm). Pedía una reunión.</td><td data-l="Ahora">Una sola pregunta: «¿quién lo lleva?». Contrato menor y la foto de Benidorm dentro del correo; el seguimiento habla del presupuesto de 2027.</td></tr>
+              <tr><td>Mensaje</td><td class="an" data-l="Antes">Presentación y casos (Calpe, Dénia, Benidorm). Pedía una reunión.</td><td data-l="Ahora">Una sola pregunta: si lo llevan ellos. Contrato menor y la foto de Benidorm dentro del correo; el seguimiento habla del presupuesto de 2027.</td></tr>
               <tr><td>Ritmo</td><td class="an" data-l="Antes">8 correos al día, 2 ayuntamientos nuevos.</td><td data-l="Ahora" id="cmp-ritmo">10 al día: 7 nuevos y 3 seguimientos.</td></tr>
             </tbody>
           </table>
+          <button class="ir" id="ir-msg" type="button">Ver los correos, antes y ahora</button>
         </section>
         <div class="apila">
           <section aria-labelledby="h-plan">
@@ -453,6 +499,58 @@ details b{font-weight:500;color:var(--fg)}
           <div class="lista" id="viejos"><div class="sk">…</div></div>
         </section>
       </div>
+    </div>
+
+    <!-- ================= MENSAJES ================= -->
+    <div class="tab" id="t-mensajes" role="tabpanel" aria-labelledby="b-mensajes" hidden>
+      <section aria-labelledby="h-m1">
+        <h2 id="h-m1">El correo 1, ahora y antes</h2>
+        <p class="sub" id="m1-sub">El primer correo que recibe cada ayuntamiento.</p>
+        <div class="g2" id="m1"><div class="sk">…</div></div>
+        <h3>En qué se diferencian</h3>
+        <table class="cmp stack">
+          <thead><tr><th></th><th><span class="sw"></span>Antes</th><th><span class="sw ah"></span>Ahora</th></tr></thead>
+          <tbody id="m1-tabla"></tbody>
+        </table>
+        <p class="nota" id="m1-nota"></p>
+      </section>
+
+      <section aria-labelledby="h-m2">
+        <h2 id="h-m2">El seguimiento, ahora y antes</h2>
+        <p class="sub" id="m2-sub">Lo que llega después, si no contestan.</p>
+        <div class="g2" id="m2"><div class="sk">…</div></div>
+      </section>
+
+      <div class="g2">
+        <section aria-labelledby="h-m3">
+          <h2 id="h-m3">Cuándo llega cada correo</h2>
+          <p class="sub">Días desde el primer correo. Arriba, el número de correo; abajo, el día.</p>
+          <div id="m-linea"><div class="sk">…</div></div>
+          <p class="nota" id="m-linea-nota"></p>
+        </section>
+        <section aria-labelledby="h-m4">
+          <h2 id="h-m4">Lo largo que es cada uno</h2>
+          <p class="sub">Palabras del texto, del saludo a la despedida. Sin el pie legal ni la firma.</p>
+          <h3 style="margin-top:8px"><span class="sw"></span>Antes</h3>
+          <div class="bars fijo" id="m-largo-an"></div>
+          <h3><span class="sw ah"></span>Ahora</h3>
+          <div class="bars fijo" id="m-largo-ah"></div>
+          <p class="nota" id="m-largo-nota"></p>
+        </section>
+      </div>
+
+      <section aria-labelledby="h-m5">
+        <h2 id="h-m5">Entre medias: 23 y 24 de noviembre</h2>
+        <p class="sub" id="m5-sub">El 20 de noviembre la secuencia se recortó a tres correos con otro texto, que duró dos días de envío.</p>
+        <div class="msg-col" id="m5"><div class="sk">…</div></div>
+        <p class="nota" id="m5-nota"></p>
+      </section>
+
+      <section aria-labelledby="h-m6">
+        <h2 id="h-m6">Cómo llega de verdad</h2>
+        <p class="sub" id="m6-sub">Lo que se ve en la copia que HubSpot guarda de cada correo enviado.</p>
+        <div class="lista" id="m6"><div class="sk">…</div></div>
+      </section>
     </div>
 
     <!-- ================= AYUNTAMIENTOS ================= -->
@@ -582,6 +680,20 @@ const TIPOS={int:['Interés','pos'],deriv:['Derivación','med'],proc:['Procedimi
 // Nivel de positividad de una respuesta, de 0 a 4. Sale del tipo que se le pone a mano en NOTAS.
 const NIVEL={int:4,deriv:3,proc:2,pres:1,baja:0};
 const NIVELES=[['Rechazo','Pide que no se le escriba más.'],['Negativa','Dice que no y da un motivo que puede cambiar, como el presupuesto.'],['Neutra','Remite al trámite formal sin valorar la propuesta.'],['Útil','No dice que sí, pero dice a quién escribir.'],['Positiva','Pide información, precio, una muestra o una reunión.']];
+// Los correos de la campaña. «ahora» es la copia de las plantillas de Apollo leída a mano (fecha en `leido`): en cuanto
+// el puente manda los textos en cada pasada (apollo.steps[].parrafos) se pintan esos, y esta copia queda para avisar si
+// han cambiado. «antes» e «intermedia» son historia cerrada, leída en la copia que HubSpot guarda de los correos enviados
+// (`visto`: en cuál). `dia` de «antes» es lo medido: 15 días de mediana entre un correo y el siguiente, en 111 intervalos.
+// [[texto]] es un enlace, {foto} una imagen dentro del correo, [teléfono] y [correo de contacto] van sin el dato.
+const MENSAJES={"leido":"2026-12-02T14:35:00Z","ahora":[{"n":"Correo 1","dia":0,"hilo":"nuevo","asunto":"¿Mobiliario urbano en {{municipio}}?","mod":"2026-11-24T17:07:40Z","firma":true,"p":["{{#if first_name}}Hola {{first_name}},{{#else}}Hola,{{#endif}}","¿Lleváis vosotros el mobiliario urbano de {{municipio}}, los bancos y las papeleras?","Soy Amaia, de Gravity Wave. Los hacemos con redes de pesca que sacamos del Mediterráneo. Ya están puestos en Calpe y en Dénia, y las letras grandes del paseo de Benidorm también son nuestras:",{"foto":"Las letras del paseo de Benidorm, hechas por Gravity Wave"},"No hay que pintarlos ni barnizarlos, y se pueden comprar por contrato menor.","Si lo lleváis vosotros, os mando el catálogo. Si lo lleva otra persona, dime quién y le escribo.","¡Gracias!\nAmaia"],"pie":"Gravity Wave S.L. · B42708982 · Calle Llevant 1, 03710 Calpe (Alicante). Te escribimos a una dirección profesional publicada, por interés legítimo en una comunicación entre empresa y administración (RGPD art. 6.1.f). Responde BAJA y no volvemos a escribirte."},{"n":"Seguimiento","dia":7,"hilo":"mismo","asunto":"","mod":"2026-11-24T17:07:40Z","firma":true,"p":["Hola de nuevo,","Te vuelvo a mandar la foto, por si no la viste. Así quedó nuestro material en el paseo de Benidorm:",{"foto":"Las letras del paseo de Benidorm, hechas por Gravity Wave"},"Si os encaja para el presupuesto de 2027, te paso el catálogo y un precio orientativo.","Y si no depende de ti, ¿se lo reenvías a quien lo lleve?","¡Gracias!\nAmaia"],"pie":"Gravity Wave S.L. · B42708982 · Calpe (Alicante). Responde BAJA y no volvemos a escribirte."}],"antes":[{"n":"Correo 1","dia":0,"hilo":"nuevo","asunto":"{{municipio}} y el Mediterráneo: ¿tenéis algo en marcha?","salio":true,"visto":"Creixell, 17/09","p":["Hola,","Me gustaría saber: ¿tenéis en marcha, o en mente, alguna renovación de mobiliario urbano en {{municipio}} para este año o el próximo?","Te lo pregunto porque en Gravity Wave fabricamos bancos, papeleras y mobiliario urbano con plástico recuperado de redes de pesca del Mediterráneo, y con la costa que tenéis nos parecíais un encaje natural. Ya está instalado cerca: en Calpe, en Dénia y en el paseo de Benidorm (esas letras grandes del paseo son nuestras).","Si ahora no toca, con un «ahora no» me vale, no insisto más de la cuenta. Y si esto lo lleva otra persona del ayuntamiento, dime quién y le escribo directamente.","Si prefieres verlo en persona antes que seguir leyendo correos, aquí tienes 15 minutos en mi agenda: [[reservar reunión con Amaia]]","Un saludo,\nAmaia Rodríguez"],"pie":"Gravity Wave S.L. · NIF B42708982 · Calle Llevant nº 1, 03710 Calpe (Alicante) · [teléfono] · [correo de contacto]\nLe escribimos a una dirección profesional publicada, por interés legítimo en el marco de una comunicación comercial entre empresas y administraciones (RGPD art. 6.1.f y LSSI-CE art. 21.2). Puede ejercer sus derechos de acceso, rectificación, supresión y oposición escribiendo a [correo de contacto]. Si no desea recibir más comunicaciones, responda BAJA a este correo y no volveremos a escribirle."},{"n":"Correo 2","dia":15,"hilo":"mismo","asunto":"","salio":true,"visto":"Creixell, 16/10","p":["Hola de nuevo,","Te dejo esto por si ayuda a hacerte una idea rápida: así ha quedado el material en el paseo de Benidorm (foto abajo). En Calpe y Dénia lleva ya tiempo instalado a pie de mar, aguantando el salitre sin problema.",{"foto":"Letras BENIDORM de Gravity Wave en el paseo de Benidorm","enlace":true},"Con una foto y dos datos se entiende mejor que con cualquier explicación por escrito. ¿Te interesa verlo con calma, aunque ahora mismo no tengáis un proyecto sobre la mesa?","Si lo prefieres, aquí sigue mi calendario: [[reservar reunión con Amaia]]","Un saludo,\nAmaia"],"pie":"Gravity Wave S.L. · Calpe (Alicante) · [correo de contacto] · Si no desea recibir más correos, responda BAJA a este correo."},{"n":"Correo 3","dia":30,"hilo":"mismo","asunto":"","salio":true,"visto":"Creixell, 02/11","p":["Hola,","Sé que en un ayuntamiento la vía de compra pesa tanto como el producto: contrato menor, licitación o acuerdo marco cambian los plazos y quién tiene que decir que sí.","Nosotros nos adaptamos a las tres, así que por nuestra parte no hay obstáculo. Lo que sí cambia es qué documentación conviene tener lista en cada caso, aquí tienes el [[Catálogo completo]].","¿Este tipo de proyectos se gestionan desde el área técnica, desde contratación, o depende del proyecto? Con saberlo, le hago llegar lo justo a quien corresponda.","Un saludo,\nAmaia"],"pie":"Gravity Wave S.L. · Calpe (Alicante) · [correo de contacto] · Si no desea recibir más correos, responda BAJA a este correo."},{"n":"Correo 4","dia":45,"hilo":"mismo","asunto":"","salio":true,"visto":"Creixell, 17/11","p":["Hola de nuevo,","Hay un dato que casi nunca sale en la comparativa de presupuestos y que luego pesa durante años: el mantenimiento.","Nuestro material no se pinta ni se barniza, aguanta el salitre sin tratamientos y el color es el de la red de origen, así que no se destiñe con el sol. En la práctica, una partida menos en el presupuesto de mantenimiento cada año.","Y hay un segundo dato que sí es fácil de llevar a una memoria o a un pleno: cada pieza lleva calculado el CO₂ que ahorra frente a fabricarla con plástico virgen.","¿Cómo vais de mantenimiento con el mobiliario actual en {{municipio}}? ¿Os está dando trabajo o de momento va bien?","Un saludo,\nAmaia"],"pie":"Gravity Wave S.L. · Calpe (Alicante) · [correo de contacto] · Si no desea recibir más correos, responda BAJA a este correo."},{"n":"Correo 5","dia":60,"hilo":"mismo","asunto":"","salio":false,"visto":"","p":["Hola,","Este es mi último correo, no quiero ser pesada.","Si en algún momento os planteáis renovar bancos, papeleras o alguna zona infantil en {{municipio}}, aquí me tenéis. Y si prefieres que no vuelva a escribir, con un «no, gracias» me vale y lo anoto.","Gracias por el tiempo de todas formas."],"pie":""}],"intermedia":[{"n":"Correo 1","dia":0,"hilo":"nuevo","asunto":"Mobiliario urbano en {{municipio}} — ¿quién lo lleva?","salio":true,"visto":"Moncofa, 23/11","p":["Hola,","En Gravity Wave fabricamos bancos y papeleras con el plástico de las redes de pesca que retiramos del Mediterráneo. Están instalados en Calpe, en Dénia y en el paseo de Benidorm —esas letras grandes del paseo son nuestras—.","Te escribo por algo concreto: por precio unitario entran en contrato menor, así que no hace falta licitación ni esperar a un acuerdo marco.","¿En {{municipio}} esto lo lleva Medio Ambiente, Parques y Jardines o Servicios? Con que me digas el área —o el nombre de quien lo lleva— me vale: le paso la ficha técnica a quien corresponda y no te molesto más.","Un saludo,\nAmaia Rodríguez\nGravity Wave S.L. · Calpe (Alicante) · [teléfono]"],"pie":"Gravity Wave S.L. · B42708982 · Calle Llevant 1, 03710 Calpe (Alicante). Te escribimos a una dirección profesional publicada, por interés legítimo en una comunicación entre empresa y administración (RGPD art. 6.1.f). Responde BAJA y no volvemos a escribirte."},{"n":"Correo 2","dia":4,"hilo":"mismo","asunto":"","salio":true,"visto":"Cullera, 24/11","p":["Hola de nuevo,","Te dejo una foto por si ayuda a situarlo: así quedó el material en el paseo de Benidorm.",{"foto":"Letras BENIDORM de Gravity Wave en el paseo de Benidorm","enlace":true},"Lo que suelen preguntar los técnicos son dos cosas:","— No se pinta ni se barniza. Aguanta el salitre sin tratamiento, así que no arrastra partida de mantenimiento cada año.\n— El color es el de la red de origen, así que no se destiñe con el sol.","¿Me dices a quién le paso la ficha técnica?","Un saludo,\nAmaia"],"pie":"Gravity Wave S.L. · B42708982 · Calpe (Alicante). Responde BAJA y no volvemos a escribirte."},{"n":"Correo 3","dia":9,"hilo":"mismo","asunto":"","salio":true,"visto":"Alaior, 23/11","p":["Hola,","Este es mi último correo, no quiero ser pesada.","Si estáis cerrando el presupuesto de {{municipio}} para 2027, es buen momento para dejar prevista una partida de mobiliario urbano. Si te viene bien, te mando la ficha técnica y el precio para que lo tengáis a mano cuando toque.","Y si no es el momento, con un «no» me vale y lo anoto.","Un saludo,\nAmaia"],"pie":"Gravity Wave S.L. · B42708982 · Calpe (Alicante). Responde BAJA y no volvemos a escribirte."}]};
+// Lo comprobado a mano en los correos enviados, con su fecha. `d` puede llevar {abren} y {entregados}, que salen de los datos.
+const LLEGA={fecha:'2026-12-02',items:[
+  ['El saludo con nombre funciona','Castelldefels, 01/12 · Vilanova i la Geltrú, 27/11','Llegó «Hola Manu,» y «Hola Ester,». A los buzones de un área (Canet de Mar y Sitges, 25/11) llegó «Hola,». Era la duda que quedaba abierta desde el 24 de noviembre.',''],
+  ['El asunto llega con el municipio','los cuatro correos leídos','«¿Mobiliario urbano en Castelldefels?», «¿Mobiliario urbano en Vilanova i la Geltrú?».',''],
+  ['La foto va dentro del correo, sin enlace','Castelldefels, 01/12','Antes iba en el segundo correo y al pinchar se abría la imagen en la web.',''],
+  ['Debajo va la firma automática del buzón','Castelldefels, 01/12','Apollo añade la firma de Amaia después del pie: logotipo, nombre, cargo y móvil, con 5 enlaces (la web dos veces, Instagram, LinkedIn y X) y 5 imágenes pequeñas. El texto no lleva enlaces, pero el correo que llega sí. Quitarla es un ajuste de cada paso de la secuencia en Apollo; lo decide Amaia.','Por decidir'],
+  ['El píxel de aperturas no se ve en la copia','','HubSpot no lo guarda. Se sabe que va porque las aperturas se registran: han abierto {abren} de los {entregados} entregados.','']
+]};
 // Lo que sigue abierto en el proyecto y el panel no puede detectar solo. Revisado el 02/12.
 const PENDIENTES=[
   ['Respuestas y contactos por atender',[
@@ -597,7 +709,7 @@ const PENDIENTES=[
   ]],
   ['Sistema',[
     ['Equipo','Publicar la versión nueva del receptor en Apps Script.','Falta la de tracking/aperturas.gs con doPost: sin ella el puente no puede guardar el panel en el receptor.'],
-    ['Agente','Comprobar el saludo del correo 1 a una persona.','Ya han salido los primeros a contactos con nombre; falta leer uno enviado para ver que «Hola Nombre,» sale bien.'],
+    ['Amaia','Decidir si se quita la firma automática de los correos de la secuencia.','El texto va sin enlaces, pero Apollo añade debajo la firma del buzón, con 5 enlaces y 5 imágenes (visto el 02/12 en el correo a Castelldefels). Detalle en la pestaña Mensajes.'],
     ['Decisión','La espera del seguimiento: 7 días naturales o laborables.','Los primeros seguimientos tocan el 02/12. Si Apollo cuenta laborables, salen dos días más tarde.'],
     ['Amaia','Decidir si se mantiene el reparto de 7 nuevos y 3 seguimientos.','Con tres semanas de datos, según el plan.']
   ]],
@@ -633,7 +745,7 @@ const mediana=xs=>{ const s=xs.slice().sort((a,b)=>a-b); return s.length?(s.leng
 const lista=xs=>xs.length>1?xs.slice(0,-1).join(', ')+' y '+xs[xs.length-1]:(xs[0]||'');
 
 /* ---------- pestañas ---------- */
-const TABS=['resumen','hoy','seguimiento','ayuntamientos','sistema'];
+const TABS=['resumen','hoy','seguimiento','mensajes','ayuntamientos','sistema'];
 function ver(t){
   if(!TABS.includes(t)) t='resumen';
   TABS.forEach(x=>{ $('#t-'+x).hidden=x!==t; const b=$('#b-'+x); b.setAttribute('aria-selected',String(x===t)); b.tabIndex=x===t?0:-1; });
@@ -645,6 +757,7 @@ function ir(t){ ver(t); try{ if(location.hash.slice(1)!==t) history.replaceState
 $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('button[data-t]'); if(b) ir(b.dataset.t); });
 $('#tabs').addEventListener('keydown',e=>{ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return; const i=TABS.indexOf(document.activeElement.dataset.t); if(i<0) return; const t=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length]; ir(t); $('#b-'+t).focus(); });
 $('#ir-hoy').addEventListener('click',()=>ir('hoy'));
+$('#ir-msg').addEventListener('click',()=>ir('mensajes'));
 window.addEventListener('hashchange',()=>ver(location.hash.slice(1)));
 ver(location.hash.slice(1));
 
@@ -726,6 +839,7 @@ const estadoDe=c=>{
   if(c.estado==='enviado'||c.estado==='abierto') return ['Inscrito, sin enviar','neg'];
   return c.estado?[c.estado,'']:null;
 };
+let textoCambiado=false;        // lo pone la pestaña de mensajes si el texto de Apollo ya no es el leído a mano
 const tope1=paso(1).tope;   // el tope diario del correo 1 en Apollo, si el puente lo manda
 const colHtml=(v,cls,que,alto,max)=>`<span class="col" title="${que}: ${v}"><span class="n${v?'':' cero'}">${v}</span><span class="b ${cls}" style="height:${v?Math.max(2,Math.round(alto*v/max)):0}px"></span></span>`;
 
@@ -913,6 +1027,103 @@ const diasEnvio=Object.keys(porDia).sort();
     .map(f=>`<div class="fila"><span class="q" title="${esc(f.c.e)}">${esc(f.c.mun)}<small>${esc(f.c.who||f.c.e)}</small></span><span class="d">${esc(cuales(f.pasos))} · ${pl(f.n,'vez','veces')}</span><span class="d">${fD(f.ult)} ${fH(f.ult)}</span></div>`).join('')||'<div class="sk" style="padding:10px 0">Ninguna apertura de la lista antigua en los últimos 14 días.</div>';
 })();
 
+/* ================= MENSAJES ================= */
+(function(){
+  const NOM={first_name:'nombre',municipio:'municipio'};
+  const fmt=s=>esc(s)
+    .replace(/\{\{#if first_name\}\}(.*?)\{\{#else\}\}(.*?)\{\{#endif\}\}/g,(m,a,b)=>`${a}<small class="alt">«${b}» si es el buzón de un área</small>`)
+    .replace(/\{\{\s*([\w.]+)\s*\}\}/g,(m,v)=>`<span class="var">${NOM[v]||v}</span>`)
+    .replace(/\[\[(.*?)\]\]/g,'<span class="lk">$1</span>')
+    .replace(/\[(teléfono|correo de contacto)\]/g,'<i>$1</i>');
+  const plano=s=>String(s||'').replace(/\{\{#if first_name\}\}(.*?)\{\{#else\}\}.*?\{\{#endif\}\}/g,'$1').replace(/\[\[|\]\]/g,'');
+  const nPal=s=>plano(s).split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
+  const textos=m=>m.p.filter(x=>typeof x==='string');
+  const palabras=m=>textos(m).reduce((s,x)=>s+nPal(x),0);
+  const enlaces=m=>textos(m).reduce((s,x)=>s+(x.match(/\[\[/g)||[]).length,0);
+  const conFoto=m=>m.p.some(x=>typeof x!=='string');
+
+  // Lo de ahora: lo que manda el puente en esta pasada o, si todavía no lo manda, la copia leída a mano.
+  const pasos=(A.steps||[]).slice().sort((a,b)=>a.position-b.position);
+  let acum=0; const dias=pasos.map(s=>acum+=(+s.wait_time||0));
+  const enVivo=pasos.length>0&&pasos.every(s=>Array.isArray(s.parrafos)&&s.parrafos.length);
+  const AHORA=enVivo
+    ?pasos.map((s,i)=>({n:i?(pasos.length>2?`Seguimiento ${i}`:'Seguimiento'):'Correo 1',dia:dias[i],hilo:s.hilo==='reply_to_thread'?'mismo':'nuevo',asunto:s.asunto||'',mod:s.modificada||'',firma:s.firma!==false,p:s.parrafos,pie:s.pie||'',tope:s.tope}))
+    :MENSAJES.ahora.map((m,i)=>({...m,dia:pasos.length===MENSAJES.ahora.length?dias[i]:m.dia,tope:pasos[i]&&pasos[i].tope}));
+  const huella=m=>[m.asunto,...m.p.map(x=>typeof x==='string'?x:'[foto]'),m.pie].join(' ').replace(/\s+/g,' ').trim();
+  const cambiado=enVivo&&(AHORA.length!==MENSAJES.ahora.length||AHORA.some((m,i)=>huella(m)!==huella(MENSAJES.ahora[i])));
+  textoCambiado=cambiado;
+  const AN=MENSAJES.antes, I=MENSAJES.intermedia, a1=AN[0], n1=AHORA[0], nSeg=AHORA.slice(1);
+  const nI=5;                                   // correos 1 que salieron con el texto intermedio (HubSpot, 23 y 24/11)
+
+  // tarjetas
+  const cuando=(m,g)=>g==='ah'?(m.dia?`A los ${m.dia} días · mismo hilo`:'El primer día · hilo nuevo')
+    :g==='in'?(m.dia?`A los ${m.dia} días · mismo hilo`:'El primer día · hilo nuevo')
+    :(m.salio===false?'Escrito, no llegó a salir':(m.dia?`Unos ${m.dia} días después del primero · mismo hilo`:'El primer día · hilo nuevo'));
+  const medidas=m=>{ const e=enlaces(m); return [`<b>${palabras(m)}</b> palabras`,e?`<b>${e}</b> ${e===1?'enlace':'enlaces'} en el texto`:'Sin enlaces en el texto',conFoto(m)?'Con foto':'Sin foto']; };
+  const cuerpo=(m,extra)=>`<div class="msg-as"><span>Asunto</span><b>${m.asunto?fmt(m.asunto):'<span class="muted">El del correo 1, como respuesta en el mismo hilo</span>'}</b></div>`
+    +`<div class="msg-c">${m.p.map(x=>typeof x==='string'?`<p>${fmt(x)}</p>`:`<div class="msg-foto" role="img" aria-label="Foto: ${esc(x.foto)}"><span>Foto</span>${esc(x.foto)}${x.enlace?'<small class="alt">al pinchar se abría la imagen</small>':''}</div>`).join('')}</div>`
+    +(m.pie?`<p class="msg-pie">${fmt(m.pie)}</p>`:'')
+    +`<div class="msg-m">${medidas(m).concat(extra||[]).map(x=>`<span>${x}</span>`).join('')}</div>`;
+  const serie={ah:['Ahora','sw ah'],an:['Antes','sw'],in:['23 y 24/11','sw']};
+  const tarjeta=(m,g,extra)=>`<article class="msg${g==='ah'?' ah':''}"><div class="msg-h"><span class="ser"><span class="${serie[g][1]}"></span>${serie[g][0]}</span><b>${esc(m.n)}</b><span>${cuando(m,g)}</span></div>${cuerpo(m,extra)}</article>`;
+  const plegado=(m,g,extra)=>`<details class="plie${g==='ah'?' ah':''}"><summary><b>${esc(m.n)}</b><span>${cuando(m,g)} · ${palabras(m)} palabras</span></summary>${cuerpo(m,extra)}</details>`;
+  const visto=m=>m.visto?[`Leído en el enviado a <b>${esc(m.visto)}</b>`]:[];
+
+  // 1. el correo 1
+  const segEnv=NV.filter(c=>c.seg).length;
+  const mod=fecha(n1.mod), leido=fecha(MENSAJES.leido);
+  $('#m1-sub').textContent=(enVivo?`El texto de «ahora» es el que hay en Apollo en la pasada de las ${fH(generado)}`:`El texto de «ahora» se leyó en Apollo el ${fD(leido)} a las ${fH(leido)}`)
+    +(mod?`; la plantilla no se toca desde el ${fD(mod)} a las ${fH(mod)}`:'')+`. «Antes» es el correo original: salió a ${ANTES.env-nI} de los ${ANTES.env} contactos de la lista antigua, del 15 de septiembre al 20 de noviembre.`;
+  $('#m1').innerHTML=tarjeta(n1,'ah',[n1.tope!=null?`Tope de <b>${n1.tope}</b> al día`:'',`<b>${nEnv.length}</b> enviados`,nEnt?`lo abrió el <b>${pc(nAbr.length,nEnt)}</b>`:''].filter(Boolean))
+    +tarjeta(a1,'an',visto(a1).concat([`lo abrió el <b>${pc(ANTES.c1abr,ANTES.c1ent)}</b>`]));
+  const desp=m=>'«'+esc(plano(textos(m).slice(-1)[0]).replace(/\n/g,' '))+'»';
+  const filas=[
+    ['Asunto',`«${fmt(a1.asunto)}»<small>${nPal(a1.asunto)} palabras, o más si el municipio tiene varias.</small>`,`«${fmt(n1.asunto)}»<small>${nPal(n1.asunto)} palabras: corto, en pregunta y con el municipio.</small>`],
+    ['Largo',`${palabras(a1)} palabras.`,`${palabras(n1)} palabras.`],
+    ['Saludo','«Hola,» a todos, tuviera nombre el contacto o no.','«Hola Ester,» si el contacto tiene nombre; «Hola,» si es el buzón de un área.'],
+    ['Qué pregunta','Si hay alguna renovación de mobiliario en marcha o en mente.','Si el mobiliario lo llevan ellos.'],
+    ['Qué pide','Un «ahora no», el nombre de quien lo lleva o reservar 15 minutos en la agenda.','Un sí, y se les manda el catálogo; o el nombre de quien lo lleva.'],
+    ['Enlaces',enlaces(a1)?`${enlaces(a1)} en el texto: la agenda de reuniones.`:'Ninguno en el texto.',enlaces(n1)?`${enlaces(n1)} en el texto.`:'Ninguno en el texto.'],
+    ['Foto',conFoto(a1)?'Sí.':'No. Iba en el segundo correo.',conFoto(n1)?'Sí: las letras de Benidorm, dentro del correo.':'No.'],
+    ['Contrato menor','No aparece hasta el tercer correo.','En el correo 1: «se pueden comprar por contrato menor».'],
+    ['Despedida',desp(a1),desp(n1)],
+    ['Trato','De tú en el texto y de usted en el pie.','De tú en todo.'],
+    ['Pie legal',`${nPal(a1.pie)} palabras.`,`${nPal(n1.pie)} palabras.`],
+    ['Qué dio',`Lo abrió el ${pc(ANTES.c1abr,ANTES.c1ent)} (${ANTES.c1abr} de los ${ANTES.c1ent} en que se pudo medir). ${pl(aResp.length,'respuesta','respuestas')} de ${ANTES.ent} entregados, contando todos los correos; ${aInt.length} con interés.`,nEnt?`Lo ha abierto el ${pc(nAbr.length,nEnt)} (${nAbr.length} de ${nEnt}). ${pl(nResp.length,'respuesta','respuestas')}; ${nInt.length} con interés.`:'Todavía no hay entregados.']
+  ];
+  $('#m1-tabla').innerHTML=filas.map(f=>`<tr><td>${f[0]}</td><td class="an" data-l="Antes">${f[1]}</td><td data-l="Ahora">${f[2]}</td></tr>`).join('');
+  $('#m1-nota').textContent=(cambiado?`Ojo: el texto de Apollo ya no es el que se leyó el ${fD(leido)}; las filas escritas a mano de esta tabla pueden haberse quedado viejas. `:'')
+    +`Con ${pl(nEnt,'correo entregado','correos entregados')}, lo de ahora es poca muestra. Además del texto cambió la lista, así que la diferencia de resultado no se puede atribuir solo al mensaje.`;
+
+  // 2. el seguimiento
+  const aSeg=AN.slice(1), salieron=aSeg.filter(m=>m.salio!==false).length;
+  $('#m2-sub').textContent=`Antes había ${aSeg.length} seguimientos escritos y salieron ${salieron}, uno cada 15 días. Ahora hay ${pl(nSeg.length,'seguimiento','seguimientos')}${nSeg.length===1?`, a los ${nSeg[0].dia} días`:''}, y solo para 3 de cada 7 contactos: primero quien abrió el correo 1 y no contestó.`;
+  $('#m2').innerHTML=`<div class="msg-col">${nSeg.map(m=>tarjeta(m,'ah',[m.tope!=null?`Tope de <b>${m.tope}</b> al día`:'',`<b>${segEnv}</b> enviados`].filter(Boolean))).join('')||'<div class="sk">La secuencia de ahora no tiene seguimiento.</div>'}</div>`
+    +`<div class="msg-col">${aSeg.map((m,i)=>i?plegado(m,'an',visto(m)):tarjeta(m,'an',visto(m))).join('')}</div>`;
+
+  // 3. cuándo llega cada correo
+  const MAXD=Math.max(60,...AN.map(m=>m.dia),...AHORA.map(m=>m.dia)), pos=d=>(100*d/MAXD).toFixed(2);
+  const linea=(nombre,g,ms)=>`<div class="tl"><span class="tl-n"><span class="${serie[g][1]}"></span>${nombre}</span><div class="tl-t${g==='ah'?' ah':''}">${ms.map((m,i)=>`<span class="tl-p${m.salio===false?' no':''}" style="left:${pos(m.dia)}%"><b>${i+1}</b><span class="pt"></span><i>${m.dia}</i></span>`).join('')}</div></div>`;
+  $('#m-linea').innerHTML=`<div class="tls" role="img" aria-label="Antes: ${AN.length} correos, en los días ${lista(AN.map(m=>m.dia))}; el último no llegó a salir. Ahora: ${AHORA.length} correos, en los días ${lista(AHORA.map(m=>m.dia))}.">${linea('Antes','an',AN)}${linea('Ahora','ah',AHORA)}</div><p class="eje">días desde el primer correo</p>`;
+  $('#m-linea-nota').textContent=`Antes, la secuencia estaba pensada para 23 días, pero en la práctica salía un correo cada 15 (la mediana de 111 intervalos medidos en HubSpot): el cuarto llegaba mes y medio después del primero, y el quinto, el círculo vacío, no llegó a salir. Ahora todo pasa en ${pl(AHORA[AHORA.length-1].dia,'día','días')}.`;
+
+  // 4. lo largo que es cada uno
+  const tope=Math.max(...AN.map(palabras),...AHORA.map(palabras));
+  barras($('#m-largo-an'),AN.map(m=>({lab:m.n,n:palabras(m),cls:m.salio===false?'pl no':'pl',s:m.salio===false?'no salió':''})),tope);
+  barras($('#m-largo-ah'),AHORA.map(m=>({lab:m.n,n:palabras(m),cls:'hi'})),tope);
+  const suma=ms=>ms.reduce((s,m)=>s+palabras(m),0), enviadosA=AN.filter(m=>m.salio!==false);
+  $('#m-largo-nota').textContent=`Quien recibía los ${enviadosA.length} correos de antes tenía ${suma(enviadosA)} palabras por leer; ahora son ${suma(AHORA)} entre los ${AHORA.length}. El correo 1 pasa de ${palabras(a1)} a ${palabras(n1)}.`;
+
+  // 5. la versión intermedia
+  $('#m5-sub').textContent=`El 20 de noviembre la secuencia se recortó a tres correos con otro texto. Con él salieron ${nI} correos 1 (Moncofa, Burriana y Almassora el 23; Alcanar y Oropesa del Mar el 24) y los seguimientos que tocaban esos dos días. El 24 por la tarde la sustituyó la secuencia de ahora.`;
+  $('#m5').innerHTML=I.map(m=>plegado(m,'in',visto(m))).join('');
+  $('#m5-nota').textContent='Almassora contestó el 25 de noviembre a este correo 1 diciendo a quién escribir (Urbanismo y la empresa municipal). El correo preguntaba justo eso: quién lo lleva. Es una respuesta entre cinco envíos, no da para sacar conclusiones.';
+
+  // 6. cómo llega de verdad
+  $('#m6-sub').textContent=`Comprobado el ${fD(LLEGA.fecha+'T12:00:00Z')} en la copia que HubSpot guarda de cada correo enviado.`;
+  $('#m6').innerHTML=LLEGA.items.map(x=>`<div class="it"><span class="m">${esc(x[0])}${x[3]?`<span class="pill nv">${esc(x[3])}</span>`:''}</span><span class="r">${esc(x[1])}</span><p>${esc(x[2]).replace('{abren}',nAbr.length).replace('{entregados}',nEnt)}</p></div>`).join('');
+})();
+
 /* ================= WEB Y SISTEMA ================= */
 (function(){
   const nc={}; N.forEach(d=>{ nc[d.etapa]=(nc[d.etapa]||0)+1; });
@@ -974,6 +1185,7 @@ $('#ir-antes').addEventListener('click',()=>{ filtro='antigua'; document.querySe
   const nombres=(xs,n)=>xs.slice(0,n).map(c=>esc(c.mun)).join(', ')+(xs.length>n?` y ${xs.length-n} más`:'');
   if(!A.active) pon('Amaia',`<b>La secuencia está pausada${A.status_reason?` (${esc(A.status_reason)})`:''}.</b> No sale ningún correo hasta que alguien la active en Apollo.`);
   if(A.max_emails_per_day!==TOPE) pon('Amaia',`<b>El tope de Apollo es ${esc(A.max_emails_per_day)} al día, no ${TOPE}.</b> Lo acordado son ${TOPE} correos al día contando los seguimientos.`);
+  if(textoCambiado) pon('Amaia',`<b>El texto de algún correo ha cambiado en Apollo desde el ${fD(MENSAJES.leido)}.</b> Lo que se envía ahora está en la pestaña Mensajes; si el cambio es bueno, hay que actualizar la copia del panel.`);
   const viejos=nCola.filter(c=>c.insc&&laborables(sig(dk(c.insc)),hoyK).length>=2);
   if(viejos.length||(tope1!=null&&tope1<PLAN.nuevos)) pon('Amaia',(tope1!=null&&tope1<PLAN.nuevos?`<b>Subir el tope del correo 1 en Apollo: está en ${tope1} al día y el plan dice ${PLAN.nuevos}.</b> `:`<b>Revisar el tope del correo 1 en Apollo: el plan dice ${PLAN.nuevos} al día.</b> `)+(!viejos.length?'':`${pl(viejos.length,'ayuntamiento lleva','ayuntamientos llevan')} dos o más días laborables esperando su primer correo (${nombres(viejos,5)}); el que más, desde el ${fD(viejos[0].insc)}. `)+`Están saliendo ${dec(ritmo)} correos 1 al día y el plan son ${PLAN.nuevos}.`);
   const entranHoy=NV.filter(c=>!c.nominal&&c.insc&&dk(c.insc)===hoyK).length;

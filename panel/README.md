@@ -3,9 +3,9 @@
 `plantilla.html` es el panel de seguimiento de la campaña de Mobiliario
 Urbano. Desde el 02/12 está ordenado para contestar a una pregunta: cómo va
 la secuencia nueva (la v5, desde el 24/11) y en qué se diferencia de lo
-anterior. Arriba, el titular con el hallazgo y el estado; debajo, cinco
+anterior. Arriba, el titular con el hallazgo y el estado; debajo, seis
 pestañas (cada una con su ancla, `#resumen`, `#hoy`, `#seguimiento`,
-`#ayuntamientos` y `#sistema`):
+`#mensajes`, `#ayuntamientos` y `#sistema`):
 
 - **Resumen**: el embudo de la secuencia nueva en seis cifras, en qué punto
   está, «antes y ahora» en números y en porcentaje, las respuestas una a una
@@ -18,6 +18,10 @@ pestañas (cada una con su ancla, `#resumen`, `#hoy`, `#seguimiento`,
   día, el embudo de aperturas tras el envío, cada envío con lo que pasó
   después, quién abre y no contesta, los seguimientos que tocan y las
   respuestas.
+- **Mensajes**: los correos que se envían ahora y los de antes, uno al lado
+  del otro: el correo 1 con la tabla de diferencias, los seguimientos, cuándo
+  llega cada correo, lo largo que es cada uno, la versión intermedia del 23 y
+  el 24/11 y lo comprobado en los correos enviados.
 - **Ayuntamientos**: la lista completa, con filtros.
 - **Web y sistema**: negocios de HubSpot, salud del envío, la web y cómo se
   mide cada cifra.
@@ -56,7 +60,7 @@ dato dentro, la página se ve igual en claude.ai, en el receptor
 | `tope_esperado` | Correos al día acordados para Apollo (`OUTBOUND_MAX_EMAILS_PER_DAY`, 8 desde el 20/10); el panel avisa si Apollo tiene otro |
 | `nuevos_por_dia` | Ayuntamientos nuevos que inscribe el puente por día laborable (`OUTBOUND_DAILY_CAP`) |
 | `visitas_desde` | Desde cuándo mide visitas el receptor (16/10) o `null` si no respondió |
-| `apollo` | `active`, `status_reason`, `max_emails_per_day`, `contact_statuses` (active, paused, finished, bounced, not_sent), `unique_replied`, `unique_bounced`, `unique_spam_blocked`, `steps[]` (position, wait_time, `tope` = el tope diario propio de ese paso, delivered, bounced, replied), `pixel_ok` (las cinco plantillas llevan el píxel), `no_enviados[]` (municipio, organizacion, quien, motivo: los que Apollo ya no envió por `snippets_missing`), `sin_municipio[]` (organizacion, quien, paso: en cadencia sin municipio, fallarán cuando les toque) |
+| `apollo` | `active`, `status_reason`, `max_emails_per_day`, `contact_statuses` (active, paused, finished, bounced, not_sent), `unique_replied`, `unique_bounced`, `unique_spam_blocked`, `steps[]` (position, wait_time, `tope` = el tope diario propio de ese paso, delivered, bounced, replied; y el texto que se está enviando: `asunto`, `parrafos` = cada párrafo como texto, con los enlaces como `[[texto]]`, o `{"foto": descripción}`, `pie` = el párrafo de letra pequeña, `hilo`, `firma` = si Apollo añade la firma del buzón, y `modificada`), `pixel_ok` (las cinco plantillas llevan el píxel), `no_enviados[]` (municipio, organizacion, quien, motivo: los que Apollo ya no envió por `snippets_missing`), `sin_municipio[]` (organizacion, quien, paso: en cadencia sin municipio, fallarán cuando les toque) |
 | `lista.total` | Ayuntamientos en la lista OUTBOUND de Apollo |
 | `aperturas[]` | Solo las cargas **creíbles** del píxel (ver `tracking/README.md`, «Qué cuenta como apertura»): `fecha`, `contacto` (id Apollo), `email`, `municipio`, `paso`; solo contactos de la lista, desde el 16/10 (el primer día del píxel) |
 | `aperturas_descartadas` | Cargas del píxel descartadas por automáticas (3 min tras el envío) o por ráfaga interna |
@@ -103,7 +107,39 @@ Apollo; con `v2`, el agente de prospección. `FICHA` lleva lo mismo apuntado a
 mano para los 20 primeros contactos de la secuencia nueva (leído en Apollo
 el 02/12): solo se usa cuando el contacto llega sin esos campos.
 
-Dos cosas se mantienen a mano en la plantilla. `NOTAS`: qué dijo cada
+## Los mensajes
+
+La pestaña pinta tres juegos de textos:
+
+- **Ahora**: lo que manda el puente en `apollo.steps[]` (`asunto`,
+  `parrafos`, `pie`), es decir, las plantillas de Apollo en esa pasada.
+  Mientras el puente no los mande se usa `MENSAJES.ahora`, la copia leída a
+  mano en Apollo (su fecha, en `MENSAJES.leido`), y el texto de la pestaña lo
+  dice. Con los dos a la vista, la página los compara: si el texto de Apollo
+  ya no es el de la copia, avisa en la pestaña y en «Qué hay que hacer hoy».
+  Entonces hay que actualizar la copia y repasar las filas escritas a mano de
+  la tabla de diferencias (saludo, qué pregunta, qué pide, contrato menor,
+  trato).
+- **Antes** (`MENSAJES.antes`): la secuencia original, del 15/09 al 20/11.
+  Historia cerrada, leída en la copia que HubSpot guarda de cada correo
+  enviado; `visto` dice en cuál. `dia` es lo medido, no lo configurado: 15
+  días de mediana entre un correo y el siguiente (111 intervalos). El quinto
+  correo estaba escrito y no llegó a salir (`salio: false`).
+- **Intermedia** (`MENSAJES.intermedia`): la de tres correos que se aplicó el
+  20/11 y salió el 23 y el 24: 5 correos 1 y los seguimientos de esos dos
+  días.
+
+Los teléfonos y el correo de contacto de los pies antiguos van sin el dato
+(`[teléfono]`, `[correo de contacto]`): el repositorio es público. La foto
+se pinta como un recuadro con su descripción, no se carga.
+
+Palabras = las del texto, del saludo a la despedida, con cada variable
+contada como una; sin el pie ni la firma. `LLEGA` lleva lo comprobado a mano
+en los correos enviados, con su fecha.
+
+## Lo que se mantiene a mano
+
+Dos cosas más, además de los textos y de `LLEGA`. `NOTAS`: qué dijo cada
 respuesta, por correo del contacto; una respuesta que no esté ahí sale como
 «sin clasificar» y aparece en «Qué hay que hacer hoy». El tipo que se le pone
 ahí (`t`) da su nivel de positividad, de 0 a 4 (`NIVEL` y `NIVELES`): 4

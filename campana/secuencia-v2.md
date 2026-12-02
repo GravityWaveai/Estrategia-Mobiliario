@@ -148,8 +148,10 @@ contrato menor y el presupuesto de 2027.
 Sobre el saludo: Apollo no envía un correo con una variable vacía (es lo que
 dejó sin salir los correos de siete contactos con nombre). La plantilla usa la
 sintaxis condicional de Apollo,
-`{{#if first_name}}Hola {{first_name}},{{#else}}Hola,{{#endif}}`, que todavía no
-se ha visto en un envío real: el agente lee el primer correo 1 que salga.
+`{{#if first_name}}Hola {{first_name}},{{#else}}Hola,{{#endif}}`. Comprobada el
+02/12 en los correos enviados: «Hola Ester,» (Vilanova i la Geltrú, 27/11),
+«Hola Manu,» (Castelldefels, 01/12) y «Hola,» a los buzones de un área (Canet
+de Mar y Sitges, 25/11).
 
 ---
 
@@ -277,4 +279,13 @@ para la cifra: son casi todos de ventas entre empresas y en inglés.
   por debajo de 15.000 € sin IVA. Si no, se quita la frase.
 - **El teléfono.** El pie llevaba un número y la firma automática otro. Decide
   Amaia cuál se queda.
-- **El saludo condicional**, hasta verlo en el primer envío real.
+- **La firma automática.** El texto va sin enlaces, pero Apollo añade debajo
+  del pie la firma del buzón: logotipo, nombre, cargo y móvil, con 5 enlaces (la
+  web dos veces, Instagram, LinkedIn y X) y 5 imágenes pequeñas. Visto el 02/12
+  en el correo enviado a Castelldefels. Decide Amaia si se quita en esta
+  secuencia.
+
+Resuelto el 02/12: el saludo condicional sale bien en los envíos reales.
+
+Los textos de antes y de ahora, con lo que salió de verdad, están en la
+pestaña «Mensajes» del panel (`panel/README.md`, «Los mensajes»).

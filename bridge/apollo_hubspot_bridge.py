@@ -44,12 +44,14 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html import unescape as _sin_entidades
 
 HUBSPOT_TOKEN = os.environ.get("HUBSPOT_TOKEN", "")
 APOLLO_API_KEY = os.environ.get("APOLLO_API_KEY", "")
@@ -1626,6 +1628,34 @@ def apollo_secuencia_detalle(sequence_id):
             "emailer_steps": [], "emailer_touches": [], "emailer_templates": []}
 
 
+def texto_plantilla(cuerpo):
+    """Los párrafos de una plantilla de correo de Apollo, en orden, y su pie.
+
+    Cada párrafo es su texto (los <br> como saltos de línea y los enlaces como
+    [[texto]]) o {"foto": descripción} si es una imagen. El pie es el párrafo
+    de letra pequeña. El píxel de aperturas va fuera de los párrafos y no sale.
+    El panel pinta con esto la pestaña de mensajes: lo que se está enviando,
+    tal como está en Apollo en cada pasada."""
+    parrafos, pie = [], []
+    for attrs, dentro in re.findall(r"<p\b([^>]*)>(.*?)</p>", cuerpo or "", flags=re.S | re.I):
+        img = re.search(r"<img\b[^>]*>", dentro, flags=re.I)
+        if img and not re.sub(r"<[^>]+>", "", dentro).strip():
+            alt = re.search(r'alt="([^"]*)"', img.group(0), flags=re.I)
+            foto = {"foto": _sin_entidades(alt.group(1)) if alt else ""}
+            if re.search(r"<a\b", dentro, flags=re.I):
+                foto["enlace"] = True
+            parrafos.append(foto)
+            continue
+        txt = re.sub(r"<br\s*/?>", "\n", dentro, flags=re.I)
+        txt = re.sub(r"<a\b[^>]*>(.*?)</a>", r"[[\1]]", txt, flags=re.S | re.I)
+        txt = _sin_entidades(re.sub(r"<[^>]+>", "", txt))
+        txt = "\n".join(" ".join(linea.split()) for linea in txt.split("\n")).strip()
+        if not txt:
+            continue
+        (pie if re.search(r"font-size:\s*1[01]px", attrs, flags=re.I) else parrafos).append(txt)
+    return parrafos, "\n".join(pie)
+
+
 def visitas_del_receptor(desde):
     """Visitas a la landing apuntadas por tracking/aperturas.gs (pestaña visitas)."""
     url = (f"{APERTURAS_URL}?visits=1&key={urllib.parse.quote(APERTURAS_KEY)}"
@@ -1728,10 +1758,18 @@ def datos_panel():
     det = apollo_secuencia_detalle(SEQ_OUTBOUND)
     camp = det.get("emailer_campaign") or {}
     toques = {t.get("emailer_step_id"): t for t in det.get("emailer_touches") or []}
+    plantillas = det.get("emailer_templates") or []
+    por_plantilla = {p.get("id"): p for p in plantillas}
     pasos = []
     for s in sorted(det.get("emailer_steps") or [], key=lambda s: s.get("position") or 0):
         t = toques.get(s.get("id")) or {}
+        pl = por_plantilla.get(t.get("emailer_template_id")) or {}
+        parrafos, pie = texto_plantilla(pl.get("body_html"))
         pasos.append({"position": s.get("position"), "wait_time": s.get("wait_time") or 0,
+                      # El texto que se está enviando, para la pestaña de mensajes.
+                      "asunto": pl.get("subject") or "", "parrafos": parrafos, "pie": pie,
+                      "hilo": t.get("type"), "firma": t.get("include_signature"),
+                      "modificada": pl.get("updated_at"),
                       # Cada paso tiene su propio tope diario, aparte del de la
                       # secuencia. El 02/12 el del correo 1 estaba en 2 y por
                       # eso salían 2 al día con el tope general en 10.
@@ -1739,7 +1777,6 @@ def datos_panel():
                       "delivered": _n(t.get("unique_delivered")),
                       "bounced": _n(t.get("unique_bounced")),
                       "replied": _n(t.get("unique_replied"))})
-    plantillas = det.get("emailer_templates") or []
     pixel_ok = (all("script.google.com/macros/" in (p.get("body_html") or "") for p in plantillas)
                 if plantillas else None)
     cs = camp.get("contact_statuses") or {}
