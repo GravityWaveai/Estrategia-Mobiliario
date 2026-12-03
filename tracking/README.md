@@ -97,6 +97,40 @@ secreto, el receptor contesta «clave incorrecta» y la fase lo dice.
 escritura) y dice cuál falla; añade una fila `DIAG` que el puente y el panel
 ignoran.
 
+## Si el receptor deja de dar el histórico (03/12)
+
+El 03/12 a las 14:36:45 (hora de Madrid) el receptor creó cuatro libros
+nuevos y vacíos con el mismo nombre, «Aperturas · Mobiliario Urbano», y se
+quedó apuntando al último. Desde ese momento el puente solo veía las cargas
+posteriores: la pasada de las 17:10 traía 1 apertura donde había 413, y 0
+visitas donde había 158. El histórico no se perdió: sigue en el libro
+original, creado el 16/10.
+
+Por qué pasó: `libro_()` abría el libro por su `SHEET_ID` y, si la apertura
+fallaba una sola vez, creaba otro y cambiaba el `SHEET_ID`. Una ráfaga de
+cuatro cargas simultáneas se encontró con ese fallo. Desde el 03/12
+`libro_()` reintenta y, si no puede abrirlo, deja caer esa petición: nunca
+crea un libro en lugar de uno que ya existe. Hay que **volver a publicar el
+receptor** para que el cambio valga (Implementar → Gestionar
+implementaciones → editar → versión nueva; la URL no cambia).
+
+Para arreglarlo, con la cuenta dueña del script:
+
+1. En Drive, buscar «Aperturas · Mobiliario Urbano». El bueno es el creado
+   el 16/10, el que pesa más. Su identificador es lo que va en la URL entre
+   `/d/` y `/edit`.
+2. En el editor del script, Configuración del proyecto → Propiedades del
+   script: poner ese identificador en `SHEET_ID`.
+3. Las cargas apuntadas entretanto están en el libro nuevo (el que tiene
+   filas): copiarlas al final de la pestaña «aperturas» del bueno, y lo
+   mismo con «visitas» si hay alguna.
+4. Borrar los libros vacíos.
+5. Comprobar con `URL?diag=1&key=CLAVE`: `filas_aperturas` tiene que volver
+   a ser del orden de mil y pico, no de unas decenas.
+
+Mientras tanto el panel se publica con el histórico de la última pasada buena
+más lo nuevo (`D.rescate`, ver `panel/README.md`).
+
 ## Qué cuenta como apertura (20/10)
 
 Un píxel solo dice que *algo* cargó la imagen del correo; no dice quién.

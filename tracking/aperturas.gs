@@ -67,22 +67,39 @@ function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
+// El libro donde se apunta todo. Si ya hay uno (SHEET_ID), se abre ese y solo
+// ese: un fallo al abrirlo se reintenta y, si sigue fallando, se deja caer la
+// petición. NUNCA se crea otro en su lugar. El 03/12 a las 14:36 una ráfaga de
+// cuatro cargas simultáneas no pudo abrir el libro, cada una creó uno nuevo
+// vacío y el receptor se quedó apuntando al último: el histórico dejó de
+// salir en el panel hasta que se volvió a poner el SHEET_ID antiguo a mano.
+// El libro solo se crea la primera vez, sin SHEET_ID, y con cerrojo para que
+// dos peticiones a la vez no creen dos.
 function libro_() {
   var props = PropertiesService.getScriptProperties();
   var id = props.getProperty("SHEET_ID");
-  var ss = null;
   if (id) {
-    try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; }
+    var ultimo = null;
+    for (var i = 0; i < 3; i++) {
+      try { return SpreadsheetApp.openById(id); } catch (e) { ultimo = e; Utilities.sleep(400 * (i + 1)); }
+    }
+    throw new Error("no se pudo abrir el libro " + id + ": " + ultimo);
   }
-  if (!ss) {
-    ss = SpreadsheetApp.create(NOMBRE_HOJA);
-    props.setProperty("SHEET_ID", ss.getId());
+  var cerrojo = LockService.getScriptLock();
+  cerrojo.waitLock(20000);
+  try {
+    id = props.getProperty("SHEET_ID");        // otra petición pudo crearlo mientras se esperaba
+    if (id) return SpreadsheetApp.openById(id);
+    var ss = SpreadsheetApp.create(NOMBRE_HOJA);
     var h = ss.getSheets()[0];
     h.setName("aperturas");
     h.appendRow(["fecha_utc", "contacto", "paso", "agente", "ip_hash"]);
     h.setFrozenRows(1);
+    props.setProperty("SHEET_ID", ss.getId());
+    return ss;
+  } finally {
+    cerrojo.releaseLock();
   }
-  return ss;
 }
 
 // Pestaña «aperturas» (la primera del libro, como siempre).

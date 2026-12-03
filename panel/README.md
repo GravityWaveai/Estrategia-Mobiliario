@@ -18,8 +18,10 @@ pestañas (cada una con su ancla, `#resumen`, `#hoy`, `#seguimiento`,
   día, el embudo de aperturas tras el envío, cada envío con lo que pasó
   después, quién abre y no contesta, los seguimientos que tocan y las
   respuestas.
-- **Mensajes**: los correos que se envían ahora y los de antes, uno al lado
-  del otro: el correo 1 con la tabla de diferencias, los seguimientos, cuándo
+- **Mensajes**: arriba, «Cómo va cada mensaje» (una fila por texto que ha
+  salido: enviados, entregados, abrieron y respuestas, contando contactos);
+  debajo, los correos que se envían ahora y los de antes, uno al lado del
+  otro: el correo 1 con la tabla de diferencias, los seguimientos, cuándo
   llega cada correo, lo largo que es cada uno, la versión intermedia del 23 y
   el 24/11 y lo comprobado en los correos enviados.
 - **Ayuntamientos**: la lista completa, con filtros.
@@ -133,6 +135,13 @@ Los teléfonos y el correo de contacto de los pies antiguos van sin el dato
 (`[teléfono]`, `[correo de contacto]`): el repositorio es público. La foto
 se pinta como un recuadro con su descripción, no se carga.
 
+«Cómo va cada mensaje» separa el correo 1 de la secuencia nueva por versión
+de texto: `VERSIONES_C1` lleva desde cuándo vale cada una, y al cambiar el
+texto en Apollo se añade una línea con la hora del cambio. Cada contacto
+cuenta en la versión que recibió, según la hora de su correo 1.
+`INTERMEDIA_C1` son los cinco contactos que recibieron el correo 1 de la
+versión intermedia.
+
 Palabras = las del texto, del saludo a la despedida, con cada variable
 contada como una; sin el pie ni la firma. `LLEGA` lleva lo comprobado a mano
 en los correos enviados, con su fecha.
@@ -157,6 +166,14 @@ del 14/10 (seguimientos del correo 2 en adelante más los primeros correos
 que ya han salido a los inscritos desde esa fecha; los que esperan en cola
 no cuentan como enviados). Clics del banner = visitas con
 `utm_source=home&utm_medium=banner`.
+
+## Si el receptor pierde el histórico
+
+`D.rescate` no lo pone el puente. Lo añade quien publica el panel cuando el
+receptor (`tracking/aperturas.gs`) deja de devolver el histórico y hay que
+juntarlo a mano con una pasada anterior: `desde`, `copia` (la pasada buena) y
+cuántas aperturas y visitas vienen de cada sitio. Con ese campo, la pestaña
+«Hoy y pendientes» lo dice arriba. Pasó el 03/12: ver `tracking/README.md`.
 
 ## Cambiar la plantilla
 
