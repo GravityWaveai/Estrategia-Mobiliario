@@ -42,12 +42,12 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 41,07052,Sant Lluís,Sant Lluís,Illes Balears,1,http://www.ajsantlluis.org/,pendiente,0,2,2026-12-02,sin acceso el 2/12; tampoco entra el rastreador
 42,07054,Santa Eulària des Riu,Santa Eulària des Riu,Illes Balears,1,http://www.santaeulalia.net/,cubierto,2,1,2026-11-20,
 43,07055,Santa Margalida,Santa Margalida,Illes Balears,1,http://www.ajsantamargalida.net,pendiente,0,2,2026-12-02,el rastreador recibe un 403
-44,07057,Santanyí,Santanyí,Illes Balears,1,http://www.ajsantanyi.net/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-45,07062,Son Servera,Son Servera,Illes Balears,1,http://www.sonservera.es,pendiente,0,1,2026-11-20,leída
-46,43004,Alcanar,Alcanar,Tarragona,1,http://www.alcanar.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-47,43012,Altafulla,Altafulla,Tarragona,1,https://www.altafulla.cat/,pendiente,0,1,2026-11-20,leída
-48,43013,"Ametlla de Mar, L'",L'Ametlla de Mar,Tarragona,1,https://ametllamar.cat,pendiente,0,1,2026-11-20,web en JavaScript
-49,43037,Calafell,Calafell,Tarragona,1,http://www.calafell.cat,pendiente,0,1,2026-11-20,leída
+44,07057,Santanyí,Santanyí,Illes Balears,1,http://www.ajsantanyi.net/,pendiente,0,2,2026-12-03,leída el 3/12: un correo y no es del área
+45,07062,Son Servera,Son Servera,Illes Balears,1,http://www.sonservera.es,pendiente,0,2,2026-12-03,"leída el 3/12: solo un buzón de incidencias, que queda fuera del perfil"
+46,43004,Alcanar,Alcanar,Tarragona,1,http://www.alcanar.org/,pendiente,0,2,2026-12-03,sin acceso el 3/12; tampoco entra el rastreador
+47,43012,Altafulla,Altafulla,Tarragona,1,https://www.altafulla.cat/,pendiente,0,2,2026-12-03,leída dos veces: tres correos y ninguno del área
+48,43013,"Ametlla de Mar, L'",L'Ametlla de Mar,Tarragona,1,https://ametllamar.cat,cubierto,1,1,2026-12-03,"buzón de Medi Ambient de la lista antigua, en la secuencia desde el 24/11"
+49,43037,Calafell,Calafell,Tarragona,1,http://www.calafell.cat,cubierto,1,1,2026-12-03,contacto con nombre de la lista antigua; recibió el correo 1 el 1 o el 2/12
 50,43038,Cambrils,Cambrils,Tarragona,1,https://www.cambrils.cat,cubierto,2,1,2026-11-20,
 51,43051,Cunit,Cunit,Tarragona,1,https://cunit.cat,cubierto,2,1,2026-11-20,
 52,43901,Deltebre,Deltebre,Tarragona,1,https://deltebre.cat,cubierto,1,1,2026-11-20,
@@ -56,17 +56,17 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 55,43153,Torredembarra,Torredembarra,Tarragona,1,http://www.torredembarra.cat/,cubierto,2,1,2026-11-20,
 56,43162,Vandellòs i l'Hospitalet de l'Infant,l'Hospitalet de l'Infant,Tarragona,1,http://www.vandellos-hospitalet.cat,cubierto,2,1,2026-11-20,
 57,43163,"Vendrell, El",El Vendrell,Tarragona,1,https://www.elvendrell.net/,cubierto,2,1,2026-11-20,
-58,43171,Vila-seca,Vila-seca,Tarragona,1,http://www.vila-seca.cat/,pendiente,0,1,2026-11-20,leída
+58,43171,Vila-seca,Vila-seca,Tarragona,1,http://www.vila-seca.cat/,cubierto,1,1,2026-12-03,contacto con nombre añadido a la lista de envío el 30/11; en cola
 59,08035,Calella,Calella,Barcelona,1,https://www.calella.cat/,cubierto,1,1,2026-11-20,
 60,08040,Canet de Mar,Canet de Mar,Barcelona,1,https://canetdemar.cat,cubierto,2,1,2026-11-20,
 61,08074,Cubelles,Cubelles,Barcelona,1,http://www.cubelles.cat,cubierto,1,1,2026-11-20,
-62,08089,Gavà,Gavà,Barcelona,1,https://www.gavaciutat.cat,pendiente,0,1,2026-11-20,leída
+62,08089,Gavà,Gavà,Barcelona,1,https://www.gavaciutat.cat,cubierto,1,1,2026-12-03,contacto con nombre de la lista antigua; recibió el correo 1 el 1 o el 2/12
 63,08110,Malgrat de Mar,Malgrat de Mar,Barcelona,1,https://www.ajmalgrat.cat,pendiente,0,1,2026-11-20,leída
 64,08118,"Masnou, El",El Masnou,Barcelona,1,https://www.elmasnou.cat/,cubierto,4,1,2026-11-20,
 65,08163,Pineda de Mar,Pineda de Mar,Barcelona,1,https://www.pinedademar.cat,pendiente,0,1,2026-11-20,leída
 66,08270,Sitges,Sitges,Barcelona,1,http://www.sitges.cat/,cubierto,2,1,2026-11-20,
 67,17023,Blanes,Blanes,Girona,1,http://www.blanes.cat,pendiente,0,1,2026-11-20,web en JavaScript
-68,17034,Calonge i Sant Antoni,Calonge i Sant Antoni,Girona,1,http://www.calonge.cat/,pendiente,0,1,2026-11-20,web en JavaScript
+68,17034,Calonge i Sant Antoni,Calonge i Sant Antoni,Girona,1,http://www.calonge.cat/,pendiente,0,1,2026-11-20,web en JavaScript; la única dirección que había (lista antigua) rebotó el 30/11
 69,17048,"Castell d'Aro, Platja d'Aro i s'Agaró",Platja d'Aro,Girona,1,http://www.platjadaro.cat,cubierto,3,1,2026-11-20,
 70,17047,Castelló d'Empúries,Castelló d'Empúries,Girona,1,http://www.castello.cat/,cubierto,1,1,2026-11-20,
 71,17095,Lloret de Mar,Lloret de Mar,Girona,1,https://www.lloret.cat/,cubierto,1,1,2026-11-20,

@@ -193,9 +193,12 @@ agente falle un día, no salen más de 10 correos. Ese día Apollo elige por su
 cuenta y deja cola; al día siguiente se para a quien lleve más de un día
 esperando el seguimiento y no esté entre los elegidos.
 
-La primera semana hay que comprobar en Apollo que la espera de 7 días cuenta
-días naturales. Si cuenta laborables, el grupo de hoy es el de hace 9 días y se
-corrige este apartado.
+La espera de 7 días **no cuenta días naturales**: los correos enviados el 25/11
+no tenían el seguimiento enviado el 3/12 por la mañana. Lo más probable es que
+Apollo cuente días laborables de su calendario (que además saltó el 26/11 como
+festivo). El grupo del día se saca mirando qué seguimientos tiene Apollo
+programados, no restando 7 días; cuando salga el primero se anota aquí cuántos
+días naturales fueron.
 
 ## 4 · Buscar contactos nuevos
 
