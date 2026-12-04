@@ -51,8 +51,8 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 50,43038,Cambrils,Cambrils,Tarragona,1,https://www.cambrils.cat,cubierto,2,1,2026-11-20,
 51,43051,Cunit,Cunit,Tarragona,1,https://cunit.cat,cubierto,2,1,2026-11-20,
 52,43901,Deltebre,Deltebre,Tarragona,1,https://deltebre.cat,cubierto,1,1,2026-11-20,
-53,43131,Roda de Berà,Roda de Berà,Tarragona,1,http://web.rodadebera.cat/,pendiente,0,1,2026-11-20,leída
-54,43136,"Ràpita, La",La Ràpita,Tarragona,1,https://larapita.cat,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+53,43131,Roda de Berà,Roda de Berà,Tarragona,1,http://web.rodadebera.cat/,pendiente,0,2,2026-12-04,leída el 4/12: un correo y no es del área
+54,43136,"Ràpita, La",La Ràpita,Tarragona,1,https://larapita.cat,pendiente,0,2,2026-12-04,sin acceso el 4/12; tampoco entra el rastreador
 55,43153,Torredembarra,Torredembarra,Tarragona,1,http://www.torredembarra.cat/,cubierto,2,1,2026-11-20,
 56,43162,Vandellòs i l'Hospitalet de l'Infant,l'Hospitalet de l'Infant,Tarragona,1,http://www.vandellos-hospitalet.cat,cubierto,2,1,2026-11-20,
 57,43163,"Vendrell, El",El Vendrell,Tarragona,1,https://www.elvendrell.net/,cubierto,2,1,2026-11-20,
@@ -61,11 +61,11 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 60,08040,Canet de Mar,Canet de Mar,Barcelona,1,https://canetdemar.cat,cubierto,2,1,2026-11-20,
 61,08074,Cubelles,Cubelles,Barcelona,1,http://www.cubelles.cat,cubierto,1,1,2026-11-20,
 62,08089,Gavà,Gavà,Barcelona,1,https://www.gavaciutat.cat,cubierto,1,1,2026-12-03,contacto con nombre de la lista antigua; recibió el correo 1 el 1 o el 2/12
-63,08110,Malgrat de Mar,Malgrat de Mar,Barcelona,1,https://www.ajmalgrat.cat,pendiente,0,1,2026-11-20,leída
+63,08110,Malgrat de Mar,Malgrat de Mar,Barcelona,1,https://www.ajmalgrat.cat,pendiente,0,2,2026-12-04,leída el 4/12: solo publica el correo general
 64,08118,"Masnou, El",El Masnou,Barcelona,1,https://www.elmasnou.cat/,cubierto,4,1,2026-11-20,
-65,08163,Pineda de Mar,Pineda de Mar,Barcelona,1,https://www.pinedademar.cat,pendiente,0,1,2026-11-20,leída
+65,08163,Pineda de Mar,Pineda de Mar,Barcelona,1,https://www.pinedademar.cat,pendiente,0,2,2026-12-04,leída el 4/12: 52 correos publicados y ninguno del área
 66,08270,Sitges,Sitges,Barcelona,1,http://www.sitges.cat/,cubierto,2,1,2026-11-20,
-67,17023,Blanes,Blanes,Girona,1,http://www.blanes.cat,pendiente,0,1,2026-11-20,web en JavaScript
+67,17023,Blanes,Blanes,Girona,1,http://www.blanes.cat,pendiente,0,2,2026-12-04,web en JavaScript: el rastreador no la lee
 68,17034,Calonge i Sant Antoni,Calonge i Sant Antoni,Girona,1,http://www.calonge.cat/,pendiente,0,1,2026-11-20,web en JavaScript; la única dirección que había (lista antigua) rebotó el 30/11
 69,17048,"Castell d'Aro, Platja d'Aro i s'Agaró",Platja d'Aro,Girona,1,http://www.platjadaro.cat,cubierto,3,1,2026-11-20,
 70,17047,Castelló d'Empúries,Castelló d'Empúries,Girona,1,http://www.castello.cat/,cubierto,1,1,2026-11-20,
