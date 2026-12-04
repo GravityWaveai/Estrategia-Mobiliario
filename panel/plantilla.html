@@ -385,7 +385,7 @@ details b{font-weight:500;color:var(--fg)}
               <tr><td>A quién</td><td class="an" data-l="Antes">Al buzón que hubiera: 70 de los 93 contactados eran la puerta genérica (info@, ajuntament@) o contratación y registro.</td><td data-l="Ahora">Al área que compra y mantiene el mobiliario (Servicios, Vía Pública, Medio Ambiente, Playas) o a su concejal delegado. Dos por municipio.</td></tr>
               <tr><td>Municipios</td><td class="an" data-l="Antes">Costeros, sin filtro de tamaño.</td><td data-l="Ahora">Costeros de 5.000 a 50.000 habitantes: 177, y primero los 111 con Bandera Azul.</td></tr>
               <tr><td>Lista</td><td class="an" data-l="Antes">Importada de una vez y sin verificar: 11 rebotes en la tanda de septiembre.</td><td data-l="Ahora">La lee el agente de prospección en las webs municipales, 5 municipios al día.</td></tr>
-              <tr><td>Correos</td><td class="an" data-l="Antes">Hasta 5, uno cada 15 días; el quinto no llegó a salir. Tres desde el 20/11.</td><td data-l="Ahora">2: el correo 1 y un seguimiento a los 7 días, primero para quien abrió.</td></tr>
+              <tr><td>Correos</td><td class="an" data-l="Antes">Hasta 5, uno cada 15 días; el quinto no llegó a salir. Tres desde el 20/11.</td><td data-l="Ahora">2: el correo 1 y un seguimiento a los 7 días laborables, primero para quien abrió.</td></tr>
               <tr><td>Asunto</td><td class="an" data-l="Antes">«{{municipio}} y el Mediterráneo: ¿tenéis algo en marcha?»</td><td data-l="Ahora">«¿Mobiliario urbano en {{municipio}}?» Corto, en pregunta y con el nombre del municipio, según el estudio de Belkins sobre 5,5 millones de correos en frío.</td></tr>
               <tr><td>Mensaje</td><td class="an" data-l="Antes">Presentación y casos (Calpe, Dénia, Benidorm). Pedía una reunión.</td><td data-l="Ahora">Una sola pregunta: si lo llevan ellos. Contrato menor y la foto de Benidorm dentro del correo; el seguimiento habla del presupuesto de 2027.</td></tr>
               <tr><td>Ritmo</td><td class="an" data-l="Antes">8 correos al día, 2 ayuntamientos nuevos.</td><td data-l="Ahora" id="cmp-ritmo">10 al día: 7 nuevos y 3 seguimientos.</td></tr>
@@ -482,7 +482,7 @@ details b{font-weight:500;color:var(--fg)}
         </section>
         <section aria-labelledby="h-prox">
           <h2 id="h-prox">Seguimientos que tocan</h2>
-          <p class="sub">El segundo correo sale a los 7 días del primero, 3 al día como mucho y primero a quien abrió.</p>
+          <p class="sub">El segundo correo sale a los 7 días laborables del primero (los dos primeros, del 25/11, salieron el 04/12), 3 al día como mucho y primero a quien abrió.</p>
           <div class="lista" id="proximos"><div class="sk">…</div></div>
         </section>
       </div>
@@ -619,7 +619,7 @@ details b{font-weight:500;color:var(--fg)}
           <li><b>Respondió.</b> Contacto con estado «respondido» o «reunión agendada» en HubSpot. El contador de respuestas de Apollo no se usa: cuenta de más.</li>
           <li><b>Con interés.</b> Respuesta leída y clasificada a mano como interés, o reunión agendada. La etapa «Muestra interés» de HubSpot no cuenta.</li>
           <li><b>De dónde sale cada contacto.</b> De Apollo: «volcado de septiembre» es el CSV importado el 02/09; «agente semanal de Apollo», una persona encontrada en la base de datos de Apollo por la rutina semanal; «agente de prospección», un contacto leído en la web del ayuntamiento. Que Apollo dé un correo por verificado no garantiza que llegue.</li>
-          <li><b>Plan.</b> 7 ayuntamientos nuevos por día laborable desde el 25/11 y 3 seguimientos al día, a los 7 días del correo 1 (plan del 24/11). Los festivos no se descuentan.</li>
+          <li><b>Plan.</b> 7 ayuntamientos nuevos por día laborable desde el 25/11 y 3 seguimientos al día, a los 7 días laborables del correo 1 (plan del 24/11; Apollo cuenta laborables, visto el 04/12). Los festivos no se descuentan.</li>
           <li><b>Salud del dominio.</b> 25 SPF + 25 DKIM propio (10 si firma Google) + 20 DMARC (10 si cubre menos del 100 %) + 20 rebotes bajo el 2 % desde el relanzamiento del 14/10 (10 bajo el 4 %) + 10 sin bloqueos de spam.</li>
           <li><b>Fuentes.</b> Apollo: secuencia «OUTBOUND · Mobiliario Urbano — Ayuntamientos». HubSpot: contactos con <code>campana_apollo = mobiliario_urbano</code>, sus correos y el pipeline Mobiliario Urbano. Aperturas y visitas: receptor propio en Google Apps Script. DNS público del dominio. <span id="src-gen"></span></li>
         </ul>
@@ -722,7 +722,7 @@ const PENDIENTES=[
   ['Sistema',[
     ['Equipo','Publicar la versión nueva del receptor en Apps Script.','Falta la de tracking/aperturas.gs con doPost: sin ella el puente no puede guardar el panel en el receptor.'],
     ['Amaia','Decidir si se quita la firma automática de los correos de la secuencia.','El texto va sin enlaces, pero Apollo añade debajo la firma del buzón, con 5 enlaces y 5 imágenes (visto el 02/12 en el correo a Castelldefels). Detalle en la pestaña Mensajes.'],
-    ['Decisión','La espera del seguimiento: 7 días naturales o laborables.','Los primeros seguimientos tocan el 02/12. Si Apollo cuenta laborables, salen dos días más tarde.'],
+    ['Decisión','Cuándo descarta el puente un negocio sin respuesta.','Hoy lo descarta en cuanto Apollo da la secuencia por terminada, y con dos correos eso es al enviar el seguimiento: Sitges y Canet de Mar pasaron a «Descartado» el 04/12, una hora después de recibirlo. Si contestan, el negocio se reabre solo. La propuesta: esperar 10 días laborables desde el último correo.'],
     ['Amaia','Decidir si se mantiene el reparto de 7 nuevos y 3 seguimientos.','Con tres semanas de datos, según el plan.']
   ]],
   ['Mejoras propuestas, por decidir',[
@@ -752,6 +752,11 @@ const pl=(n,uno,varios)=>`${n} ${n===1?uno:varios}`;
 const dur=ms=>{ const m=Math.max(1,Math.round(ms/MIN)); if(m<60) return `${m} min`; const h=Math.round(m/60); return h<48?`${h} h`:`${Math.round(h/24)} días`; };
 const sig=k=>{ const x=new Date(k+'T12:00:00Z'); x.setUTCDate(x.getUTCDate()+1); return x.toISOString().slice(0,10); };
 const esLab=k=>{ const w=new Date(k+'T12:00:00Z').getUTCDay(); return w>=1&&w<=5; };
+// El día n-ésimo laborable después de una fecha, a la hora en que Apollo suele empezar a enviar (las 10:00 de Madrid).
+// Apollo cuenta la espera del seguimiento en días laborables: los dos primeros correos 1, del miércoles 25/11, tuvieron
+// su seguimiento el viernes 04/12.
+const trasLaborables=(d,n)=>{ let k=dk(d); while(n>0){ k=sig(k); if(esLab(k)) n--; } return new Date(k+'T09:00:00Z'); };
+const enNaturales=n=>Math.floor(n/5)*7+n%5;                              // 7 laborables son 9 días de calendario
 const laborables=(a,b)=>{ const o=[]; for(let k=a;k<=b;k=sig(k)) if(esLab(k)) o.push(k); return o; };
 const mediana=xs=>{ const s=xs.slice().sort((a,b)=>a-b); return s.length?(s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2):null; };
 const lista=xs=>xs.length>1?xs.slice(0,-1).join(', ')+' y '+xs[xs.length-1]:(xs[0]||'');
@@ -971,9 +976,9 @@ const diasEnvio=Object.keys(porDia).sort();
   const orden=nEnv.slice().sort((a,b)=>b.c1-a.c1), ult=orden[0];
   // cifras
   tile('#tiles-seg',0,nEnv.length,diasEnvio.length?`en ${pl(diasEnvio.length,'día de envío','días de envío')}, desde el ${dm(diasEnvio[0])}`:'todavía ninguno');
-  const pendSeg=nEntL.filter(c=>!c.respondio&&!c.seg).map(c=>({c,toca:new Date(c.c1.getTime()+PLAN.espera*DIA)})).sort((a,b)=>a.toca-b.toca);
+  const pendSeg=nEntL.filter(c=>!c.respondio&&!c.seg).map(c=>({c,toca:trasLaborables(c.c1,PLAN.espera)})).sort((a,b)=>a.toca-b.toca);
   const vencidos=pendSeg.filter(x=>x.toca<=generado);
-  tile('#tiles-seg',1,nSeg,pendSeg.length?(vencidos.length?`${vencidos.length===1?'ya toca 1':`ya tocan ${vencidos.length}`}, desde el ${fD(vencidos[0].toca)}`:`el primero toca el ${fD(pendSeg[0].toca)} a las ${fH(pendSeg[0].toca)}`):'a los 7 días del correo 1');
+  tile('#tiles-seg',1,nSeg,pendSeg.length?(vencidos.length?`${vencidos.length===1?'ya toca 1':`ya tocan ${vencidos.length}`}, desde el ${fD(vencidos[0].toca)}`:`el siguiente toca el ${fD(pendSeg[0].toca)}`):`a los ${PLAN.espera} días laborables del correo 1`);
   tile('#tiles-seg',2,ult?fD(ult.c1):'—',ult?`a las ${fH(ult.c1)}, a ${ult.mun}${ult.who?` (${ult.who})`:''}`:'');
   const esperaDe=c=>c.insc?laborables(sig(dk(c.insc)),hoyK).length:0, maxE=nCola.reduce((m,c)=>Math.max(m,esperaDe(c)),0);
   tile('#tiles-seg',3,nCola.length?pl(maxE,'día','días'):'0 días',nCola.length?`laborables lleva esperando el más antiguo de la cola (${nCola[0].mun}, desde el ${fD(nCola[0].insc)}) · ${nCola.length} en cola`:'nadie espera su primer correo');
@@ -1068,7 +1073,7 @@ const diasEnvio=Object.keys(porDia).sort();
   const nI=5;                                   // correos 1 que salieron con el texto intermedio (HubSpot, 23 y 24/11)
 
   // tarjetas
-  const cuando=(m,g)=>g==='ah'?(m.dia?`A los ${m.dia} días · mismo hilo`:'El primer día · hilo nuevo')
+  const cuando=(m,g)=>g==='ah'?(m.dia?`A los ${m.dia} días laborables · mismo hilo`:'El primer día · hilo nuevo')
     :g==='in'?(m.dia?`A los ${m.dia} días · mismo hilo`:'El primer día · hilo nuevo')
     :(m.salio===false?'Escrito, no llegó a salir':(m.dia?`Unos ${m.dia} días después del primero · mismo hilo`:'El primer día · hilo nuevo'));
   const medidas=m=>{ const e=enlaces(m); return [`<b>${palabras(m)}</b> palabras`,e?`<b>${e}</b> ${e===1?'enlace':'enlaces'} en el texto`:'Sin enlaces en el texto',conFoto(m)?'Con foto':'Sin foto']; };
@@ -1092,7 +1097,7 @@ const diasEnvio=Object.keys(porDia).sort();
     filas0.push(filaMsg(`Correo 1 · ${esc(v.nombre)}`,`desde el ${fD(v.desde)}${v.hasta?`, hasta el ${fD(v.hasta)}`:''}`,`<b>${cs.length}</b>`,frac(ent.length,cs.length),frac(abr.length,ent.length),resps(rs),
       cs.length?`Personas con nombre: abrieron ${abr.filter(c=>c.who).length} de ${ent.filter(c=>c.who).length}. Buzones de un área: ${abr.filter(c=>!c.who).length} de ${ent.filter(c=>!c.who).length}.`:'Todavía no ha salido ninguno.')); });
   const segs=NV.filter(c=>c.seg), segAbr=segs.filter(c=>c.aps.some(a=>a.d>=c.seg)), segResp=segs.filter(c=>c.respondio&&c.r&&c.r>=c.seg);
-  filas0.push(filaMsg('Seguimiento · actual',`a los ${nSeg[0]?nSeg[0].dia:PLAN.espera} días del correo 1`,`<b>${segs.length}</b>`,segs.length?`<b>${segs.length}</b>`:'—',frac(segAbr.length,segs.length),segs.length?resps(segResp):'—',segs.length?'Aperturas y respuestas posteriores al seguimiento.':'Todavía no ha salido ninguno.'));
+  filas0.push(filaMsg('Seguimiento · actual',`a los ${nSeg[0]?nSeg[0].dia:PLAN.espera} días laborables del correo 1`,`<b>${segs.length}</b>`,segs.length?`<b>${segs.length}</b>`:'—',frac(segAbr.length,segs.length),segs.length?resps(segResp):'—',segs.length?'Aperturas y respuestas posteriores al seguimiento.':'Todavía no ha salido ninguno.'));
   const inter=C.filter(c=>INTERMEDIA_C1.includes(c.e)), iEnt=inter.filter(c=>c.estado!=='rebotado'), iAbr=iEnt.filter(c=>c.todos.length&&c.aps.some(a=>a.d>=c.todos[0])), iResp=inter.filter(c=>c.respondio);
   filas0.push(filaMsg('Correo 1 · versión intermedia','23 y 24 de noviembre',`<b>${inter.length}</b>`,frac(iEnt.length,inter.length),frac(iAbr.length,iEnt.length),resps(iResp),'Preguntaba quién lo lleva, y la respuesta dice a quién escribir.'));
   const oResp=aResp.filter(c=>!INTERMEDIA_C1.includes(c.e));
@@ -1128,15 +1133,16 @@ const diasEnvio=Object.keys(porDia).sort();
 
   // 2. el seguimiento
   const aSeg=AN.slice(1), salieron=aSeg.filter(m=>m.salio!==false).length;
-  $('#m2-sub').textContent=`Antes había ${aSeg.length} seguimientos escritos y salieron ${salieron}, uno cada 15 días. Ahora hay ${pl(nSeg.length,'seguimiento','seguimientos')}${nSeg.length===1?`, a los ${nSeg[0].dia} días`:''}, y solo para 3 de cada 7 contactos: primero quien abrió el correo 1 y no contestó.`;
+  $('#m2-sub').textContent=`Antes había ${aSeg.length} seguimientos escritos y salieron ${salieron}, uno cada 15 días. Ahora hay ${pl(nSeg.length,'seguimiento','seguimientos')}${nSeg.length===1?`, a los ${nSeg[0].dia} días laborables`:''}, y solo para 3 de cada 7 contactos: primero quien abrió el correo 1 y no contestó.`;
   $('#m2').innerHTML=`<div class="msg-col">${nSeg.map(m=>tarjeta(m,'ah',[m.tope!=null?`Tope de <b>${m.tope}</b> al día`:'',`<b>${segEnv}</b> enviados`].filter(Boolean))).join('')||'<div class="sk">La secuencia de ahora no tiene seguimiento.</div>'}</div>`
     +`<div class="msg-col">${aSeg.map((m,i)=>i?plegado(m,'an',visto(m)):tarjeta(m,'an',visto(m))).join('')}</div>`;
 
   // 3. cuándo llega cada correo
-  const MAXD=Math.max(60,...AN.map(m=>m.dia),...AHORA.map(m=>m.dia)), pos=d=>(100*d/MAXD).toFixed(2);
-  const linea=(nombre,g,ms)=>`<div class="tl"><span class="tl-n"><span class="${serie[g][1]}"></span>${nombre}</span><div class="tl-t${g==='ah'?' ah':''}">${ms.map((m,i)=>`<span class="tl-p${m.salio===false?' no':''}" style="left:${pos(m.dia)}%"><b>${i+1}</b><span class="pt"></span><i>${m.dia}</i></span>`).join('')}</div></div>`;
-  $('#m-linea').innerHTML=`<div class="tls" role="img" aria-label="Antes: ${AN.length} correos, en los días ${lista(AN.map(m=>m.dia))}; el último no llegó a salir. Ahora: ${AHORA.length} correos, en los días ${lista(AHORA.map(m=>m.dia))}.">${linea('Antes','an',AN)}${linea('Ahora','ah',AHORA)}</div><p class="eje">días desde el primer correo</p>`;
-  $('#m-linea-nota').textContent=`Antes, la secuencia estaba pensada para 23 días, pero en la práctica salía un correo cada 15 (la mediana de 111 intervalos medidos en HubSpot): el cuarto llegaba mes y medio después del primero, y el quinto, el círculo vacío, no llegó a salir. Ahora todo pasa en ${pl(AHORA[AHORA.length-1].dia,'día','días')}.`;
+  const nat=(m,g)=>g==='ah'?enNaturales(m.dia):m.dia;                 // en la línea de tiempo, días de calendario
+  const MAXD=Math.max(60,...AN.map(m=>m.dia),...AHORA.map(m=>enNaturales(m.dia))), pos=d=>(100*d/MAXD).toFixed(2);
+  const linea=(nombre,g,ms)=>`<div class="tl"><span class="tl-n"><span class="${serie[g][1]}"></span>${nombre}</span><div class="tl-t${g==='ah'?' ah':''}">${ms.map((m,i)=>`<span class="tl-p${m.salio===false?' no':''}" style="left:${pos(nat(m,g))}%"><b>${i+1}</b><span class="pt"></span><i>${nat(m,g)}</i></span>`).join('')}</div></div>`;
+  $('#m-linea').innerHTML=`<div class="tls" role="img" aria-label="Antes: ${AN.length} correos, en los días ${lista(AN.map(m=>m.dia))}; el último no llegó a salir. Ahora: ${AHORA.length} correos, en los días ${lista(AHORA.map(m=>enNaturales(m.dia)))}.">${linea('Antes','an',AN)}${linea('Ahora','ah',AHORA)}</div><p class="eje">días desde el primer correo</p>`;
+  $('#m-linea-nota').textContent=`Antes, la secuencia estaba pensada para 23 días, pero en la práctica salía un correo cada 15 (la mediana de 111 intervalos medidos en HubSpot): el cuarto llegaba mes y medio después del primero, y el quinto, el círculo vacío, no llegó a salir. Ahora todo pasa en ${pl(enNaturales(AHORA[AHORA.length-1].dia),'día','días')}: el seguimiento sale a los ${AHORA[AHORA.length-1].dia} días laborables.`;
 
   // 4. lo largo que es cada uno
   const tope=Math.max(...AN.map(palabras),...AHORA.map(palabras));

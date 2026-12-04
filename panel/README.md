@@ -159,7 +159,11 @@ que sigue abierto en el proyecto y los datos no pueden detectar, con la
 fecha de la última revisión en el texto de la pestaña.
 
 El plan (`PLAN`: 7 nuevos por día laborable desde el 25/11) y sus umbrales
-vienen de `campana/plan.md`. La salud del dominio no cambia: 25 SPF + 25 DKIM
+vienen de `campana/plan.md`. La espera del seguimiento (`PLAN.espera`, 7) se
+cuenta en días **laborables**, que es como la cuenta Apollo: los dos primeros
+correos 1, del miércoles 25/11, tuvieron su seguimiento el viernes 04/12. Son
+9 días de calendario, y así sale en la línea de tiempo de la pestaña
+Mensajes. Los festivos no se descuentan: Apollo tampoco los conoce. La salud del dominio no cambia: 25 SPF + 25 DKIM
 propio (10 si firma Google) + 20 DMARC (10 si `pct<100`) + 20 rebotes <2 %
 (10 si <4 %) + 10 sin spam, con los rebotes **posteriores al relanzamiento**
 del 14/10 (seguimientos del correo 2 en adelante más los primeros correos
