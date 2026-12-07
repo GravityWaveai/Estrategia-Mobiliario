@@ -114,7 +114,7 @@
     "xeraco",
     "yaiza"
   ],
-  "ultima_ejecucion": "2026-11-30",
+  "ultima_ejecucion": "2026-12-07",
   "nuevos_ultima_ejecucion": 0,
   "notas": {
     "barcelona": "en Apollo la organización se llama 'Barcelona City Council' (dominio barcelona.cat); buscar también por dominio si el nombre no da resultado",
@@ -122,6 +122,7 @@
     "rebotes": "12 emails marcados en estado_email (10 rebotes + 2 lista negra) el 21/09; esos municipios vuelven a la rotación",
     "pasadas_28_09_y_12_10": "las altas en Apollo de esas dos pasadas se hicieron, pero el commit del CSV y de state.json se perdió al reciclarse el contenedor; se recuperaron el 26/10 (13 filas). Por eso el lote del 12/10 repitió los 25 municipios del 28/09.",
     "secuencia_outbound": "pausada del 21/09 al ~14/10 (manual_pause): nadie recibió correo en ese tramo. Reactivada con tope bajado de 30 a 5 correos/día; el puente horario inscribe desde la lista a su propio ritmo.",
-    "label_names_no_basta": "apollo_contacts_create/bulk_create acepta label_names pero NO siempre mete el contacto en la lista: los 8 del 12/10 se crearon con label_names y salieron con label_ids vacío, se quedaron fuera de «OUTBOUND - MOBILIARIO URBANO» y el puente no los vio en 7 semanas. Arreglado el 30/11 con apollo_labels_add_entity_ids_to_label_names. REGLA: después de crear contactos, comprobar la pertenencia con apollo_contacts_search + contact_label_ids antes de dar la pasada por buena."
+    "label_names_no_basta": "apollo_contacts_create/bulk_create acepta label_names pero NO siempre mete el contacto en la lista: los 8 del 12/10 se crearon con label_names y salieron con label_ids vacío, se quedaron fuera de «OUTBOUND - MOBILIARIO URBANO» y el puente no los vio en 7 semanas. Arreglado el 30/11 con apollo_labels_add_entity_ids_to_label_names. REGLA: después de crear contactos, comprobar la pertenencia con apollo_contacts_search + contact_label_ids antes de dar la pasada por buena. Verificado el 07/12: a las 4 h de entrar en la lista el puente los inscribió y los creó en HubSpot (30/11 10:10). El alta en HubSpot la hace el puente, no hace falta el conector.",
+    "puente_no_copia_nombre_ni_provincia": "los 8 contactos que creó el puente el 30/11 salieron en HubSpot sin firstname/lastname y con provincia vacía, aunque en Apollo llevan Municipio y Provincia. Solo copia Municipio. Los envíos no se ven afectados (la plantilla tira de Apollo), pero las fichas del CRM quedan pobres."
   }
 }
