@@ -68,7 +68,7 @@ dato dentro, la página se ve igual en claude.ai, en el receptor
 | `aperturas_descartadas` | Cargas del píxel descartadas por automáticas (3 min tras el envío) o por ráfaga interna |
 | `solo_cargas_automaticas` | Ayuntamientos que solo tienen cargas descartadas; el panel los enseña aparte y no cuentan como abiertos |
 | `visitas[]` | `fecha`, `pagina` (`A` con precios o `B` sin precios), `utm_source`, `utm_medium`, `utm_campaign`, `referente`; solo la landing, sin pruebas, sin la vista previa de Tag Manager, un origen cada 90 s (la redirección del test A/B cuenta una vez, en la versión de destino) |
-| `hubspot.contactos[]` | `id`, `mun`, `who`, `email`, `estado` (apollo_estado), `insc`, `resp`; y `primer` en los inscritos desde el relanzamiento: hora del primer correo que Apollo registró en HubSpot, o `null` si aún espera en cola («enviado» en HubSpot quiere decir inscrito, no enviado); y `envios` en los que han recibido algo desde el relanzamiento: todas las horas de envío, de menor a mayor. De Apollo, cuando el contacto está en la lista: `cargo`, `alta` (cuándo se creó allí), `fuente` (`csv_import`, `api` o `crm`), `verif` (el estado que Apollo da al correo) y `v2` si está en alguna lista del agente de prospección; y el nombre en `who` si HubSpot no lo tiene |
+| `hubspot.contactos[]` | `id`, `mun`, `who`, `email`, `estado` (apollo_estado), `insc`, `resp`; y `primer` en los inscritos desde el relanzamiento: hora del primer correo que Apollo registró en HubSpot, o `null` si aún espera en cola («enviado» en HubSpot quiere decir inscrito, no enviado); y `envios` en los que han recibido algo desde el relanzamiento: todas las horas de envío, de menor a mayor. De Apollo, cuando el contacto está en la lista: `cargo`, `alta` (cuándo se creó allí), `fuente` (`csv_import`, `api` o `crm`), `verif` (el estado que Apollo da al correo), `v2` si está en alguna lista del agente de prospección y `pila` (el nombre de pila, vacío en el buzón de un área); y el nombre en `who` si HubSpot no lo tiene |
 | `hubspot.negocios[]` | `id`, `nombre`, `etapa` (id de etapa del pipeline), `creado` |
 | `hubspot.leads[]` | Leads del formulario web desde el 15/09: `id`, `email`, `nombre`, `productos`, `fecha`, `pagina` (`A`, `B` o `null` si HubSpot no guardó qué versión vieron) |
 | `inbound` | Secuencia INBOUND: `en_cadencia`, `terminados`, `respondieron`, `entregados`, `spam` |
@@ -142,6 +142,14 @@ cuenta en la versión que recibió, según la hora de su correo 1.
 `INTERMEDIA_C1` son los cinco contactos que recibieron el correo 1 de la
 versión intermedia.
 
+«Según a quién va» separa los correos 1 de la secuencia nueva en personas con
+nombre y buzones de un área. Lo decide el saludo que recibió cada uno, «Hola
+Joan,» o «Hola,»: `pila` en cada contacto, que es el nombre de pila de Apollo
+(vacío en un buzón). `who` no sirve para esto: en un buzón lleva el nombre
+del área, y el puente lo deja vacío en quien HubSpot no tiene con nombre.
+Sin `pila`, el panel mira si el nombre o la dirección son los de un área
+(`AREA`). La misma regla pinta «A quién se escribe» cuando falta el puesto.
+
 Palabras = las del texto, del saludo a la despedida, con cada variable
 contada como una; sin el pie ni la firma. `LLEGA` lleva lo comprobado a mano
 en los correos enviados, con su fecha.
@@ -170,6 +178,12 @@ del 14/10 (seguimientos del correo 2 en adelante más los primeros correos
 que ya han salido a los inscritos desde esa fecha; los que esperan en cola
 no cuentan como enviados). Clics del banner = visitas con
 `utm_source=home&utm_medium=banner`.
+
+## Mientras el puente desplegado no manda `pila`
+
+Quien publica el panel lo añade antes de repintar: lee en HubSpot la copia de
+cada correo 1 enviado desde el 24/11 y apunta el nombre del saludo. Los
+nombres se quedan en el panel cifrado; no van a este repositorio.
 
 ## Si el receptor pierde el histórico
 

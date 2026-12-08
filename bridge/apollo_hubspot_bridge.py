@@ -1720,8 +1720,9 @@ LISTAS_V2 = {"6b05ad7fe36010001090c27a", "6b05afe23f10330014ba9177", "6b05af8123
 def anotar_apollo(contactos, indice):
     """Pone en cada contacto del panel lo que Apollo sabe de él: `cargo`,
     `alta` (cuándo se creó en Apollo), `fuente` (csv_import, api, crm),
-    `verif` (el estado que Apollo da al correo) y `v2` si está en alguna lista
-    del agente de prospección. Y el nombre, cuando HubSpot no lo tiene. Con eso
+    `verif` (el estado que Apollo da al correo), `v2` si está en alguna lista
+    del agente de prospección y `pila` (el nombre de pila, vacío en un buzón).
+    Y el nombre completo, cuando HubSpot no lo tiene. Con eso
     el panel dice de dónde sale cada contacto sin llevarlo apuntado a mano."""
     for c in contactos:
         a = indice.get((c["email"] or "").lower())
@@ -1733,6 +1734,10 @@ def anotar_apollo(contactos, indice):
                 c[clave] = a[campo]
         if LISTAS_V2 & set(a.get("label_ids") or []):
             c["v2"] = True
+        # El nombre de pila decide el saludo del correo 1 («Hola Joan,» o «Hola,»): con
+        # él el panel sabe si se escribe a una persona o al buzón de un área. Los
+        # buzones llevan el nombre del área en el apellido, así que `who` no vale.
+        c["pila"] = a.get("first_name") or ""
         if not c.get("who"):
             c["who"] = " ".join(x for x in (a.get("first_name"), a.get("last_name")) if x)
 

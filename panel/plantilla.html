@@ -508,6 +508,10 @@ details b{font-weight:500;color:var(--fg)}
         <p class="sub" id="m0-sub">Cada texto que ha salido, con lo que ha dado. Se cuentan contactos, no correos.</p>
         <div class="tabla"><table><thead><tr><th>Mensaje</th><th>Enviados</th><th>Entregados</th><th>Abrieron</th><th>Respuestas</th><th>Qué se ve</th></tr></thead><tbody id="m0-tabla"></tbody></table></div>
         <p class="nota" id="m0-nota"></p>
+        <h3>Según a quién va</h3>
+        <p class="sub">Los correos 1 de la secuencia nueva, con cualquiera de sus textos: los que saludan a una persona por su nombre y los que van al buzón de un área.</p>
+        <div class="tabla"><table><thead><tr><th>Destinatario</th><th>Enviados</th><th>Rebotados</th><th>Abrieron</th><th>Respuestas</th><th>Qué se ve</th></tr></thead><tbody id="m0-quien"></tbody></table></div>
+        <p class="nota" id="m0-quien-nota"></p>
       </section>
 
       <section aria-labelledby="h-m1">
@@ -829,6 +833,8 @@ const tile=(sel,i,v,s)=>{ const t=$(sel).children[i]; t.querySelector('.v').text
 const apPor={};
 AP.forEach(a=>{ const e=(a.email||'').toLowerCase(), d=fecha(a.fecha); if(e&&d) (apPor[e]=apPor[e]||[]).push({d,paso:String(a.paso||'?')}); });
 const papelDe=(cargo,who)=>!cargo&&!who?'buzon':(/tinent|teniente|concej|regidor/i.test(cargo)?'concejal':(/alcald/i.test(cargo)?'alcalde':(/t[eè]cnic|cap de servei|jefe|responsable/i.test(cargo)?'tecnico':'otro')));
+// Nombres y direcciones que son de un área y no de una persona: medi ambient, platges, serveis, info, ajuntament…
+const AREA=/^(info|aj(untament)?\b|ayuntamiento|oac|oiac|sac\b|alcald|contrat|urbanis|medi|mambient|m\.?ambient|platges|platja|playas|serv|[àa]rea|sosteni|litoral|turis|obres|obras|via\b|parcs|parques|jardin|manten|brigad|secretar|registr|atenci|particip|comunica|premsa|prensa|emsa|smml|canet\.)/i;
 const momentos=xs=>{ let n=0, ult=null; xs.forEach(a=>{ if(!ult||a.d-ult>30*MIN) n++; ult=a.d; }); return n; };
 const C=(H.contactos||[]).map(c=>{
   const e=(c.email||'').toLowerCase(), insc=fecha(c.insc), p='primer' in c?fecha(c.primer):null;
@@ -844,9 +850,12 @@ const C=(H.contactos||[]).map(c=>{
   const apsN=c1?aps.filter(x=>x.d>=c1):[];
   const acuse=!!(NOTAS[e]&&NOTAS[e].t==='auto')&&c.estado==='respondido';
   const r=fecha(c.resp), respondio=!acuse&&(c.estado==='respondido'||c.estado==='reunion_agendada');
-  const f=FICHA[e]||[], cargo=c.cargo||f[0]||'', who=c.who||f[3]||'', alta=fecha(c.alta)||fecha(f[4]);
+  const f=FICHA[e]||[], cargo=c.cargo||f[0]||'', pila=typeof c.pila==='string'?c.pila:null, who=c.who||f[3]||pila||'', alta=fecha(c.alta)||fecha(f[4]);
+  // ¿Persona con nombre o buzón de un área? Lo decide el saludo que recibió, «Hola Joan,» o «Hola,»: `pila` es ese nombre
+  // (vacío en un buzón). Sin el dato, se mira si el nombre o la dirección son los de un área.
+  const persona=pila!=null?!!pila:!AREA.test((c.who||f[3]||e.split('@')[0]).trim());
   const origen=!c.fuente?(f[1]||''):(c.fuente==='csv_import'?'csv':(c.fuente==='api'&&alta&&alta<V2_DESDE?'apollo':(c.v2?'web':(c.fuente==='api'?'apollo':'otro'))));
-  return {cargo,alta,origen,papel:c.cargo?papelDe(cargo,who):(f[2]||papelDe(cargo,who)),aviso:f[5]||'',verif:c.verif||'',v2:!!c.v2,todos:todos||[],id:c.id,mun:c.mun||'(sin municipio)',who,e,estado:c.estado||'',insc,c1,seg,env:!!c1,cola:cola&&!c1,fase,nominal:fase==='nueva'&&!('primer' in c),aps,apsN,mom:momentos(apsN),r,respondio,acuse,nota:NOTAS[e]||null};
+  return {cargo,alta,origen,papel:c.cargo?papelDe(cargo,who):(f[2]||(persona?'persona':'buzon')),persona,aviso:f[5]||'',verif:c.verif||'',v2:!!c.v2,todos:todos||[],id:c.id,mun:c.mun||'(sin municipio)',who,e,estado:c.estado||'',insc,c1,seg,env:!!c1,cola:cola&&!c1,fase,nominal:fase==='nueva'&&!('primer' in c),aps,apsN,mom:momentos(apsN),r,respondio,acuse,nota:NOTAS[e]||null};
 });
 const interes=c=>c.estado==='reunion_agendada'||(c.nota&&c.nota.t==='int');
 const NV=C.filter(c=>c.fase==='nueva');
@@ -978,7 +987,7 @@ const colHtml=(v,cls,que,alto,max)=>`<span class="col" title="${que}: ${v}"><spa
   $('#quien').innerHTML=`<p class="ley">${TIPOS_Q.map(t=>`<span><span class="sw ${t[1]}"></span>${t[0]}</span>`).join('')}</p>`
     +`<p class="seg-t"><b>Antes</b>${totA} contactados hasta el 20/11</p>${tram(ANTES_Q,totA)}`
     +`<p class="seg-t"><b>Ahora</b>${NV.length} en la secuencia nueva</p>${tram(ahoraQ,NV.length)}`
-    +`<p class="nota">Antes: ${ANTES_Q[0]} puertas genéricas, ${ANTES_Q[1]} buzones de contratación y registro, ${ANTES_Q[3]} buzones del área, ${ANTES_Q[2]} de alcaldía y ${ANTES_Q[4]} personas con nombre. Ahora: ${lista([...pp('tecnico','técnico de medio ambiente','técnicos de medio ambiente'),...pp('concejal','concejal o teniente de alcalde','concejales o tenientes de alcalde'),...pp('alcalde','alcalde','alcaldes'),...pp('otro','persona de otro puesto','personas de otros puestos'),...pp('buzon','buzón del área','buzones del área')])}.</p>`;
+    +`<p class="nota">Antes: ${ANTES_Q[0]} puertas genéricas, ${ANTES_Q[1]} buzones de contratación y registro, ${ANTES_Q[3]} buzones del área, ${ANTES_Q[2]} de alcaldía y ${ANTES_Q[4]} personas con nombre. Ahora: ${lista([...pp('tecnico','técnico de medio ambiente','técnicos de medio ambiente'),...pp('concejal','concejal o teniente de alcalde','concejales o tenientes de alcalde'),...pp('alcalde','alcalde','alcaldes'),...pp('otro','persona de otro puesto','personas de otros puestos'),...pp('persona','persona con nombre de la que no consta el puesto','personas con nombre de las que no consta el puesto'),...pp('buzon','buzón del área','buzones del área')])}.</p>`;
 
   // qué ha cambiado y frente al plan
   $('#cmp-ritmo').innerHTML=`10 al día: 7 nuevos y 3 seguimientos.<small>En la práctica, ${dec(ritmo)} correos 1 al día desde el 25/11.</small>`;
@@ -1005,7 +1014,7 @@ const colHtml=(v,cls,que,alto,max)=>`<span class="col" title="${que}: ${v}"><spa
   $('#nuevos-sub').textContent=`${pl(NV.length,'contacto','contactos')} en la secuencia nueva.`+(porO.apollo?` ${porO.apollo===1?'A uno lo encontró':`A ${porO.apollo} los encontró`} el agente semanal en la base de datos de Apollo, en septiembre y octubre.`:'')+(porO.csv?` ${porO.csv===1?'Uno viene':`${porO.csv} vienen`} del volcado de septiembre.`:'')+(porO.web?` ${porO.web===1?'Uno sale':`${porO.web} salen`} del agente de prospección, que lee las webs municipales.`:'')+(NV.some(c=>c.verif)?` Apollo da por verificados ${ver} de los ${NV.length} correos${nReb.length?`; aun así, ${nReb.length===1?'uno ha rebotado':`${nReb.length} han rebotado`}`:''}.`:'');
   const deDonde=c=>c.origen==='apollo'?`Agente semanal de Apollo${c.alta?`, el ${fD(c.alta)}`:''}${c.v2?'; confirmado en la web municipal':''}`:(c.origen==='csv'?`Volcado de septiembre${c.v2?'; confirmado en la web municipal':''}`:(c.origen==='web'?'Agente de prospección, en la web municipal':'—'));
   $('#nuevos tbody').innerHTML=NV.slice().sort((a,b)=>((a.c1?0:1)-(b.c1?0:1))||((a.c1||a.insc||0)-(b.c1||b.insc||0))).map(c=>{ const e=estadoDe(c);
-    return `<tr><td class="mun">${esc(c.mun)}${c.aviso?`<span class="who">${esc(c.aviso)}</span>`:''}</td><td>${esc(c.who||'Buzón')}<small>${esc(c.e)}</small></td><td>${esc(c.cargo||'—')}</td><td>${esc(deDonde(c))}</td><td>${c.c1?`${fD(c.c1)} · ${fH(c.c1)}`:(c.cola?`en cola desde el ${fD(c.insc)}`:'—')}</td><td>${e?`<span class="pill ${e[1]}">${esc(e[0])}</span>`:'—'}</td></tr>`; }).join('')||'<tr><td colspan="6" class="muted">Todavía no hay nadie en la secuencia nueva.</td></tr>';
+    return `<tr><td class="mun">${esc(c.mun)}${c.aviso?`<span class="who">${esc(c.aviso)}</span>`:''}</td><td>${esc(c.who||(c.persona?'Persona':'Buzón'))}<small>${esc(c.e)}</small></td><td>${esc(c.cargo||'—')}</td><td>${esc(deDonde(c))}</td><td>${c.c1?`${fD(c.c1)} · ${fH(c.c1)}`:(c.cola?`en cola desde el ${fD(c.insc)}`:'—')}</td><td>${e?`<span class="pill ${e[1]}">${esc(e[0])}</span>`:'—'}</td></tr>`; }).join('')||'<tr><td colspan="6" class="muted">Todavía no hay nadie en la secuencia nueva.</td></tr>';
 })();
 
 /* ================= SEGUIMIENTO ================= */
@@ -1140,7 +1149,7 @@ const diasEnvio=Object.keys(porDia).sort();
   VERS.slice().reverse().forEach(v=>{ const cs=NV.filter(c=>enV(c.c1,v)), ent=cs.filter(c=>c.estado!=='rebotado'), abr=ent.filter(c=>c.apsN.length), rs=cs.filter(c=>c.respondio&&(!c.r||c.r>=c.c1)&&!(c.seg&&c.r&&c.r>=c.seg));
     const cuandoV=`desde el ${fD(v.desde)}${v.hasta?`, hasta el ${fD(v.hasta)}`:''}`;
     filas0.push(filaMsg(`Correo 1 · ${esc(v.nombre)}`,cuandoV,`<b>${cs.length}</b>`,frac(ent.length,cs.length),frac(abr.length,ent.length),resps(rs),
-      cs.length?`Personas con nombre: abrieron ${abr.filter(c=>c.who).length} de ${ent.filter(c=>c.who).length}. Buzones de un área: ${abr.filter(c=>!c.who).length} de ${ent.filter(c=>!c.who).length}.`:'Todavía no ha salido ninguno.'));
+      cs.length?`Personas con nombre: abrieron ${abr.filter(c=>c.persona).length} de ${ent.filter(c=>c.persona).length}. Buzones de un área: ${abr.filter(c=>!c.persona).length} de ${ent.filter(c=>!c.persona).length}.`:'Todavía no ha salido ninguno.'));
     const ss=NV.filter(c=>enV(c.seg,v)), sAbr=ss.filter(c=>c.aps.some(a=>a.d>=c.seg)), sResp=ss.filter(c=>c.respondio&&c.r&&c.r>=c.seg);
     filas0.push(filaMsg(`Seguimiento · ${esc(v.nombre)}`,`a los ${nSeg[0]?nSeg[0].dia:PLAN.espera} días laborables del correo 1`,`<b>${ss.length}</b>`,ss.length?`<b>${ss.length}</b>`:'—',frac(sAbr.length,ss.length),ss.length?resps(sResp):'—',ss.length?'Aperturas y respuestas posteriores al seguimiento.':'Todavía no ha salido ninguno.')); });
   const inter=C.filter(c=>INTERMEDIA_C1.includes(c.e)), iEnt=inter.filter(c=>c.estado!=='rebotado'), iAbr=iEnt.filter(c=>c.todos.length&&c.aps.some(a=>a.d>=c.todos[0])), iResp=inter.filter(c=>c.respondio);
@@ -1148,6 +1157,15 @@ const diasEnvio=Object.keys(porDia).sort();
   const oResp=aResp.filter(c=>!INTERMEDIA_C1.includes(c.e));
   filas0.push(filaMsg('Secuencia original · cuatro correos','del 15 de septiembre al 20 de noviembre',`<b>${ANTES.env-inter.length}</b>`,frac(ANTES.ent-iEnt.length,ANTES.env-inter.length),`<b>${ANTES.c1abr}</b> de ${ANTES.c1ent}<small>${pc(ANTES.c1abr,ANTES.c1ent)}, en el correo 1</small>`,resps(oResp),`Cifras cerradas. ${ANTES.abr} contactos abrieron alguno de los cuatro correos.`));
   $('#m0-tabla').innerHTML=filas0.join('');
+  // según a quién va: persona con nombre o buzón de un área, con todos los textos de la secuencia nueva juntos
+  { const fq=(nombre,sub,cs,nota)=>{ const reb=cs.filter(c=>c.estado==='rebotado'), ent=cs.filter(c=>c.estado!=='rebotado'), abr=ent.filter(c=>c.apsN.length), rs=cs.filter(c=>c.respondio&&(!c.r||c.r>=c.c1)), ac=cs.filter(c=>c.acuse);
+      return `<tr><td class="mun">${nombre}<span class="who">${sub}</span></td><td><b>${cs.length}</b></td><td>${frac(reb.length,cs.length)}</td><td>${frac(abr.length,ent.length)}</td><td>${resps(rs)}${ac.length?`<small>y ${pl(ac.length,'acuse automático','acuses automáticos')}</small>`:''}</td><td>${nota(reb,ent,abr,rs)}</td></tr>`; };
+    const pers=nEnv.filter(c=>c.persona), buz=nEnv.filter(c=>!c.persona);
+    $('#m0-quien').innerHTML=fq('Persona con nombre','el correo empieza por «Hola Joan,»',pers,(reb)=>reb.length?`Rebotaron ${esc(lista(reb.map(c=>c.mun)))}.`:'Ningún rebote.')
+      +fq('Buzón de un área','el correo empieza por «Hola,»',buz,(reb)=>reb.length?`Rebotaron ${esc(lista(reb.map(c=>c.mun)))}.`:'Ningún rebote.');
+    const rp=nReb.filter(c=>c.persona).length;
+    $('#m0-quien-nota').textContent=(nReb.length&&rp===nReb.length?`${nReb.length===1?'El único rebote':`Los ${nReb.length} rebotes`} de la lista nueva ${nReb.length===1?'es':'son'} de direcciones con nombre y apellido; de los buzones de área no ha rebotado ninguno. `:'')
+      +`Con ${pers.length} y ${buz.length} envíos es poca muestra para decidir a quién escribir, pero sí dice dónde mirar al limpiar la lista. Qué es cada uno lo dice el saludo del correo que recibió.`; }
   $('#m0-nota').textContent='Abrió quiere decir alguna apertura creíble posterior a su envío. Con menos de 20 entregados en una fila, el porcentaje es solo orientativo. El detalle de cada envío, uno a uno, está en la pestaña Seguimiento.';
 
   // 1. el correo 1
