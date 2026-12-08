@@ -66,29 +66,29 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 65,08163,Pineda de Mar,Pineda de Mar,Barcelona,1,https://www.pinedademar.cat,pendiente,0,2,2026-12-04,leída el 4/12: 52 correos publicados y ninguno del área
 66,08270,Sitges,Sitges,Barcelona,1,http://www.sitges.cat/,cubierto,2,1,2026-11-20,
 67,17023,Blanes,Blanes,Girona,1,http://www.blanes.cat,pendiente,0,2,2026-12-04,web en JavaScript: el rastreador no la lee
-68,17034,Calonge i Sant Antoni,Calonge i Sant Antoni,Girona,1,http://www.calonge.cat/,pendiente,0,1,2026-11-20,web en JavaScript; la única dirección que había (lista antigua) rebotó el 30/11
+68,17034,Calonge i Sant Antoni,Calonge i Sant Antoni,Girona,1,http://www.calonge.cat/,pendiente,0,2,2026-12-07,"web en JavaScript, tampoco la lee el rastreador; la única dirección que había (lista antigua) rebotó el 30/11; llamar"
 69,17048,"Castell d'Aro, Platja d'Aro i s'Agaró",Platja d'Aro,Girona,1,http://www.platjadaro.cat,cubierto,3,1,2026-11-20,
 70,17047,Castelló d'Empúries,Castelló d'Empúries,Girona,1,http://www.castello.cat/,cubierto,1,1,2026-11-20,
 71,17095,Lloret de Mar,Lloret de Mar,Girona,1,https://www.lloret.cat/,cubierto,1,1,2026-11-20,
 72,17117,Palafrugell,Palafrugell,Girona,1,https://www.palafrugell.cat,cubierto,2,1,2026-11-20,
 73,17118,Palamós,Palamós,Girona,1,http://www.palamos.cat/,cubierto,3,1,2026-11-20,
 74,17160,Sant Feliu de Guíxols,Sant Feliu de Guíxols,Girona,1,http://www.guixols.cat/,cubierto,2,1,2026-11-20,
-75,17199,Torroella de Montgrí,Torroella de Montgrí,Girona,1,https://www.torroella-estartit.cat,pendiente,0,1,2026-11-20,leída
+75,17199,Torroella de Montgrí,Torroella de Montgrí,Girona,1,https://www.torroella-estartit.cat,por cargar,2,2,2026-12-07,dos técnicos del área leídos el 7/12 (Medi Ambient y Platges); por cargar en Apollo
 76,17202,Tossa de Mar,Tossa de Mar,Girona,1,http://www.tossademar.cat,cubierto,2,1,2026-11-20,
 77,04003,Adra,Adra,Almería,1,http://www.adra.es/,cubierto,3,1,2026-11-20,
-78,04032,Carboneras,Carboneras,Almería,1,http://www.ayuntamientodecarboneras.es/,pendiente,0,1,2026-11-20,leída
+78,04032,Carboneras,Carboneras,Almería,1,http://www.ayuntamientodecarboneras.es/,pendiente,0,2,2026-12-07,sin direcciones del área
 79,04035,Cuevas del Almanzora,Cuevas del Almanzora,Almería,1,http://www.cuevasdelalmanzora.es/,cubierto,1,1,2026-11-20,
-80,04064,Mojácar,Mojácar,Almería,1,http://www.mojacar.es/,pendiente,0,1,2026-11-20,leída
+80,04064,Mojácar,Mojácar,Almería,1,http://www.mojacar.es/,pendiente,0,2,2026-12-07,sin direcciones del área
 81,04066,Níjar,Níjar,Almería,1,http://www.nijar.es,cubierto,1,1,2026-11-20,
-82,04075,Pulpí,Pulpí,Almería,1,http://www.pulpi.es/,pendiente,0,1,2026-11-20,leída
+82,04075,Pulpí,Pulpí,Almería,1,http://www.pulpi.es/,pendiente,0,2,2026-12-07,sin direcciones del área
 83,04100,Vera,Vera,Almería,1,http://www.vera.es/,cubierto,2,1,2026-11-20,
 84,18017,Almuñécar,Almuñécar,Granada,1,http://www.almunecar.es/,cubierto,3,1,2026-11-20,
-85,18093,Gualchos,Gualchos,Granada,1,http://www.gualchos.es,pendiente,0,1,2026-11-20,leída
-86,18173,Salobreña,Salobreña,Granada,1,http://www.ayto-salobrena.es,pendiente,0,1,2026-11-20,sin correos publicados
+85,18093,Gualchos,Gualchos,Granada,1,http://www.gualchos.es,pendiente,0,2,2026-12-08,solo buzón general y alcaldía
+86,18173,Salobreña,Salobreña,Granada,1,http://www.ayto-salobrena.es,pendiente,0,2,2026-12-08,solo publica la concejalía de Fiestas
 87,29005,Algarrobo,Algarrobo,Málaga,1,http://www.algarrobo.es,cubierto,2,1,2026-11-20,
-88,29041,Casares,Casares,Málaga,1,http://www.casares.es,pendiente,0,1,2026-11-20,leída
-89,29068,Manilva,Manilva,Málaga,1,http://www.ayto-manilva.es/,pendiente,0,1,2026-11-20,leída
-90,29075,Nerja,Nerja,Málaga,1,https://esnerja.com,pendiente,0,1,2026-11-20,leída
+88,29041,Casares,Casares,Málaga,1,http://www.casares.es,pendiente,0,2,2026-12-08,solo registro y recaudación
+89,29068,Manilva,Manilva,Málaga,1,http://www.ayto-manilva.es/,pendiente,0,2,2026-12-08,solo publica prensa; la web oficial ahora es manilva.es
+90,29075,Nerja,Nerja,Málaga,1,https://www.nerja.es/,por cargar,2,2,2026-12-08,"la web de la cola era una guía local, corregida a nerja.es; dos concejales del área leídos el 8/12 y dos en reserva; por cargar en Apollo"
 91,29091,Torrox,Torrox,Málaga,1,http://www.torrox.es/,pendiente,0,1,2026-11-20,sin correos publicados
 92,35001,Agaete,Agaete,Las Palmas,1,http://www.aytoagaete.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
 93,35002,Agüimes,Agüimes,Las Palmas,1,https://www.aguimes.es/,cubierto,3,1,2026-11-20,

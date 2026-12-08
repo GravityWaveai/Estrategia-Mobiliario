@@ -57,46 +57,58 @@ dos correos, 7 nuevos y 3 seguimientos al día, 10 en total, seguimiento a los
 7 días. Se paró a los 22 contactos de la lista antigua
 que seguían dentro y se fusionó el tope nuevo en la rama por defecto.
 
-**Lo que enseñó el arranque (24 a 26/11).** El tope del paso 1 se bajó a 1
-para probar con un solo correo y Apollo dejó toda la cola aplazada día y medio:
-cuando un paso llega a su tope, los correos que sobran quedan aplazados y Apollo
-no los vuelve a mirar hasta que cambia el tope o se reactiva la secuencia. Dos
-reglas desde entonces:
+**Lo que enseñó el arranque (24/11 a 4/12).** Cuando un paso llega a su tope
+del día, los correos que sobran quedan aplazados para el día siguiente. Con el
+tope del paso 1 en 1 y después en 2, la campaña estuvo diez días enviando 2
+primeros correos diarios en vez de 7.
 
-- **El tope del paso 1 es 10 y no se baja.** Los 7 nuevos al día los limita el
-  puente al inscribir, no Apollo. El tope del seguimiento sigue en 3 y el de la
-  secuencia en 10.
-- **En la cola del paso 1 no debe haber más correos que hueco para hoy.** Por
-  eso se alimenta contando lo que ya hay programado (apartado 2).
+**Desde el 4/12 la campaña la llevan dos conversaciones.** Norberto abrió otra,
+y desde allí se cambió lo siguiente. Este agente lo respeta y no lo toca:
 
-**Mientras Amaia no ponga la sesión en modo Auto, no se llama a ninguna
-herramienta que escriba en Apollo** (crear contactos, listas, parar a alguien,
-tocar la secuencia). Esas llamadas piden una aprobación; si nadie la contesta,
-la sesión se queda parada y puede bloquear también las rutinas de los días
-siguientes: pasó del 26 al 30/11. Hasta entonces la rutina solo lee:
+- **Textos.** Los dos correos se reescribieron el 4/12 y van **sin foto**. El
+  texto vigente es el que hay en Apollo, no la v5 de `secuencia-v2.md`.
+- **Topes.** Paso 1: 7 al día. Seguimiento: 3. Secuencia: 10.
+- **Tareas programadas de la otra conversación:** un respaldo que alimenta la
+  lista de envío a las 8:40 si a esa hora faltan contactos para llegar a 7, la
+  pausa y la reactivación en los festivos y un chequeo diario que le llega a
+  Norberto por correo.
+- **Respuestas.** Las contesta Amaia con los borradores que le dejan allí. Aquí
+  se avisa de cada una y se comprueba si sigue sin contestar.
 
-- Lo que haya que escribir en Apollo se apunta en `exports/pendientes-apollo.json`
-  (privado, no se sube) y se ejecuta entero el día que Amaia lo apruebe.
-- En la cola, el municipio con contactos leídos y sin cargar lleva el estado
-  `por cargar`. El apartado 4 solo recorre los `pendiente`.
-- El parte dice cada día qué está esperando y cuánto cuesta la espera.
+Este agente va primero (7:17) y el respaldo solo rellena lo que falte. Los dos
+cuentan el hueco igual (apartado 2), así que no se duplica.
 
-Situación a 30/11: el tope del paso 1 sigue en 2 (tendría que ser 10), así que
-salen 2 primeros correos al día en vez de 7.
+**Apollo sigue sin dejar escribir desde esta conversación.** La sesión está en
+modo Auto desde primeros de diciembre, pero el 7/12 la creación de contactos
+volvió a pedir una aprobación y estuvo 23 horas esperando, hasta que la cerró
+la rutina del día siguiente. Mientras eso no cambie:
 
-Cuatro cosas que vigilar los primeros días, además de la rutina:
+- La rutina **solo lee** de Apollo. No crea contactos, no toca listas y no para
+  a nadie en la secuencia.
+- Lo que haya que escribir se apunta en `exports/pendientes-apollo.json`
+  (privado, no se sube) y el municipio queda en la cola como `por cargar`. El
+  apartado 4 solo recorre los `pendiente`.
+- **No se le pide a otra conversación que haga lo que aquí espera aprobación.**
+  Se le dice a Amaia en el parte.
+- Si un día hay que probar una escritura, va la última, con el parte ya escrito.
 
-1. **El saludo.** Los dos primeros correos (25/11, a dos buzones) salieron
-   bien: asunto con el municipio, «Hola,» y ninguna variable en crudo. Falta
-   leer el primero enviado a una persona («Hola Nombre,»). Si sale en crudo, se
-   avisa y se pide pausar la secuencia.
-2. **La espera de 7 días**: naturales o laborables (ver el apartado 3).
-3. **La apertura del correo 1.** El asunto es nuevo:
-   «¿Mobiliario urbano en {{municipio}}?». Si el primer lunes ha abierto menos
-   del 30 % de quienes lo recibieron, se avisa y se propone volver al original,
-   «{{municipio}} y el Mediterráneo: ¿tenéis algo en marcha?».
-4. **La foto.** El correo 1 lleva la foto de Benidorm. Si el rebote o los
-   correos no enviados suben respecto a la lista antigua, se dice en el parte.
+Lo aprendido que afecta al día a día:
+
+1. **La espera del seguimiento son 7 días laborables.** El correo 1 del 25/11
+   tuvo su seguimiento el 4/12. Apollo no conoce los festivos españoles: se
+   saltó el 26/11, que es festivo en Estados Unidos, y no se salta el 8/12.
+2. **Un acuse automático cuenta como respuesta.** El 7/12 el acuse de un buzón
+   de El Campello sacó a ese contacto de la secuencia y dejó sin enviar el
+   correo al otro buzón del mismo ayuntamiento (`same_account_reply`). Se mira
+   cada día en los no enviados y se cuenta en el parte.
+3. **La apertura se lee en HubSpot** (`apollo_estado`), que escribe el puente
+   con el píxel propio. El contador de Apollo no sirve.
+4. **El asunto.** «¿Mobiliario urbano en {{municipio}}?» llevaba el 7/12 un
+   41 % de apertura (7 de 17 entregados). Si baja del 30 % se propone volver
+   al original, «{{municipio}} y el Mediterráneo: ¿tenéis algo en marcha?».
+5. **Las webs del universo se comprueban.** Dos de las que traía la lista no
+   eran del ayuntamiento (Nerja y Teulada). El rastreador lee la web de
+   `campana/lista/universo-municipios.csv`, no de la cola.
 
 Reglas de texto que puso Amaia el 24/11 y valen para todo lo que escriba el
 agente, partes incluidos: **ningún guion largo** y correos naturales, como
@@ -164,10 +176,11 @@ haciendo el puente, que es quien respeta el tope diario.
 El tope son **10 correos al día: 7 primeros correos y 3 seguimientos**. Lo fijó
 Amaia el 24/11, con prioridad a los nuevos. Como entran 7 contactos al día y
 solo hay sitio para 3 seguimientos, cada mañana se decide quién recibe el suyo.
-El seguimiento sale 7 días después del correo 1, el mismo día de la semana, así
-que cada día toca un solo grupo de siete.
+El seguimiento sale 7 días laborables después del correo 1 (nueve naturales si
+no hay festivo por medio), así que cada día toca un solo grupo de siete.
 
 1. Saca el grupo de hoy: los contactos que recibieron el correo 1 hace 7 días
+   laborables
    (`apollo_emailer_messages_search` con la secuencia y el paso 1, por fecha de
    envío) y siguen activos en la secuencia. Quien contestó, rebotó o pidió la
    baja ya está fuera.
@@ -193,12 +206,9 @@ agente falle un día, no salen más de 10 correos. Ese día Apollo elige por su
 cuenta y deja cola; al día siguiente se para a quien lleve más de un día
 esperando el seguimiento y no esté entre los elegidos.
 
-La espera de 7 días **no cuenta días naturales**: los correos enviados el 25/11
-no tenían el seguimiento enviado el 3/12 por la mañana. Lo más probable es que
-Apollo cuente días laborables de su calendario (que además saltó el 26/11 como
-festivo). El grupo del día se saca mirando qué seguimientos tiene Apollo
-programados, no restando 7 días; cuando salga el primero se anota aquí cuántos
-días naturales fueron.
+Si la secuencia estuvo pausada un día (un festivo), al reactivarla se juntan
+dos grupos: Apollo reparte con su tope de 3 y lo que sobre sale al día
+siguiente. Solo se para a alguien cuando un mismo grupo trae más de tres.
 
 ## 4 · Buscar contactos nuevos
 
