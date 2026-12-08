@@ -432,7 +432,7 @@ details b{font-weight:500;color:var(--fg)}
       </section>
       <section aria-labelledby="h-pend">
         <h2 id="h-pend">Pendientes del proyecto</h2>
-        <p class="sub">Todo lo demás que sigue abierto. Esta lista se mantiene a mano: revisada el 7 de diciembre.</p>
+        <p class="sub">Todo lo demás que sigue abierto. Esta lista se mantiene a mano: revisada el 8 de diciembre.</p>
         <div id="pendientes"></div>
       </section>
     </div>
@@ -690,7 +690,7 @@ const NOTAS={
   'emsa@alcudia.net':{t:'baja',d:'La empresa municipal de servicios pide la baja.'},
   'litoral@calvia.com':{t:'pres',d:'El jefe de sección de playas y litoral: «No tenemos presupuesto».',s:'Correo a mano de Amaia sobre el presupuesto de 2027 (previsto en el plan del 24/11).'},
   'aj.creixell@altanet.org':{t:'baja',d:'Pide la baja tras el cuarto correo.'},
-  'amerino@ajmataro.cat':{t:'int',d:'Toni Merino pone en copia a la directora que lleva estos temas, Marisol Carrillo, y dice que a ella se le puede enviar el catálogo. Contestaba al correo con foto.',s:'Contestar a los dos con el catálogo.'},
+  'amerino@ajmataro.cat':{t:'int',d:'Toni Merino pone en copia a la directora que lleva estos temas, Marisol Carrillo, y dice que a ella se le puede enviar el catálogo. Contestaba al correo con foto.',s:'Esperar a Marisol Carrillo: Amaia le mandó el catálogo el 08/12 a las 11:00, con Toni Merino en copia.'},
   'medioambiente.elcampello@elcampello.org':{t:'auto',d:'Acuse de recibo automático de la Concejalía de Medio Ambiente, 26 segundos después del envío.'},
   'a.munoz@torredembarra.cat':{t:'deriv',d:'Angie Muñoz contesta a los 11 minutos de recibir el correo 1: la compra de mobiliario urbano la llevan desde serveis@torredembarra.cat.',s:'Escribir a serveis@torredembarra.cat citando a Angie Muñoz.'},
   'sostenibilitat@almassora.es':{t:'deriv',d:'Sostenibilidad pide la baja y remite a Urbanismo y a la empresa municipal SMML.',s:'Escribir a urbanismo@almassora.es y a smml@almassora.es con la ficha técnica.'}
@@ -725,16 +725,18 @@ const LLEGA={fecha:'2026-12-07',items:[
   ['Una apertura no siempre es del destinatario','Calafell, del 01/12 al 04/12','El correo al alcalde de Calafell no llegó nunca: Gmail lo reintentó tres días y lo devolvió el 04/12. Aun así el píxel apuntó tres cargas suyas el 02/12 y el 03/12. No pudo ser él: alguien abrió el correo enviado desde dentro (Gmail, Apollo o HubSpot). El píxel no distingue quién lo carga.',''],
   ['El píxel de aperturas no se ve en la copia','','HubSpot no lo guarda. Se sabe que va porque las aperturas se registran: han abierto {abren} de los {entregados} entregados.','']
 ]};
-// Lo que sigue abierto en el proyecto y el panel no puede detectar solo. Revisado el 02/12.
+// Lo que sigue abierto en el proyecto y el panel no puede detectar solo. Revisado el 08/12.
+// La lista antigua está cerrada desde el 24/11 con 15 rebotados en Apollo; los de la nueva salen de los datos.
+const REB_ANTIGUA=15;
 const PENDIENTES=[
   ['Respuestas y contactos por atender',[
-    ['Amaia','Mataró: contestar a Marisol Carrillo y a Toni Merino con el catálogo.','Toni Merino contestó el viernes 04/12 a las 19:28 con la directora en copia: «A ella le puedes enviar el catálogo». Es la primera respuesta que lo pide.'],
+    ['Amaia','Mataró: seguir la conversación con Marisol Carrillo.','Amaia le mandó el catálogo el 08/12 a las 11:00, con Toni Merino en copia. Toni Merino lo había pedido el viernes 04/12 a las 19:28: es la primera respuesta que lo pide. El negocio sigue en «Información enviada» y toca pasarlo a «Muestra interés».'],
     ['Amaia','Torredembarra: escribir a serveis@torredembarra.cat.','Angie Muñoz contestó el 04/12, a los 11 minutos: la compra de mobiliario urbano la llevan desde ese buzón. Es la primera respuesta a la secuencia nueva; conviene citarla en el correo.'],
     ['Amaia','Almassora: escribir a Urbanismo y a SMML.','Sostenibilidad remitió a urbanismo@almassora.es y a smml@almassora.es el 25/11. Es la única respuesta que señala quién lo lleva.'],
     ['Amaia','Calvià: correo a mano sobre el presupuesto de 2027.','El jefe de playas contestó «no tenemos presupuesto» el 09/11. El plan del 24/11 lo dejó escrito.'],
     ['Amaia','Correo a mano al técnico de Medio Ambiente al que Apollo nunca escribió.','También previsto y escrito en el plan del 24/11.'],
     ['Amaia','Llamar a las 11 personas identificadas que no publican correo.','Concejales con nombre y delegación; la centralita los pasa (plan del 24/11).'],
-    ['Equipo','Buscar otra dirección para los 17 contactos rebotados.','15 de la lista antigua y dos de la nueva: Calonge i Sant Antoni y Calafell.']
+    ['Equipo',()=>`Buscar otra dirección para los ${REB_ANTIGUA+nReb.length} contactos rebotados.`,()=>`${REB_ANTIGUA} de la lista antigua y ${nReb.length} de la nueva${nReb.length?`: ${lista(nReb.map(c=>c.mun))}`:''}.`]
   ]],
   ['HubSpot',[
     ['Equipo','Corregir los 3 negocios en «Muestra interés».','Salou, Alcúdia y Almassora están ahí por haber contestado: son dos bajas y una derivación. Falta también anotar la baja de sostenibilitat@almassora.es.'],
@@ -855,6 +857,11 @@ const nResp=NV.filter(c=>c.respondio&&(!c.r||c.r>=CORTE));
 const nInt=nResp.filter(interes);
 const RESP=C.filter(c=>c.respondio).sort((a,b)=>(b.r||0)-(a.r||0));
 const ACUSES=C.filter(c=>c.acuse);
+const cuandoToca=d=>dk(d)===hoyK?'toca hoy':`${d<generado?'tocaba':'toca'} el ${fD(d)}`;
+// Contactos que siguen en cola en un ayuntamiento que mandó un acuse, cuando ya han salido los correos de quienes se
+// inscribieron después: Apollo se los está saltando, no es cosa del tope.
+const munAcuse=new Set(ACUSES.map(c=>c.mun.toLowerCase()));
+const SALTADOS=nCola.filter(c=>c.insc&&munAcuse.has(c.mun.toLowerCase())&&NV.some(o=>o.env&&o.insc&&o.insc>c.insc));
 const txtAcuses=ACUSES.length?` Aparte, ${pl(ACUSES.length,'acuse automático que no cuenta','acuses automáticos que no cuentan')} como respuesta: ${lista(ACUSES.map(c=>c.mun))}.`:'';
 const aResp=RESP.filter(c=>!nResp.includes(c)), aInt=aResp.filter(interes);
 const nivel=c=>interes(c)?4:(c.nota&&c.nota.t in NIVEL?NIVEL[c.nota.t]:null);
@@ -1023,7 +1030,9 @@ const diasEnvio=Object.keys(porDia).sort();
     const sin=laborables(PRIMER_DIA,hasta).filter(k=>!porDia[k]);
     if(sin.length) frases.push(`${sin.length===1?'Un día laborable':`${sin.length} días laborables`} sin ningún envío: ${lista(sin.slice(-6).map(dm))}.`);
     if(tope1!=null) frases.push(`El tope del correo 1 en Apollo está en ${tope1} al día.`);
-    if(nCola.length) frases.push(`A este ritmo, los ${nCola.length} que esperan tardan ${pl(Math.ceil(nCola.length/Math.max(mn,1)),'día laborable','días laborables')} en recibir su correo; a ${PLAN.nuevos} al día, ${pl(Math.ceil(nCola.length/PLAN.nuevos),'día','días')}.`);
+    const esperan=nCola.length-SALTADOS.length;
+    if(esperan) frases.push(`A este ritmo, ${esperan===1?'el que espera tarda':`los ${esperan} que esperan tardan`} ${pl(Math.ceil(esperan/Math.max(mn,1)),'día laborable','días laborables')} en recibir su correo; a ${PLAN.nuevos} al día, ${pl(Math.ceil(esperan/PLAN.nuevos),'día','días')}.`);
+    if(SALTADOS.length) frases.push(`Apollo se está saltando a ${lista([...new Set(SALTADOS.map(c=>c.mun))])}, en cola desde el ${fD(SALTADOS[0].insc)}: el motivo está en la pestaña Hoy.`);
   }
   $('#env-sub').textContent=frases.join(' ')||'Todavía no ha salido ningún correo de la secuencia nueva.';
 
@@ -1050,7 +1059,7 @@ const diasEnvio=Object.keys(porDia).sort();
       +`<td>${reb?'<span class="pill neg">Rebotado</span>':'<span class="pill pos">Entregado</span>'}</td>`
       +`<td>${a.length?`${fD(a[0].d)} · ${fH(a[0].d)}<small>${dur(a[0].d-c.c1)} después</small>`:(reb?'—':'<span class="muted">sin abrir</span>')}</td>`
       +`<td>${a.length?`${a.length}${c.mom>1?`<small>en ${c.mom} momentos · última ${fD(a[a.length-1].d)} ${fH(a[a.length-1].d)}</small>`:''}`:'—'}</td>`
-      +`<td>${c.seg?`enviado el ${fD(c.seg)}`:(x?`${x.toca<=generado?'tocaba':'toca'} el ${fD(x.toca)}`:'—')}</td>`
+      +`<td>${c.seg?`enviado el ${fD(c.seg)}`:(x?cuandoToca(x.toca):'—')}</td>`
       +`<td>${c.respondio?fD(c.r):(reb?'—':'<span class="muted">sin respuesta</span>')}</td></tr>`; }).join('')||'<tr><td colspan="7" class="muted">Todavía no ha salido ningún correo.</td></tr>';
 
   // abren y no contestan
@@ -1059,7 +1068,7 @@ const diasEnvio=Object.keys(porDia).sort();
       +`<p><b>${veces(c)}</b>. Correo 1 enviado el ${fD(c.c1)} a las ${fH(c.c1)}; lo abrió ${dur(a[0].d-c.c1)} después. ${dias?`${pl(dias,'día','días')} sin respuesta.`:'Enviado hoy.'}</p></div>`; }).join('')||'<div class="sk" style="padding:10px 0">Nadie ha abierto todavía sin contestar.</div>';
 
   // seguimientos que tocan
-  $('#proximos').innerHTML=pendSeg.slice(0,9).map(x=>`<div class="fila"><span class="q">${esc(x.c.mun)}<small>${esc(x.c.who||x.c.e)}</small></span><span class="d">${x.c.apsN.length?`abrió · ${pl(x.c.apsN.length,'apertura','aperturas')}`:'sin abrir'}</span><span class="d">${x.toca<=generado?'tocaba':'toca'} el ${fD(x.toca)}</span></div>`).join('')||'<div class="sk" style="padding:10px 0">Ningún seguimiento pendiente.</div>';
+  $('#proximos').innerHTML=pendSeg.slice(0,9).map(x=>`<div class="fila"><span class="q">${esc(x.c.mun)}<small>${esc(x.c.who||x.c.e)}</small></span><span class="d">${x.c.apsN.length?`abrió · ${pl(x.c.apsN.length,'apertura','aperturas')}`:'sin abrir'}</span><span class="d">${cuandoToca(x.toca)}</span></div>`).join('')||'<div class="sk" style="padding:10px 0">Ningún seguimiento pendiente.</div>';
 
   // respuestas
   const u=RESP[0]&&RESP[0].r, dd=u?Math.floor((generado-u)/DIA):null;
@@ -1272,11 +1281,11 @@ $('#ir-antes').addEventListener('click',()=>{ filtro='antigua'; document.querySe
   if(A.max_emails_per_day!==TOPE) pon('Amaia',`<b>El tope de Apollo es ${esc(A.max_emails_per_day)} al día, no ${TOPE}.</b> Lo acordado son ${TOPE} correos al día contando los seguimientos.`);
   if(D.rescate) pon('Equipo',`<b>El receptor de aperturas apunta a una hoja nueva desde el ${fD(D.rescate.desde)} a las ${fH(D.rescate.desde)}.</b> No se ha perdido nada: el histórico sigue en la hoja original y el panel lo trae de la copia de las ${fH(D.rescate.copia)} (${D.rescate.aperturas_copia} aperturas y ${D.rescate.visitas_copia} visitas), más lo apuntado después. Hay que volver a poner en el receptor el SHEET_ID de la hoja original; hasta entonces el puente solo ve lo nuevo.`);
   if(textoCambiado) pon('Amaia',`<b>El texto de algún correo ha cambiado en Apollo desde el ${fD(MENSAJES.leido)}.</b> Lo que se envía ahora está en la pestaña Mensajes; si el cambio es bueno, hay que actualizar la copia del panel.`);
-  const viejos=nCola.filter(c=>c.insc&&laborables(sig(dk(c.insc)),hoyK).length>=2);
+  const viejos=nCola.filter(c=>!SALTADOS.includes(c)&&c.insc&&laborables(sig(dk(c.insc)),hoyK).length>=2);
   if(viejos.length||(tope1!=null&&tope1<PLAN.nuevos)) pon('Amaia',(tope1!=null&&tope1<PLAN.nuevos?`<b>Subir el tope del correo 1 en Apollo: está en ${tope1} al día y el plan dice ${PLAN.nuevos}.</b> `:`<b>Revisar el tope del correo 1 en Apollo: el plan dice ${PLAN.nuevos} al día.</b> `)+(!viejos.length?'':`${pl(viejos.length,'ayuntamiento lleva','ayuntamientos llevan')} dos o más días laborables esperando su primer correo (${nombres(viejos,5)}); el que más, desde el ${fD(viejos[0].insc)}. `)+`Están saliendo ${dec(ritmo)} correos 1 al día y el plan son ${PLAN.nuevos}.`);
   const entranHoy=NV.filter(c=>!c.nominal&&c.insc&&dk(c.insc)===hoyK).length;
   if(esLab(hoyK)&&mdd(generado)>=10*60&&entranHoy<PLAN.nuevos) pon('Agente',`<b>Hoy ${entranHoy===1?'ha entrado 1 ayuntamiento':`han entrado ${entranHoy} ayuntamientos`} de ${PLAN.nuevos}.</b> Si la lista de envío de Apollo se ha quedado sin contactos, el agente de prospección tiene que cargar más, y para eso necesita poder escribir en Apollo (modo Auto en su sesión). Si no es eso, mira la última pasada del puente.`);
-  if(ACUSES.length) pon('Equipo',`<b>El puente ha tomado por respuesta ${ACUSES.length===1?'un acuse automático':`${ACUSES.length} acuses automáticos`}: ${esc(lista(ACUSES.map(c=>c.mun)))}.</b> En HubSpot ${ACUSES.length===1?'figura':'figuran'} como «respondido» y la secuencia se ha parado para ${ACUSES.length===1?'ese contacto':'esos contactos'}: no ${ACUSES.length===1?'recibirá':'recibirán'} el seguimiento. Aquí no ${ACUSES.length===1?'cuenta':'cuentan'} como respuesta.`);
+  if(ACUSES.length) pon('Equipo',`<b>El puente ha tomado por respuesta ${ACUSES.length===1?'un acuse automático':`${ACUSES.length} acuses automáticos`}: ${esc(lista(ACUSES.map(c=>c.mun)))}.</b> En HubSpot ${ACUSES.length===1?'figura':'figuran'} como «respondido» y la secuencia se ha parado para ${ACUSES.length===1?'ese contacto':'esos contactos'}: no ${ACUSES.length===1?'recibirá':'recibirán'} el seguimiento. Aquí no ${ACUSES.length===1?'cuenta':'cuentan'} como respuesta.`+(SALTADOS.length?` Además, Apollo no ha escrito ${SALTADOS.length===1?'al otro contacto':'a los otros contactos'} de ${esc(lista([...new Set(SALTADOS.map(c=>c.mun))]))}, en cola desde el ${fD(SALTADOS[0].insc)}: ya han salido los correos de quienes se inscribieron después.`:''));
   RESP.filter(c=>!c.nota&&!interes(c)).forEach(c=>pon('Amaia',`<b>Respuesta de ${esc(c.mun)} sin clasificar</b> (${fD(c.r)}). Hay que leerla y contestar el mismo día.`));
   RESP.filter(c=>c.nota&&c.r&&generado-c.r<3*DIA).forEach(c=>pon('Amaia',`<b>Respuesta reciente de ${esc(c.mun)}</b> (${fD(c.r)}): ${esc(c.nota.d)}`));
   if(calientes.length) pon('Amaia',`<b>Llamar a quien abre y no contesta.</b> ${calientes.map(c=>`${esc(c.mun)}${c.who?` (${esc(c.who)})`:''}: ${veces(c)}, la última el ${fD(c.apsN[c.apsN.length-1].d)}`).join('; ')}.`);
@@ -1293,7 +1302,9 @@ $('#ir-antes').addEventListener('click',()=>{ filtro='antigua'; document.querySe
   $('#acciones').innerHTML=av.join('')||'<div class="acc"><span class="q">Todo bien</span><span><b>Nada que hacer hoy.</b> La secuencia envía al ritmo previsto y no hay respuestas pendientes.</span></div>';
   const n=$('#n-hoy'); n.hidden=!av.length; n.textContent=av.length;
   $('#ir-hoy').textContent=av.length?`Ver qué hay que hacer hoy (${av.length})`:'Ver los pendientes del proyecto';
-  $('#pendientes').innerHTML=PENDIENTES.map(g=>`<div class="grupo"><h3 style="margin-top:0">${esc(g[0])}</h3>${g[1].map(x=>fila(esc(x[0]),`<b>${esc(x[1])}</b> ${esc(x[2])}`)).join('')}</div>`).join('');
+  // Un pendiente puede llevar una función en vez de un texto, para las cifras que salen de los datos.
+  const pt=v=>esc(typeof v==='function'?v():v);
+  $('#pendientes').innerHTML=PENDIENTES.map(g=>`<div class="grupo"><h3 style="margin-top:0">${esc(g[0])}</h3>${g[1].map(x=>fila(esc(x[0]),`<b>${pt(x[1])}</b> ${pt(x[2])}`)).join('')}</div>`).join('');
 })();
 })();
 </script>
