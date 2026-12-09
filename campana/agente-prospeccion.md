@@ -78,19 +78,26 @@ y desde allí se cambió lo siguiente. Este agente lo respeta y no lo toca:
 Este agente va primero (7:17) y el respaldo solo rellena lo que falte. Los dos
 cuentan el hueco igual (apartado 2), así que no se duplica.
 
-**Apollo sigue sin dejar escribir desde esta conversación.** La sesión está en
-modo Auto desde primeros de diciembre, pero el 7/12 la creación de contactos
-volvió a pedir una aprobación y estuvo 23 horas esperando, hasta que la cerró
-la rutina del día siguiente. Mientras eso no cambie:
+**Qué deja escribir Apollo desde esta conversación.** Comprobado el 9/12:
 
-- La rutina **solo lee** de Apollo. No crea contactos, no toca listas y no para
-  a nadie en la secuencia.
-- Lo que haya que escribir se apunta en `exports/pendientes-apollo.json`
-  (privado, no se sube) y el municipio queda en la cola como `por cargar`. El
-  apartado 4 solo recorre los `pendiente`.
+- **Listas: sí.** Añadir y quitar contactos de una lista funciona sin pedir
+  nada. Por eso **la rutina alimenta cada mañana** (apartado 2) y apunta las
+  bajas en su lista.
+- **Crear contactos y tocar la secuencia: no.** Piden una aprobación. El 7/12
+  la creación de contactos estuvo 23 horas esperando, hasta que la cerró la
+  rutina del día siguiente, y ese día no hubo parte.
+
+Mientras eso no cambie:
+
+- Los contactos nuevos se apuntan en `exports/pendientes-apollo.json` (privado,
+  no se sube) y el municipio queda en la cola como `por cargar`. El apartado 4
+  solo recorre los `pendiente`. Se cargan el día que Amaia esté delante.
 - **No se le pide a otra conversación que haga lo que aquí espera aprobación.**
   Se le dice a Amaia en el parte.
-- Si un día hay que probar una escritura, va la última, con el parte ya escrito.
+- Una llamada que pueda pedir aprobación va siempre la última, con el parte ya
+  escrito.
+- Antes de añadir a una lista se comprueba su nombre exacto
+  (`apollo_labels_index`): un nombre mal escrito crea una lista nueva.
 
 Lo aprendido que afecta al día a día:
 
@@ -106,7 +113,11 @@ Lo aprendido que afecta al día a día:
 4. **El asunto.** «¿Mobiliario urbano en {{municipio}}?» llevaba el 7/12 un
    41 % de apertura (7 de 17 entregados). Si baja del 30 % se propone volver
    al original, «{{municipio}} y el Mediterráneo: ¿tenéis algo en marcha?».
-5. **Las webs del universo se comprueban.** Dos de las que traía la lista no
+5. **En festivo Apollo envía igual.** El 8/12 salieron 9 correos porque la
+   pausa programada desde la otra conversación también esperaba una
+   aprobación. Si un festivo no debe salir nada, hay que pausar a mano en
+   Apollo la víspera.
+6. **Las webs del universo se comprueban.** Dos de las que traía la lista no
    eran del ayuntamiento (Nerja y Teulada). El rastreador lee la web de
    `campana/lista/universo-municipios.csv`, no de la cola.
 
