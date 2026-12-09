@@ -50,7 +50,7 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 49,43037,Calafell,Calafell,Tarragona,1,http://www.calafell.cat,cubierto,1,1,2026-12-03,contacto con nombre de la lista antigua; recibió el correo 1 el 1 o el 2/12
 50,43038,Cambrils,Cambrils,Tarragona,1,https://www.cambrils.cat,cubierto,2,1,2026-11-20,
 51,43051,Cunit,Cunit,Tarragona,1,https://cunit.cat,cubierto,2,1,2026-11-20,
-52,43901,Deltebre,Deltebre,Tarragona,1,https://deltebre.cat,cubierto,1,1,2026-11-20,
+52,43901,Deltebre,Deltebre,Tarragona,1,https://deltebre.cat,cubierto,1,1,2026-11-20,"la dirección del concejal, leída en la web el 24/11, rebotó el 8/12: releer la web"
 53,43131,Roda de Berà,Roda de Berà,Tarragona,1,http://web.rodadebera.cat/,pendiente,0,2,2026-12-04,leída el 4/12: un correo y no es del área
 54,43136,"Ràpita, La",La Ràpita,Tarragona,1,https://larapita.cat,pendiente,0,2,2026-12-04,sin acceso el 4/12; tampoco entra el rastreador
 55,43153,Torredembarra,Torredembarra,Tarragona,1,http://www.torredembarra.cat/,cubierto,2,1,2026-11-20,
@@ -89,13 +89,13 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 88,29041,Casares,Casares,Málaga,1,http://www.casares.es,pendiente,0,2,2026-12-08,solo registro y recaudación
 89,29068,Manilva,Manilva,Málaga,1,http://www.ayto-manilva.es/,pendiente,0,2,2026-12-08,solo publica prensa; la web oficial ahora es manilva.es
 90,29075,Nerja,Nerja,Málaga,1,https://www.nerja.es/,por cargar,2,2,2026-12-08,"la web de la cola era una guía local, corregida a nerja.es; dos concejales del área leídos el 8/12 y dos en reserva; por cargar en Apollo"
-91,29091,Torrox,Torrox,Málaga,1,http://www.torrox.es/,pendiente,0,1,2026-11-20,sin correos publicados
-92,35001,Agaete,Agaete,Las Palmas,1,http://www.aytoagaete.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+91,29091,Torrox,Torrox,Málaga,1,http://www.torrox.es/,pendiente,0,2,2026-12-09,la web devuelve error 500 y 503 al rastreador y al lector
+92,35001,Agaete,Agaete,Las Palmas,1,http://www.aytoagaete.es/,pendiente,0,2,2026-12-09,"el rastreador solo lee la portada, sin direcciones"
 93,35002,Agüimes,Agüimes,Las Palmas,1,https://www.aguimes.es/,cubierto,3,1,2026-11-20,
-94,35006,Arucas,Arucas,Las Palmas,1,http://www.arucas.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+94,35006,Arucas,Arucas,Las Palmas,1,http://www.arucas.org/,pendiente,0,2,2026-12-09,portada ilegible para el rastreador y vacía para el lector (JavaScript)
 95,35009,Gáldar,Gáldar,Las Palmas,1,http://www.galdar.es/,cubierto,4,1,2026-11-20,
-96,35011,Ingenio,Ingenio,Las Palmas,1,http://ingenio.es/,pendiente,0,1,2026-11-20,leída
-97,35014,"Oliva, La",La Oliva,Las Palmas,1,http://www.laoliva.es,pendiente,0,1,2026-11-20,leída
+96,35011,Ingenio,Ingenio,Las Palmas,1,http://ingenio.es/,por cargar,2,2,2026-12-09,dos concejales del área leídos el 9/12 (Servicios Públicos y Vías y Obras; Transición Ecológica y Playas); el de Parques y Jardines publica un correo de Gmail y no se usa; por cargar en Apollo
+97,35014,"Oliva, La",La Oliva,Las Palmas,1,http://www.laoliva.es,pendiente,0,2,2026-12-09,"23 páginas leídas, solo publica el delegado de protección de datos"
 98,35017,Puerto del Rosario,Puerto del Rosario,Las Palmas,1,http://www.puertodelrosario.org/,cubierto,5,1,2026-11-20,
 99,35015,Pájara,Pájara,Las Palmas,1,http://www.pajara.es/,pendiente,0,1,2026-11-20,leída
 100,35030,Tuineje,Tuineje,Las Palmas,1,http://www.tuineje.es/,pendiente,0,1,2026-11-20,leída
