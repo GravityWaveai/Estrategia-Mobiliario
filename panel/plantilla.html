@@ -432,7 +432,7 @@ details b{font-weight:500;color:var(--fg)}
       </section>
       <section aria-labelledby="h-pend">
         <h2 id="h-pend">Pendientes del proyecto</h2>
-        <p class="sub">Todo lo demás que sigue abierto. Esta lista se mantiene a mano: revisada el 9 de diciembre.</p>
+        <p class="sub">Todo lo demás que sigue abierto. Esta lista se mantiene a mano: revisada el 10 de diciembre.</p>
         <div id="pendientes"></div>
       </section>
     </div>
@@ -715,7 +715,7 @@ const MENSAJES={"leido":"2026-12-09T17:11:17Z","ahora":[{"n":"Correo 1","dia":0,
 // en Apollo se añade una línea con la hora del cambio, y «Cómo va cada mensaje» separa solo los envíos de antes y de después.
 const VERSIONES_C1=[['2026-11-24T17:00:00Z','texto del 24/11, con foto'],['2026-12-04T12:06:00Z','texto del 04/12, sin foto'],['2026-12-07T08:00:00Z','texto del 07/12, antivandálico']];
 // De dónde sale la copia de «ahora» mientras el puente no mande los textos en cada pasada.
-const FUENTE_AHORA='El correo 1 está comprobado en los que recibieron ese día El Prat de Llobregat y Santa Pola; el seguimiento, en los que recibieron el 08/12 Sant Feliu de Guíxols y Vilanova i la Geltrú. La última frase del pie se cambió en Apollo el 09/12 a las 18:11 y todavía no ha salido en ningún correo: los primeros la llevarán el 10/12.';
+const FUENTE_AHORA='El correo 1 está comprobado en los que recibieron ese día El Prat de Llobregat y Santa Pola; el seguimiento, en los que recibieron el 08/12 Sant Feliu de Guíxols y Vilanova i la Geltrú. La última frase del pie se cambió en Apollo el 09/12 a las 18:11 y sale desde el 10/12: el primero en llevarla fue el seguimiento de Castelldefels, a las 10:05.';
 // Los cinco contactos que recibieron el correo 1 de la versión intermedia (leído en HubSpot: 23 y 24/11).
 const INTERMEDIA_C1=['contractacio@moncofa.com','info@burriana.es','sostenibilitat@almassora.es','ajuntament@alcanar.cat','sac@oropesadelmar.es'];
 // Lo comprobado a mano en los correos enviados, con su fecha. `d` puede llevar {abren} y {entregados}, que salen de los datos.
@@ -731,7 +731,7 @@ const LLEGA={fecha:'2026-12-08',items:[
   ['Una apertura no siempre es del destinatario','Calafell, del 01/12 al 04/12','El correo al alcalde de Calafell no llegó nunca: Gmail lo reintentó tres días y lo devolvió el 04/12. Aun así el píxel apuntó tres cargas suyas el 02/12 y el 03/12. No pudo ser él: alguien abrió el correo enviado desde dentro (Gmail, Apollo o HubSpot). El píxel no distingue quién lo carga.',''],
   ['El píxel de aperturas no se ve en la copia','','HubSpot no lo guarda. Se sabe que va porque las aperturas se registran: han abierto {abren} de los {entregados} entregados.','']
 ]};
-// Lo que sigue abierto en el proyecto y el panel no puede detectar solo. Revisado el 09/12.
+// Lo que sigue abierto en el proyecto y el panel no puede detectar solo. Revisado el 10/12.
 // La lista antigua está cerrada desde el 24/11 con 15 rebotados en Apollo; los de la nueva salen de los datos.
 const REB_ANTIGUA=15;
 const PENDIENTES=[
@@ -754,7 +754,7 @@ const PENDIENTES=[
     ['Amaia','Confirmar qué dirección va en el pie legal de los correos.','Los correos de la secuencia llevan «Calle Llevant 1, 03710 Calpe (Alicante)»; los 7 del 09/12 también. En el correo que Amaia mandó a mano a Torredembarra ese día la cambió por «Avenida Madrid 12, local 3, 03710 Calpe (Alicante)». Si la buena es la segunda, hay que corregir el pie del correo 1 en Apollo.'],
     ['Equipo','Que el puente no tome un acuse automático por respuesta.','El 07/12 el acuse de el Campello paró la secuencia de ese contacto. La propuesta: no contar como respuesta lo que llega en los dos minutos siguientes al envío o empieza por «Acusamos recibo».'],
     ['Decisión','Cómo parar la secuencia en festivos.','El 08/12, festivo nacional, salieron 7 correos 1 y 2 seguimientos. Según el chequeo diario de esa mañana, la pausa que se dejó programada necesitaba una aprobación que nadie dio. Los próximos festivos en día de envío: 25/12, 01/01 y 06/01.'],
-    ['Decisión','Cuándo descarta el puente un negocio sin respuesta.','Hoy lo descarta en cuanto Apollo da la secuencia por terminada, y con dos correos eso es al enviar el seguimiento: Sitges y Canet de Mar pasaron a «Descartado» el 04/12, una hora después de recibirlo, y Sant Feliu de Guíxols y Vilanova i la Geltrú el 08/12. l\'Alfàs del Pi quedó descartado el 09/12 a los 69 minutos de recibir el seguimiento, 22 minutos después de abrirlo. Si contestan, el negocio se reabre solo. La propuesta: esperar 10 días laborables desde el último correo.'],
+    ['Decisión','Cuándo descarta el puente un negocio sin respuesta.','Hoy lo descarta en cuanto Apollo da la secuencia por terminada, y con dos correos eso es al enviar el seguimiento: Sitges y Canet de Mar pasaron a «Descartado» el 04/12, una hora después de recibirlo, y Sant Feliu de Guíxols y Vilanova i la Geltrú el 08/12. l\'Alfàs del Pi quedó descartado el 09/12 a los 69 minutos de recibir el seguimiento, 22 minutos después de abrirlo. Castelldefels, el contacto con más aperturas (5), quedó descartado el 10/12 a los 56 minutos de recibir el seguimiento. Si contestan, el negocio se reabre solo. La propuesta: esperar 10 días laborables desde el último correo.'],
     ['Amaia','Decidir si se mantiene el reparto de 7 nuevos y 3 seguimientos.','Con tres semanas de datos, según el plan.']
   ]],
   ['Mejoras propuestas, por decidir',[
