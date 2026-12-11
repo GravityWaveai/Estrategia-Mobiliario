@@ -105,14 +105,14 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 104,38009,Breña Baja,Breña Baja,Santa Cruz de Tenerife,1,https://www.bbaja.es/,cubierto,1,1,2026-11-20,
 105,38019,Guía de Isora,Guía de Isora,Santa Cruz de Tenerife,1,http://www.guiadeisora.es,cubierto,2,1,2026-11-20,
 106,38022,Icod de los Vinos,Icod de los Vinos,Santa Cruz de Tenerife,1,http://icoddelosvinos.es/,cubierto,1,1,2026-11-20,
-107,38024,"Llanos de Aridane, Los",Los Llanos de Aridane,Santa Cruz de Tenerife,1,http://www.aridane.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-108,38031,"Realejos, Los",Los Realejos,Santa Cruz de Tenerife,1,http://www.losrealejos.es,pendiente,0,1,2026-11-20,web en JavaScript
+107,38024,"Llanos de Aridane, Los",Los Llanos de Aridane,Santa Cruz de Tenerife,1,http://www.aridane.org/,pendiente,0,2,2026-12-11,portada ilegible para el rastreador (JavaScript)
+108,38031,"Realejos, Los",Los Realejos,Santa Cruz de Tenerife,1,https://losrealejos.es/,por cargar,2,2,2026-12-11,la web solo responde sin www; cada concejal publica su correo en su ficha: dos del área leídos el 11/12 (empresa municipal de servicios y playas; medio ambiente) y dos en reserva; por cargar en Apollo
 109,38037,Santa Cruz de la Palma,Santa Cruz de la Palma,Santa Cruz de Tenerife,1,http://www.santacruzdelapalma.es/,cubierto,2,1,2026-11-20,
 110,38043,Tacoronte,Tacoronte,Santa Cruz de Tenerife,1,http://www.tacoronte.es/,cubierto,2,1,2026-11-20,
 111,38048,Valverde,Valverde,Santa Cruz de Tenerife,1,http://aytovalverde.org/,cubierto,1,1,2026-11-20,
-112,03069,Finestrat,Finestrat,Alicante,2,http://www.finestrat.es,pendiente,0,1,2026-11-20,web en JavaScript
-113,46013,Alboraia,Alboraia,Valencia,2,http://www.alboraia.es,pendiente,0,1,2026-11-20,leída
-114,46164,Massamagrell,Massamagrell,Valencia,2,http://www.massamagrell.es/,pendiente,0,1,2026-11-20,leída
+112,03069,Finestrat,Finestrat,Alicante,2,http://www.finestrat.es,pendiente,0,2,2026-12-11,"la web no responde al rastreador y da error 503 al lector; reintentar, es vecino de Benidorm"
+113,46013,Alboraia,Alboraia,Valencia,2,http://www.alboraia.es,pendiente,0,2,2026-12-11,"33 páginas leídas en alboraya.es: solo atención ciudadana, policía y servicios sociales"
+114,46164,Massamagrell,Massamagrell,Valencia,2,http://www.massamagrell.es/,pendiente,0,2,2026-12-11,"27 páginas leídas, solo el buzón general"
 115,46166,Meliana,Meliana,Valencia,2,http://www.meliana.es,pendiente,0,1,2026-11-20,leída
 116,46204,"Puig de Santa Maria, el",el Puig de Santa Maria,Valencia,2,http://www.elpuig.es/va,cubierto,2,1,2026-11-20,
 117,46235,Sueca,Sueca,Valencia,2,https://sueca.es,pendiente,0,1,2026-11-20,leída
