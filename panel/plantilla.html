@@ -868,6 +868,10 @@ const nAbr=nEntL.filter(c=>c.apsN.length);
 // uno enviado esta mañana todavía no ha tenido ocasión de abrirse.
 const nMad=nEntL.filter(c=>laborables(sig(dk(c.c1)),hoyK).length>=2), nMadAbr=nMad.filter(c=>c.apsN.length);
 const nResp=NV.filter(c=>c.respondio&&(!c.r||c.r>=CORTE));
+// La regla del plan para la respuesta cuenta todos los entregados. Al lado se da la misma cuenta sin los recién
+// enviados (menos de dos días laborables), que apenas han tenido ocasión de contestar.
+const nMadResp=nMad.filter(c=>nResp.includes(c)), nFrescos=nEnt-nMad.length;
+const respMad=()=>`${nMadResp.length} de ${nMad.length} (${pc(nMadResp.length,nMad.length)})`;
 const nInt=nResp.filter(interes);
 const RESP=C.filter(c=>c.respondio).sort((a,b)=>(b.r||0)-(a.r||0));
 const ACUSES=C.filter(c=>c.acuse);
@@ -1003,7 +1007,7 @@ const colHtml=(v,cls,que,alto,max)=>`<span class="col" title="${que}: ${v}"><spa
     ['Ritmo de entrada',`${PLAN.nuevos} nuevos al día`,`${dec(ritmo)} al día`,ritmo>=0.85*PLAN.nuevos?st('ok','Bien'):st('act','Actuar')],
     ['Rebote de la lista nueva','menos del 3 %',`${pc(nReb.length,nEnv.length)}<small>${nReb.length} de ${nEnv.length}</small>`,nEnv.length<20?falta(nEnv.length,20,'enviados'):(rebP>=0.05?st('act','Actuar'):(rebP<0.03?st('ok','Bien'):st('','Vigilar')))],
     ['Apertura del correo 1','45 % o más',`${pc(nMadAbr.length,nMad.length)}<small>${nMadAbr.length} de ${nMad.length} entregados hace dos días laborables o más</small>`,nMad.length<20?falta(nMad.length,20,'con dos días'):(abrMad<0.30?st('act','Actuar'):(abrMad>=0.45?st('ok','Bien'):st('','Vigilar')))],
-    ['Respuesta','8 % o más',`${pc(nResp.length,nEnt)}<small>${nResp.length} de ${nEnt}</small>`,nEnv.length<60?falta(nEnv.length,60,'enviados'):(resP<0.04?st('act','Actuar'):(resP>=0.08?st('ok','Bien'):st('','Vigilar')))],
+    ['Respuesta','8 % o más',`${pc(nResp.length,nEnt)}<small>${nResp.length} de ${nEnt} entregados${nFrescos&&nMad.length?`; sin los ${nFrescos} de hace menos de dos días laborables, ${respMad()}`:''}</small>`,nEnv.length<60?falta(nEnv.length,60,'enviados'):(resP<0.04?st('act','Actuar'):(resP>=0.08?st('ok','Bien'):st('','Vigilar')))],
     ['Respuestas que dan un nombre','una de cada tres',`${conNombre} de ${nResp.length}`,nResp.length<15?falta(nResp.length,15,'respuestas'):(conNombre?st('ok','Bien'):st('act','Actuar'))]
   ];
   $('#objetivos').innerHTML=filas.map(f=>`<tr><td>${f[0]}</td><td data-l="Objetivo">${f[1]}</td><td data-l="Ahora">${f[2]}</td><td>${f[3]}</td></tr>`).join('');
@@ -1316,7 +1320,7 @@ $('#ir-antes').addEventListener('click',()=>{ filtro='antigua'; document.querySe
   if(calientes.length) pon('Amaia',`<b>Llamar a quien abre y no contesta.</b> ${calientes.map(c=>`${esc(c.mun)}${c.who?` (${esc(c.who)})`:''}: ${veces(c)}, la última el ${fD(c.apsN[c.apsN.length-1].d)}`).join('; ')}.`);
   if(nEnv.length>=20&&nReb.length/nEnv.length>=0.05) pon('Agente',`<b>Rebote de la lista nueva al ${pc(nReb.length,nEnv.length)}.</b> El plan dice parar la alimentación y limpiar la lista al llegar al 5 %.`);
   if(nMad.length>=20&&nMadAbr.length/nMad.length<0.30) pon('Amaia',`<b>El correo 1 lo abre el ${pc(nMadAbr.length,nMad.length)}</b> (${nMadAbr.length} de los ${nMad.length} entregados hace dos días laborables o más). Por debajo del 30 % el plan propone volver al asunto original.`);
-  if(nEnv.length>=60&&nEnt&&nResp.length/nEnt<0.04) pon('Equipo',`<b>Respuesta al ${pc(nResp.length,nEnt)} con ${nEnv.length} enviados.</b> El plan dice cambiar una sola cosa, el perfil o el correo 1, y volver a medir.`);
+  if(nEnv.length>=60&&nEnt&&nResp.length/nEnt<0.04) pon('Equipo',`<b>Respuesta al ${pc(nResp.length,nEnt)} con ${nEnv.length} enviados.</b> El plan dice cambiar una sola cosa, el perfil o el correo 1, y volver a medir.`+(nFrescos&&nMad.length?` ${nFrescos===1?`1 de los ${nEnt} entregados salió`:`${nFrescos} de los ${nEnt} entregados salieron`} hace menos de dos días laborables; sin contarlos, ${nMadResp.length===1?'ha contestado':'han contestado'} ${respMad()}.`:''));
   if(A.pixel_ok===false) pon('Panel',`<b>Algún correo de la secuencia no lleva el píxel de aperturas.</b> Los que salgan con esa plantilla no se podrán medir.`);
   { const lab=x=>`${esc(x.organizacion||x.municipio||'?')}${x.quien?` (${esc(x.quien)})`:''}`, nm=(A.no_enviados||[]).filter(x=>x.motivo==='snippets_missing'), sm=A.sin_municipio||[];
     if(nm.length||sm.length) pon('Amaia',`<b>${nm.length+sm.length} contacto(s) sin el campo «municipio» en Apollo.</b> Apollo no envía un correo con ese hueco vacío: ${nm.concat(sm).map(lab).join(', ')}.`); }

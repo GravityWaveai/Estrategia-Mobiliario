@@ -2,6 +2,8 @@
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from html import unescape
@@ -13,6 +15,20 @@ PROPS = ["hs_timestamp", "hs_email_direction", "hs_email_subject", "hs_email_fro
 
 def fecha(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def _pide(r, intentos=5):
+    """La respuesta de HubSpot; si dice que van demasiadas peticiones (429), espera y repite.
+
+    El límite es de la cuenta entera: mientras corre una pasada del puente, las lecturas de aquí compiten con ella.
+    """
+    for n in range(intentos):
+        try:
+            return json.load(urllib.request.urlopen(r, timeout=60))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or n == intentos - 1:
+                raise
+            time.sleep(2 * (n + 1))
 
 
 def buscar(desde, solo_salida=False):
@@ -29,7 +45,7 @@ def buscar(desde, solo_salida=False):
         r = urllib.request.Request("https://api.hubapi.com/crm/v3/objects/emails/search", data=json.dumps(cuerpo).encode(),
                                    headers={"Authorization": "Bearer " + os.environ["HUBSPOT_TOKEN"],
                                             "Content-Type": "application/json"})
-        d = json.load(urllib.request.urlopen(r, timeout=60))
+        d = _pide(r)
         todos += d.get("results", [])
         after = (d.get("paging") or {}).get("next", {}).get("after")
         if not after:
