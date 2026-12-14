@@ -113,15 +113,15 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 112,03069,Finestrat,Finestrat,Alicante,2,http://www.finestrat.es,pendiente,0,2,2026-12-11,"la web no responde al rastreador y da error 503 al lector; reintentar, es vecino de Benidorm"
 113,46013,Alboraia,Alboraia,Valencia,2,http://www.alboraia.es,pendiente,0,2,2026-12-11,"33 páginas leídas en alboraya.es: solo atención ciudadana, policía y servicios sociales"
 114,46164,Massamagrell,Massamagrell,Valencia,2,http://www.massamagrell.es/,pendiente,0,2,2026-12-11,"27 páginas leídas, solo el buzón general"
-115,46166,Meliana,Meliana,Valencia,2,http://www.meliana.es,pendiente,0,1,2026-11-20,leída
+115,46166,Meliana,Meliana,Valencia,2,http://www.meliana.es,por cargar,1,2,2026-12-14,"un concejal lleva urbanismo, medio ambiente, parques y obras y servicios: leído el 14/12 en la página del equipo de gobierno; por cargar en Apollo"
 116,46204,"Puig de Santa Maria, el",el Puig de Santa Maria,Valencia,2,http://www.elpuig.es/va,cubierto,2,1,2026-11-20,
-117,46235,Sueca,Sueca,Valencia,2,https://sueca.es,pendiente,0,1,2026-11-20,leída
+117,46235,Sueca,Sueca,Valencia,2,https://sueca.es,por cargar,2,2,2026-12-14,"dos concejales del área leídos el 14/12 (servicios municipales, parques y playas; medio ambiente y limpieza viaria); por cargar en Apollo"
 118,12082,Nules,Nules,Castellón,2,http://www.nules.es,cubierto,2,1,2026-11-20,
 119,30902,"Alcázares, Los",Los Alcázares,Murcia,2,http://www.losalcazares.es/,cubierto,3,1,2026-11-20,
-120,30041,"Unión, La",La Unión,Murcia,2,http://www.ayto-launion.com,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-121,07006,Artà,Artà,Illes Balears,2,https://arta.cat/,pendiente,0,1,2026-11-20,sin correos publicados
+120,30041,"Unión, La",La Unión,Murcia,2,https://www.ayto-launion.org/,por cargar,2,2,2026-12-14,la web ahora es ayto-launion.org; dos concejales del área leídos el 14/12 (infraestructuras; medio ambiente) y una en reserva; por cargar en Apollo
+121,07006,Artà,Artà,Illes Balears,2,https://arta.cat/,pendiente,0,2,2026-12-14,"el rastreador solo lee dos páginas, sin direcciones"
 122,07013,Campos,Campos,Illes Balears,2,http://www.ajcampos.net,cubierto,1,1,2026-11-20,
-123,07014,Capdepera,Capdepera,Illes Balears,2,http://www.ajcapdepera.net,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+123,07014,Capdepera,Capdepera,Illes Balears,2,https://ajcapdepera.net/,por cargar,2,2,2026-12-14,la web ahora es ajcapdepera.net; dos buzones del área leídos el 14/12 (gestión medioambiental; vías y obras); por cargar en Apollo
 124,07064,"Castell, Es",Es Castell,Illes Balears,2,http://www.aj-escastell.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
 125,07015,Ciutadella de Menorca,Ciutadella de Menorca,Illes Balears,2,http://www.ajciutadella.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
 126,07020,Esporles,Esporles,Illes Balears,2,https://esporles.cat,pendiente,0,1,2026-11-20,sin acceso desde el rastreador

@@ -117,7 +117,12 @@ Lo aprendido que afecta al día a día:
    pausa programada desde la otra conversación también esperaba una
    aprobación. Si un festivo no debe salir nada, hay que pausar a mano en
    Apollo la víspera.
-6. **Las webs del universo se comprueban.** Dos de las que traía la lista no
+6. **Un correo enviado en festivo no se abre.** De los 6 entregados el 8/12
+   no abrió nadie; el día anterior y el siguiente abrieron 6 de cada 7.
+7. **La apertura se acumula de una semana a otra.** Cuando sale el
+   seguimiento, HubSpot deja de marcar al contacto como abierto. La tabla del
+   lunes suma los que abrieron en semanas anteriores.
+8. **Las webs del universo se comprueban.** Dos de las que traía la lista no
    eran del ayuntamiento (Nerja y Teulada). El rastreador lee la web de
    `campana/lista/universo-municipios.csv`, no de la cola.
 
