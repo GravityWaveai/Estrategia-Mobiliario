@@ -756,7 +756,7 @@ const PENDIENTES=[
     ['Equipo','Que el puente no tome un acuse automático por respuesta.','El 07/12 el acuse de el Campello paró la secuencia de ese contacto. La propuesta: no contar como respuesta lo que llega en los dos minutos siguientes al envío o empieza por «Acusamos recibo».'],
     ['Decisión','Cómo parar la secuencia en festivos.','El 08/12, festivo nacional, salieron 7 correos 1 y 2 seguimientos. Según el chequeo diario de esa mañana, la pausa que se dejó programada necesitaba una aprobación que nadie dio. Los próximos festivos en día de envío: 25/12, 01/01 y 06/01.'],
     ['Decisión','Cuándo descarta el puente un negocio sin respuesta.','Hoy lo descarta en cuanto Apollo da la secuencia por terminada, y con dos correos eso es al enviar el seguimiento: Sitges y Canet de Mar pasaron a «Descartado» el 04/12, una hora después de recibirlo, y Sant Feliu de Guíxols y Vilanova i la Geltrú el 08/12. l\'Alfàs del Pi quedó descartado el 09/12 a los 69 minutos de recibir el seguimiento, 22 minutos después de abrirlo. Castelldefels quedó descartado el 10/12 a los 56 minutos de recibir el seguimiento; esa tarde, ya descartado, su hilo se abrió diez veces entre las 13:12 y las 17:32. Si contestan, el negocio se reabre solo. La propuesta: esperar 10 días laborables desde el último correo.'],
-    ['Amaia','Decidir si se mantiene el reparto de 7 nuevos y 3 seguimientos.','Con tres semanas de datos, según el plan.']
+    ['Amaia','Decidir si se mantiene el reparto de 7 nuevos y 3 seguimientos.',()=>segNoCaben?'Ya no cabe: las cuentas están arriba, en «Qué hay que hacer hoy». El plan preveía revisarlo con tres semanas de datos.':'Con tres semanas de datos, según el plan.']
   ]],
   ['Mejoras propuestas, por decidir',[
     ['Decisión','Respuesta en el día, en automático.','Que el puente clasifique cada respuesta y el agente deje el borrador a Amaia ese mismo día; las derivaciones entrarían solas como contactos nuevos.'],
@@ -876,6 +876,29 @@ const nInt=nResp.filter(interes);
 const RESP=C.filter(c=>c.respondio).sort((a,b)=>(b.r||0)-(a.r||0));
 const ACUSES=C.filter(c=>c.acuse);
 const cuandoToca=d=>dk(d)===hoyK?'toca hoy':`${d<generado?'tocaba':'toca'} el ${fD(d)}`;
+// Seguimientos pendientes: entregados sin respuesta y sin seguimiento. Un acuse automático no cuenta como respuesta, pero
+// Apollo da la secuencia por terminada para ese contacto y no le manda el seguimiento: queda fuera.
+const pendSeg=nEntL.filter(c=>!c.respondio&&!c.acuse&&!c.seg).map(c=>({c,toca:trasLaborables(c.c1,PLAN.espera)})).sort((a,b)=>a.toca-b.toca);
+// ¿Caben? El paso del seguimiento admite `topeSeg` al día (el del plan; el puente desplegado no manda el de Apollo, que
+// era 3 el 09/12) y Apollo envía de lunes a viernes, festivos incluidos. Se reparten los pendientes día a día desde hoy,
+// descontando los que ya han salido hoy, hasta el último día en que toca alguno: cuántos seguirían esperando al acabar
+// ese día (`alFinal`) y qué día saldría el último (`ultimo`). `dia0` es el primer día con alguno por salir.
+const topeSeg=paso(2).tope??PLAN.seguimientos;
+const colaSeg=(()=>{
+  if(!pendSeg.length) return null;
+  const hasta=dk(pendSeg[pendSeg.length-1].toca), yaHoy=nEnv.filter(c=>c.seg&&dk(c.seg)===hoyK).length;
+  let i=0, cola=0, alFinal=null, ultimo=null, dia0=null, n0=0;
+  for(let k=hoyK, n=0; n<500&&(i<pendSeg.length||cola>0); n++, k=sig(k)){
+    if(!esLab(k)) continue;
+    while(i<pendSeg.length&&dk(pendSeg[i].toca)<=k){ i++; cola++; }
+    const cabe=Math.max(0,topeSeg-(k===hoyK?yaHoy:0));
+    if(cola&&cabe&&!dia0){ dia0=k; n0=cola; }
+    const salen=Math.min(cola,cabe); cola-=salen; if(salen) ultimo=k;
+    if(alFinal===null&&k>=hasta) alFinal=cola;
+  }
+  return {tocan:pendSeg.length,hasta,alFinal:alFinal||0,ultimo,dia0,n0};
+})();
+const segNoCaben=!!colaSeg&&colaSeg.alFinal>topeSeg;
 // Contactos que siguen en cola en un ayuntamiento que mandó un acuse, cuando ya han salido los correos de quienes se
 // inscribieron después: Apollo se los está saltando, no es cosa del tope.
 const munAcuse=new Set(ACUSES.map(c=>c.mun.toLowerCase()));
@@ -1030,7 +1053,6 @@ const diasEnvio=Object.keys(porDia).sort();
   const orden=nEnv.slice().sort((a,b)=>b.c1-a.c1), ult=orden[0];
   // cifras
   tile('#tiles-seg',0,nEnv.length,diasEnvio.length?`en ${pl(diasEnvio.length,'día de envío','días de envío')}, desde el ${dm(diasEnvio[0])}`:'todavía ninguno');
-  const pendSeg=nEntL.filter(c=>!c.respondio&&!c.seg).map(c=>({c,toca:trasLaborables(c.c1,PLAN.espera)})).sort((a,b)=>a.toca-b.toca);
   const vencidos=pendSeg.filter(x=>x.toca<=generado);
   tile('#tiles-seg',1,nSeg,pendSeg.length?(vencidos.length?`${vencidos.length===1?'ya toca 1':`ya tocan ${vencidos.length}`}, desde el ${fD(vencidos[0].toca)}`:`el siguiente toca el ${fD(pendSeg[0].toca)}`):`a los ${PLAN.espera} días laborables del correo 1`);
   tile('#tiles-seg',2,ult?fD(ult.c1):'—',ult?`a las ${fH(ult.c1)}, a ${ult.mun}${ult.who?` (${ult.who})`:''}`:'');
@@ -1317,6 +1339,7 @@ $('#ir-antes').addEventListener('click',()=>{ filtro='antigua'; document.querySe
   if(ACUSES.length) pon('Equipo',`<b>El puente ha tomado por respuesta ${ACUSES.length===1?'un acuse automático':`${ACUSES.length} acuses automáticos`}: ${esc(lista(ACUSES.map(c=>c.mun)))}.</b> En HubSpot ${ACUSES.length===1?'figura':'figuran'} como «respondido» y la secuencia se ha parado para ${ACUSES.length===1?'ese contacto':'esos contactos'}: no ${ACUSES.length===1?'recibirá':'recibirán'} el seguimiento. Aquí no ${ACUSES.length===1?'cuenta':'cuentan'} como respuesta.`+(SALTADOS.length?` Además, Apollo no ha escrito ${SALTADOS.length===1?'al otro contacto':'a los otros contactos'} de ${esc(lista([...new Set(SALTADOS.map(c=>c.mun))]))}, en cola desde el ${fD(SALTADOS[0].insc)}: ya han salido los correos de quienes se inscribieron después.`:''));
   RESP.filter(c=>!c.nota&&!interes(c)).forEach(c=>pon('Amaia',`<b>Respuesta de ${esc(c.mun)} sin clasificar</b> (${fD(c.r)}). Hay que leerla y contestar el mismo día.`));
   RESP.filter(c=>c.nota&&c.r&&generado-c.r<3*DIA).forEach(c=>pon('Amaia',`<b>Respuesta reciente de ${esc(c.mun)}</b> (${fD(c.r)}): ${esc(c.nota.d)}`));
+  if(segNoCaben) pon('Amaia',`<b>Los seguimientos no caben en ${topeSeg} al día.</b> Hasta el ${dm(colaSeg.hasta)} tocan ${colaSeg.tocan}${colaSeg.dia0?` (${colaSeg.n0} ${colaSeg.dia0===hoyK?'hoy':`el ${dm(colaSeg.dia0)}`})`:''} y a ${topeSeg} al día salen ${colaSeg.tocan-colaSeg.alFinal}: ese día quedarían ${colaSeg.alFinal} esperando y el último saldría el ${dm(colaSeg.ultimo)}. Entran ${PLAN.nuevos} ayuntamientos nuevos al día y casi todos necesitan su seguimiento a los ${PLAN.espera} días laborables: o se sube el tope del seguimiento o se baja el de nuevos.`);
   if(calientes.length) pon('Amaia',`<b>Llamar a quien abre y no contesta.</b> ${calientes.map(c=>`${esc(c.mun)}${c.who?` (${esc(c.who)})`:''}: ${veces(c)}, la última el ${fD(c.apsN[c.apsN.length-1].d)}`).join('; ')}.`);
   if(nEnv.length>=20&&nReb.length/nEnv.length>=0.05) pon('Agente',`<b>Rebote de la lista nueva al ${pc(nReb.length,nEnv.length)}.</b> El plan dice parar la alimentación y limpiar la lista al llegar al 5 %.`);
   if(nMad.length>=20&&nMadAbr.length/nMad.length<0.30) pon('Amaia',`<b>El correo 1 lo abre el ${pc(nMadAbr.length,nMad.length)}</b> (${nMadAbr.length} de los ${nMad.length} entregados hace dos días laborables o más). Por debajo del 30 % el plan propone volver al asunto original.`);
