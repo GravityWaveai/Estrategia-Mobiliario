@@ -1062,10 +1062,14 @@ const diasEnvio=Object.keys(porDia).sort();
   // cada cuánto sale un correo
   const frases=[];
   if(diasEnvio.length){
-    const u=diasEnvio.slice(-3), ns=u.map(k=>porDia[k]), hs=nEnv.filter(c=>u.includes(dk(c.c1))).map(c=>c.c1).sort((a,b)=>a-b);
+    // El ritmo se mide con días de envío completos: hoy, antes de las 19:00 (cuando Apollo deja de enviar), va a medias
+    // y se cuenta aparte.
+    const hoyAMedias=mdd(generado)<19*60&&!!porDia[hoyK], completos=diasEnvio.filter(k=>!hoyAMedias||k!==hoyK);
+    const u=(completos.length?completos:diasEnvio).slice(-3), ns=u.map(k=>porDia[k]), hs=nEnv.filter(c=>u.includes(dk(c.c1))).map(c=>c.c1).sort((a,b)=>a-b);
     const huecos=[]; hs.forEach((d,i)=>{ if(i&&dk(d)===dk(hs[i-1])) huecos.push((d-hs[i-1])/MIN); });
     const mn=Math.min(...ns), mx=Math.max(...ns), mh=mediana(huecos);
     frases.push(`En ${u.length===1?'el último día de envío':`los ${u.length} últimos días de envío`} Apollo ha mandado ${mn===mx?mn:`entre ${mn} y ${mx}`} ${mx===1?'correo 1':'correos 1'} al día, entre las ${hm(Math.min(...hs.map(mdd)))} y las ${hm(Math.max(...hs.map(mdd)))}`+(mh!=null?`, con unos ${Math.round(mh)} minutos entre uno y otro.`:'.'));
+    if(hoyAMedias&&completos.length) frases.push(`Hoy, hasta las ${fH(generado)}, ${porDia[hoyK]===1?'ha salido 1':`han salido ${porDia[hoyK]}`}.`);
     const hasta=mdd(generado)>=19*60?hoyK:dk(new Date(generado.getTime()-DIA));
     const sin=laborables(PRIMER_DIA,hasta).filter(k=>!porDia[k]);
     if(sin.length) frases.push(`${sin.length===1?'Un día laborable':`${sin.length} días laborables`} sin ningún envío: ${lista(sin.slice(-6).map(dm))}.`);
