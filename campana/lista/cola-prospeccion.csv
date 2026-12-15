@@ -122,11 +122,11 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 121,07006,Artà,Artà,Illes Balears,2,https://arta.cat/,pendiente,0,2,2026-12-14,"el rastreador solo lee dos páginas, sin direcciones"
 122,07013,Campos,Campos,Illes Balears,2,http://www.ajcampos.net,cubierto,1,1,2026-11-20,
 123,07014,Capdepera,Capdepera,Illes Balears,2,https://ajcapdepera.net/,por cargar,2,2,2026-12-14,la web ahora es ajcapdepera.net; dos buzones del área leídos el 14/12 (gestión medioambiental; vías y obras); por cargar en Apollo
-124,07064,"Castell, Es",Es Castell,Illes Balears,2,http://www.aj-escastell.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-125,07015,Ciutadella de Menorca,Ciutadella de Menorca,Illes Balears,2,http://www.ajciutadella.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-126,07020,Esporles,Esporles,Illes Balears,2,https://esporles.cat,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-127,07023,Ferreries,Ferreries,Illes Balears,2,http://www.ajferreries.org,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-128,07024,Formentera,Formentera,Illes Balears,2,http://consellformentera.com/,pendiente,0,1,2026-11-20,sin correos publicados
+124,07064,"Castell, Es",Es Castell,Illes Balears,2,http://www.aj-escastell.org/,pendiente,0,2,2026-12-15,la web da error 503 o no responde
+125,07015,Ciutadella de Menorca,Ciutadella de Menorca,Illes Balears,2,http://www.ajciutadella.org/,pendiente,0,2,2026-12-15,la web no responde (ajciutadella.org); comprobar el dominio
+126,07020,Esporles,Esporles,Illes Balears,2,https://esporles.cat,pendiente,0,2,2026-12-15,"16 páginas leídas: solo servicios sociales, policía, cultura y deportes; nada del área"
+127,07023,Ferreries,Ferreries,Illes Balears,2,http://www.ajferreries.org,pendiente,0,2,2026-12-15,la web no responde
+128,07024,Formentera,Formentera,Illes Balears,2,http://consellformentera.com/,pendiente,0,2,2026-12-15,"el rastreador solo lee dos páginas, sin direcciones"
 129,07031,Llucmajor,Llucmajor,Illes Balears,2,http://llucmajor.org/,pendiente,0,1,2026-11-20,sin correos publicados
 130,07033,Manacor,Manacor,Illes Balears,2,http://manacor.org/es,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
 131,07032,Maó,Maó,Illes Balears,2,http://www.ajmao.org,pendiente,0,1,2026-11-20,sin acceso desde el rastreador

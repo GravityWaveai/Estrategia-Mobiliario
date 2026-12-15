@@ -182,6 +182,11 @@ lista de envío que el puente aún no ha inscrito. Se pasa solo lo que falte
 hasta 7; si ya hay 7 o más, ese día no se pasa a nadie. Si el agente no corre un día, ese día no entra nadie
 nuevo y no pasa nada.
 
+Otra tarea, la que mantiene la base de datos de contactos, mete los suyos en
+la lista de envío los lunes a las 7:09 sin pasar por la espera. El 14/12
+metió dos y desplazó a dos de los nuestros un día. Por eso el hueco se cuenta
+siempre antes de pasar a nadie.
+
 **Sin pedir permiso.** Amaia lo dejó dicho el 24/11: los contactos del perfil
 entran en la lista de envío sin preguntarle. El agente alimenta cada mañana y lo
 cuenta en el parte; no espera un sí. La inscripción en la secuencia la sigue
@@ -208,6 +213,10 @@ no hay festivo por medio), así que cada día toca un solo grupo de siete.
 
    No más de uno por municipio, salvo que sobren huecos.
 3. Los tres primeros se quedan como están: Apollo les envía el seguimiento hoy.
+   **Parar a alguien necesita el sí de Amaia cada vez.** La herramienta que
+   lo hace exige confirmación expresa de la persona y no vale el visto bueno
+   del 24/11. Si Amaia no ha contestado, no se para a nadie: Apollo envía 3 y
+   aplaza el resto al día siguiente, y el parte dice cuántos hay en cola.
 4. A los demás se les para en la secuencia
    (`apollo_emailer_campaigns_remove_or_stop_contact_ids` con `mode: stop` y el
    motivo «Sin seguimiento: tope de 10 correos al día»). **Nunca `remove`**, que
