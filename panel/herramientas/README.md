@@ -42,3 +42,9 @@ TRABAJO=… PRIVADO='…' panel/herramientas/actualiza.sh <id de la pasada> <HHM
 Después se publica `$TRABAJO/panel/relanzamiento.html` en el artefacto del
 panel. `PRIVADO` es el patrón de los datos que no deben aparecer en nada
 público; no se guarda aquí.
+
+Si `actualiza.sh` termina con «APOLLO A CERO» (código 4), esa pasada trae los
+estados de contactos de Apollo (`contact_statuses`) a cero aunque haya envíos:
+pasó el 16/12 en la primera pasada tras un rato sin pedirlos y la siguiente,
+a los pocos minutos, vino bien. El panel anterior no se toca; se lanza otra
+pasada y se repite el comando con su id.

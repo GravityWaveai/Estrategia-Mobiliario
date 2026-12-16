@@ -24,6 +24,15 @@ import json,re,sys
 D=json.loads(re.search(r'const D = (\{.*?\});\n',open(sys.argv[1],encoding='utf-8').read(),flags=re.S).group(1))
 print(len(D.get('aperturas') or []), len(D.get('visitas') or []), D['generado'])" "$S/panel/crudo-$T.html")
 echo "pasada $R: aperturas, visitas, generado = $N"
+# Apollo a veces devuelve los estados de contactos (contact_statuses) a cero aunque haya envíos: el 16/12 pasó en la primera pasada
+# tras un rato sin pedirlos (17:11 y 18:50) y la siguiente, a los pocos minutos, vino bien. Un panel así diría «0 en cadencia».
+python3 -I - "$S/panel/crudo-$T.html" <<'PY' || { echo "APOLLO A CERO: la pasada $R trae contact_statuses vacío. Repite la pasada (la siguiente suele venir bien); no se ha tocado el panel anterior."; exit 4; }
+import json, re, sys
+D = json.loads(re.search(r"const D = (\{.*?\});\n", open(sys.argv[1], encoding="utf-8").read(), flags=re.S).group(1))
+a = D.get("apollo") or {}
+enviados = sum((s.get("delivered") or 0) + (s.get("bounced") or 0) for s in a.get("steps") or [])
+sys.exit(1 if sum((a.get("contact_statuses") or {}).values()) == 0 and enviados > 0 else 0)
+PY
 if [ "$(echo $N | cut -d' ' -f1)" -lt 413 ]; then
   echo "el receptor sigue sin dar el histórico: se junta con la base"
   python3 -I "$H/rescate.py" "$S/panel/crudo-$T.html" "$S/base/base.json" > "$S/panel/crudo.html"
