@@ -75,7 +75,7 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 74,17160,Sant Feliu de Guíxols,Sant Feliu de Guíxols,Girona,1,http://www.guixols.cat/,cubierto,2,1,2026-11-20,
 75,17199,Torroella de Montgrí,Torroella de Montgrí,Girona,1,https://www.torroella-estartit.cat,por cargar,2,2,2026-12-07,dos técnicos del área leídos el 7/12 (Medi Ambient y Platges); por cargar en Apollo
 76,17202,Tossa de Mar,Tossa de Mar,Girona,1,http://www.tossademar.cat,cubierto,2,1,2026-11-20,
-77,04003,Adra,Adra,Almería,1,http://www.adra.es/,cubierto,3,1,2026-11-20,
+77,04003,Adra,Adra,Almería,1,http://www.adra.es/,cubierto,3,1,2026-11-20,las dos direcciones rebotaron el 16/12: releer la web
 78,04032,Carboneras,Carboneras,Almería,1,http://www.ayuntamientodecarboneras.es/,pendiente,0,2,2026-12-07,sin direcciones del área
 79,04035,Cuevas del Almanzora,Cuevas del Almanzora,Almería,1,http://www.cuevasdelalmanzora.es/,cubierto,1,1,2026-11-20,
 80,04064,Mojácar,Mojácar,Almería,1,http://www.mojacar.es/,pendiente,0,2,2026-12-07,sin direcciones del área
@@ -127,13 +127,13 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 126,07020,Esporles,Esporles,Illes Balears,2,https://esporles.cat,pendiente,0,2,2026-12-15,"16 páginas leídas: solo servicios sociales, policía, cultura y deportes; nada del área"
 127,07023,Ferreries,Ferreries,Illes Balears,2,http://www.ajferreries.org,pendiente,0,2,2026-12-15,la web no responde
 128,07024,Formentera,Formentera,Illes Balears,2,http://consellformentera.com/,pendiente,0,2,2026-12-15,"el rastreador solo lee dos páginas, sin direcciones"
-129,07031,Llucmajor,Llucmajor,Illes Balears,2,http://llucmajor.org/,pendiente,0,1,2026-11-20,sin correos publicados
-130,07033,Manacor,Manacor,Illes Balears,2,http://manacor.org/es,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-131,07032,Maó,Maó,Illes Balears,2,http://www.ajmao.org,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-132,07037,"Mercadal, Es",Es Mercadal,Illes Balears,2,http://www.aj-esmercadal.org/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+129,07031,Llucmajor,Llucmajor,Illes Balears,2,http://llucmajor.org/,pendiente,0,2,2026-12-17,"10 páginas leídas, ninguna dirección publicada"
+130,07033,Manacor,Manacor,Illes Balears,2,http://manacor.org/es,por cargar,1,2,2026-12-17,"solo el buzón de Medi Ambient, leído el 17/12; por cargar en Apollo"
+131,07032,Maó,Maó,Illes Balears,2,http://www.ajmao.org,por cargar,2,2,2026-12-17,"un concejal (servicios urbanos y medio ambiente) y el buzón del área, leídos el 17/12; una concejala en reserva; por cargar en Apollo"
+132,07037,"Mercadal, Es",Es Mercadal,Illes Balears,2,http://www.aj-esmercadal.org/,por cargar,2,2,2026-12-17,"dos concejales del área leídos el 17/12 (playas, limpieza viaria y parques; medio ambiente); por cargar en Apollo"
 133,07046,Sant Antoni de Portmany,Sant Antoni de Portmany,Illes Balears,2,http://www.santantoni.net/,cubierto,2,1,2026-11-20,
 134,07048,Sant Josep de sa Talaia,Sant Josep de sa Talaia,Illes Balears,2,http://www.santjosep.org/,cubierto,4,1,2026-11-20,
-135,07061,Sóller,Sóller,Illes Balears,2,https://ajsoller.net,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+135,07061,Sóller,Sóller,Illes Balears,2,https://ajsoller.net,por cargar,1,2,2026-12-17,"un concejal de infraestructuras y vías públicas, leído el 17/12; la de medio ambiente y la de playas publican Hotmail y Gmail y no se usan; por cargar en Apollo"
 136,43014,Amposta,Amposta,Tarragona,2,http://www.amposta.cat/,pendiente,0,1,2026-11-20,leída
 137,43092,Mont-roig del Camp,Mont-roig del Camp,Tarragona,2,http://www.mont-roig.cat/,pendiente,0,1,2026-11-20,leída
 138,43905,Salou,Salou,Tarragona,2,http://www.salou.cat/,cubierto,2,1,2026-11-20,
