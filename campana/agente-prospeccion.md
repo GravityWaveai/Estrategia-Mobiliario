@@ -89,6 +89,10 @@ cuentan el hueco igual (apartado 2), así que no se duplica.
 
 Mientras eso no cambie:
 
+- **Ojo: `exports/` se pierde cuando cambia el contenedor de la sesión.** El
+  18/12 se perdieron así 39 contactos leídos y sin cargar. La cola conserva
+  qué municipios estaban `por cargar` y qué cargos, pero no las direcciones:
+  hay que volver a leerlas.
 - Los contactos nuevos se apuntan en `exports/pendientes-apollo.json` (privado,
   no se sube) y el municipio queda en la cola como `por cargar`. El apartado 4
   solo recorre los `pendiente`. Se cargan el día que Amaia esté delante.
