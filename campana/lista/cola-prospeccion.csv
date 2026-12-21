@@ -147,11 +147,11 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 146,08264,Sant Vicenç de Montalt,Sant Vicenç de Montalt,Barcelona,2,https://www.svmontalt.cat,cubierto,3,1,2026-11-20,
 147,08219,Vilassar de Mar,Vilassar de Mar,Barcelona,2,http://www.vilassardemar.cat,pendiente,0,2,2026-12-18,"35 páginas leídas, nada del área"
 148,17062,"Escala, L'",L'Escala,Girona,2,http://www.lescala.cat/,pendiente,0,2,2026-12-18,"el rastreador solo lee cinco páginas, solo el buzón general"
-149,17152,Roses,Roses,Girona,2,http://www.roses.cat/,pendiente,0,1,2026-11-20,leída
-150,17181,Santa Cristina d'Aro,Santa Cristina d'Aro,Girona,2,https://santacristina.cat,pendiente,0,1,2026-11-20,leída
-151,04049,Garrucha,Garrucha,Almería,2,http://www.garrucha.es/,pendiente,0,1,2026-11-20,leída
-152,18006,Albuñol,Albuñol,Granada,2,http://www.albunol.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
-153,35020,"Aldea de San Nicolás, La",La Aldea de San Nicolás,Las Palmas,2,http://laaldeasanicolas.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+149,17152,Roses,Roses,Girona,2,http://www.roses.cat/,pendiente,0,2,2026-12-21,"38 páginas leídas, solo servicios sociales, policía y archivo"
+150,17181,Santa Cristina d'Aro,Santa Cristina d'Aro,Girona,2,https://santacristina.cat,pendiente,0,2,2026-12-21,"solo dos concejalas con correo publicado, de áreas fuera del perfil"
+151,04049,Garrucha,Garrucha,Almería,2,http://www.garrucha.es/,pendiente,0,2,2026-12-21,el pleno publica el correo de cada concejal pero solo dice el área del de Urbanismo; mirar las delegaciones
+152,18006,Albuñol,Albuñol,Granada,2,http://www.albunol.es/,pendiente,0,2,2026-12-21,solo registro y consumo
+153,35020,"Aldea de San Nicolás, La",La Aldea de San Nicolás,Las Palmas,2,http://laaldeasanicolas.es/,pendiente,0,2,2026-12-21,la web no responde
 154,35003,Antigua,Antigua,Las Palmas,2,http://ayto-antigua.es/,cubierto,2,1,2026-11-20,
 155,35010,Haría,Haría,Las Palmas,2,http://www.ayuntamientodeharia.com/,pendiente,0,1,2026-11-20,web en JavaScript
 156,35012,Mogán,Mogán,Las Palmas,2,http://www.mogan.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
