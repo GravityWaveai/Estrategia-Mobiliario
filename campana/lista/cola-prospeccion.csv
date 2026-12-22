@@ -35,7 +35,7 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 34,07005,Andratx,Andratx,Illes Balears,1,http://www.andratx.es/,pendiente,0,2,2026-12-01,el rastreador recibe un 403
 35,07022,Felanitx,Felanitx,Illes Balears,1,http://www.ajfelanitx.net,pendiente,0,2,2026-12-01,la web de la cola da un 404: buscar la oficial
 36,07039,Muro,Muro,Illes Balears,1,http://www.ajmuro.net/,por cargar,3,2,2026-12-01,"un técnico de Medi Ambient y dos de Obres con correo en el organigrama, leídos el 1/12; pendientes de cargar en Apollo"
-37,07042,Pollença,Pollença,Illes Balears,1,http://www.ajpollenca.net/,cubierto,3,1,2026-11-20,
+37,07042,Pollença,Pollença,Illes Balears,1,http://www.ajpollenca.net/,cubierto,3,1,2026-11-20,el 21/12 Serveis remiten a la regidora del área: correo propuesto a Amaia
 38,07059,"Salines, Ses",Ses Salines,Illes Balears,1,http://www.ajsessalines.net/,pendiente,0,2,2026-12-02,leída el 2/12: tres correos y ninguno del área
 39,07050,Sant Joan de Labritja,Sant Joan de Labritja,Illes Balears,1,http://www.sant-joan.com/,pendiente,0,2,2026-12-02,sin acceso el 2/12; tampoco entra el rastreador
 40,07051,Sant Llorenç des Cardassar,Sant Llorenç des Cardassar,Illes Balears,1,http://www.santllorenc.es,pendiente,0,2,2026-12-02,leída dos veces: cuatro correos y ninguno del área
@@ -153,13 +153,13 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 152,18006,Albuñol,Albuñol,Granada,2,http://www.albunol.es/,pendiente,0,2,2026-12-21,solo registro y consumo
 153,35020,"Aldea de San Nicolás, La",La Aldea de San Nicolás,Las Palmas,2,http://laaldeasanicolas.es/,pendiente,0,2,2026-12-21,la web no responde
 154,35003,Antigua,Antigua,Las Palmas,2,http://ayto-antigua.es/,cubierto,2,1,2026-11-20,
-155,35010,Haría,Haría,Las Palmas,2,http://www.ayuntamientodeharia.com/,pendiente,0,1,2026-11-20,web en JavaScript
-156,35012,Mogán,Mogán,Las Palmas,2,http://www.mogan.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+155,35010,Haría,Haría,Las Palmas,2,http://www.ayuntamientodeharia.com/,pendiente,0,2,2026-12-22,web en JavaScript
+156,35012,Mogán,Mogán,Las Palmas,2,http://www.mogan.es/,pendiente,0,2,2026-12-22,la web rechaza al rastreador (403)
 157,35013,Moya,Moya,Las Palmas,2,http://www.villademoya.es/,cubierto,1,1,2026-11-20,
-158,35018,San Bartolomé,San Bartolomé,Las Palmas,2,http://www.sanbartolome.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+158,35018,San Bartolomé,San Bartolomé,Las Palmas,2,http://www.sanbartolome.es/,pendiente,0,2,2026-12-22,la web rechaza al rastreador (403)
 159,35023,Santa María de Guía de Gran Canaria,Santa María de Guía,Las Palmas,2,http://santamariadeguia.es/,cubierto,2,1,2026-11-20,
-160,35024,Teguise,Teguise,Las Palmas,2,http://www.teguise.es,pendiente,0,1,2026-11-20,leída
-161,35029,Tinajo,Tinajo,Las Palmas,2,http://www.tinajo.es,pendiente,0,1,2026-11-20,leída
+160,35024,Teguise,Teguise,Las Palmas,2,http://www.teguise.es,pendiente,0,2,2026-12-22,"el rastreador solo lee cinco páginas, solo el buzón general"
+161,35029,Tinajo,Tinajo,Las Palmas,2,http://www.tinajo.es,por cargar,1,2,2026-12-22,"una concejala de playas y medio ambiente, leída el 22/12 en la página de la corporación; por cargar en Apollo"
 162,38004,Arafo,Arafo,Santa Cruz de Tenerife,2,http://www.arafo.es/,pendiente,0,1,2026-11-20,web en JavaScript
 163,38005,Arico,Arico,Santa Cruz de Tenerife,2,http://www.ayuntamientodearico.com/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
 164,38011,Candelaria,Candelaria,Santa Cruz de Tenerife,2,http://www.candelaria.es/,cubierto,2,1,2026-11-20,
