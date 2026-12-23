@@ -160,12 +160,12 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 159,35023,Santa María de Guía de Gran Canaria,Santa María de Guía,Las Palmas,2,http://santamariadeguia.es/,cubierto,2,1,2026-11-20,
 160,35024,Teguise,Teguise,Las Palmas,2,http://www.teguise.es,pendiente,0,2,2026-12-22,"el rastreador solo lee cinco páginas, solo el buzón general"
 161,35029,Tinajo,Tinajo,Las Palmas,2,http://www.tinajo.es,por cargar,1,2,2026-12-22,"una concejala de playas y medio ambiente, leída el 22/12 en la página de la corporación; por cargar en Apollo"
-162,38004,Arafo,Arafo,Santa Cruz de Tenerife,2,http://www.arafo.es/,pendiente,0,1,2026-11-20,web en JavaScript
-163,38005,Arico,Arico,Santa Cruz de Tenerife,2,http://www.ayuntamientodearico.com/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+162,38004,Arafo,Arafo,Santa Cruz de Tenerife,2,http://www.arafo.es/,pendiente,0,2,2026-12-23,web en JavaScript
+163,38005,Arico,Arico,Santa Cruz de Tenerife,2,http://www.ayuntamientodearico.com/,pendiente,0,2,2026-12-23,la web no responde
 164,38011,Candelaria,Candelaria,Santa Cruz de Tenerife,2,http://www.candelaria.es/,cubierto,2,1,2026-11-20,
-165,38018,"Guancha, La",La Guancha,Santa Cruz de Tenerife,2,http://www.laguancha.es/,pendiente,0,1,2026-11-20,leída
-166,38020,Güímar,Güímar,Santa Cruz de Tenerife,2,http://www.guimar.es/,pendiente,0,1,2026-11-20,leída
-167,38025,"Matanza de Acentejo, La",La Matanza de Acentejo,Santa Cruz de Tenerife,2,http://www.matanceros.es/,pendiente,0,1,2026-11-20,leída
+165,38018,"Guancha, La",La Guancha,Santa Cruz de Tenerife,2,http://www.laguancha.es/,por cargar,1,2,2026-12-23,"el buzón de Obras y Urbanismo (oficina técnica), leído el 23/12 en la página de teléfonos y correos; por cargar en Apollo"
+166,38020,Güímar,Güímar,Santa Cruz de Tenerife,2,http://www.guimar.es/,pendiente,0,2,2026-12-23,"22 páginas leídas, solo el buzón general"
+167,38025,"Matanza de Acentejo, La",La Matanza de Acentejo,Santa Cruz de Tenerife,2,http://www.matanceros.es/,pendiente,0,2,2026-12-23,"8 páginas leídas, nada del área"
 168,38026,"Orotava, La",La Orotava,Santa Cruz de Tenerife,2,https://www.laorotava.es/,cubierto,1,1,2026-11-20,
 169,38028,Puerto de la Cruz,Puerto de la Cruz,Santa Cruz de Tenerife,2,https://www.puertodelacruz.es/,cubierto,2,1,2026-11-20,
 170,38032,"Rosario, El",El Rosario,Santa Cruz de Tenerife,2,http://www.ayuntamientoelrosario.org/,pendiente,0,1,2026-11-20,web en JavaScript
