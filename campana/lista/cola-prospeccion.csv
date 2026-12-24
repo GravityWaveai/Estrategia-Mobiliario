@@ -168,11 +168,11 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 167,38025,"Matanza de Acentejo, La",La Matanza de Acentejo,Santa Cruz de Tenerife,2,http://www.matanceros.es/,pendiente,0,2,2026-12-23,"8 páginas leídas, nada del área"
 168,38026,"Orotava, La",La Orotava,Santa Cruz de Tenerife,2,https://www.laorotava.es/,cubierto,1,1,2026-11-20,
 169,38028,Puerto de la Cruz,Puerto de la Cruz,Santa Cruz de Tenerife,2,https://www.puertodelacruz.es/,cubierto,2,1,2026-11-20,
-170,38032,"Rosario, El",El Rosario,Santa Cruz de Tenerife,2,http://www.ayuntamientoelrosario.org/,pendiente,0,1,2026-11-20,web en JavaScript
-171,38035,San Miguel de Abona,San Miguel de Abona,Santa Cruz de Tenerife,2,http://www.sanmigueldeabona.es/,pendiente,0,1,2026-11-20,web en JavaScript
-172,38036,San Sebastián de la Gomera,San Sebastián de la Gomera,Santa Cruz de Tenerife,2,https://www.sansebastiangomera.org/,pendiente,0,1,2026-11-20,leída
-173,38039,Santa Úrsula,Santa Úrsula,Santa Cruz de Tenerife,2,http://www.santaursula.es/,pendiente,0,1,2026-11-20,leída
+170,38032,"Rosario, El",El Rosario,Santa Cruz de Tenerife,2,http://www.ayuntamientoelrosario.org/,pendiente,0,2,2026-12-24,"27 páginas leídas, nada del área"
+171,38035,San Miguel de Abona,San Miguel de Abona,Santa Cruz de Tenerife,2,http://www.sanmigueldeabona.es/,pendiente,0,2,2026-12-24,la web no responde
+172,38036,San Sebastián de la Gomera,San Sebastián de la Gomera,Santa Cruz de Tenerife,2,https://www.sansebastiangomera.org/,pendiente,0,2,2026-12-24,"tiene página de Obras y Servicios, pero sin correo del área"
+173,38039,Santa Úrsula,Santa Úrsula,Santa Cruz de Tenerife,2,http://www.santaursula.es/,pendiente,0,2,2026-12-24,la web no responde
 174,38040,Santiago del Teide,Santiago del Teide,Santa Cruz de Tenerife,2,https://www.santiagodelteide.es/,cubierto,2,1,2026-11-20,
-175,38041,"Sauzal, El",El Sauzal,Santa Cruz de Tenerife,2,http://www.elsauzal.es/,pendiente,0,1,2026-11-20,leída
+175,38041,"Sauzal, El",El Sauzal,Santa Cruz de Tenerife,2,http://www.elsauzal.es/,pendiente,0,2,2026-12-24,web en JavaScript
 176,38051,"Victoria de Acentejo, La",La Victoria de Acentejo,Santa Cruz de Tenerife,2,http://www.lavictoriadeacentejo.es/,cubierto,1,1,2026-11-20,
 177,38053,Villa de Mazo,Villa de Mazo,Santa Cruz de Tenerife,2,http://www.villademazo.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
