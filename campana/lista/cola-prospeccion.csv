@@ -1,15 +1,15 @@
 orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contactos,intentos,ultimo_intento,nota
 1,03011,"Alfàs del Pi, l'",l'Alfàs del Pi,Alicante,1,http://www.lalfas.es,cubierto,2,1,2026-11-20,
-2,03018,Altea,Altea,Alicante,1,https://www.altea.es/,pendiente,0,2,2026-11-25,web en JavaScript: ni el rastreador ni el lector la leen; llamar
+2,03018,Altea,Altea,Alicante,1,https://www.altea.es/,pendiente,0,3,2026-12-25,"web en JavaScript, segunda vez"
 3,03041,Benissa,Benissa,Alicante,1,http://www.ajbenissa.es,cubierto,3,1,2026-11-20,
 4,03050,"Campello, el",el Campello,Alicante,1,https://www.elcampello.es/,cubierto,4,1,2026-11-20,
 5,03076,Guardamar del Segura,Guardamar del Segura,Alicante,1,http://www.guardamardelsegura.es,por cargar,1,2,2026-11-25,"un concejal de Obras con correo, pendiente de cargar en Apollo; los de Medio Ambiente y de Servicios tienen el enlace de correo cruzado: confirmar por teléfono"
-6,03902,Pilar de la Horadada,Pilar de la Horadada,Alicante,1,http://www.pilardelahoradada.org,pendiente,0,2,2026-11-25,web caída (503) el 25/11
+6,03902,Pilar de la Horadada,Pilar de la Horadada,Alicante,1,http://www.pilardelahoradada.org,pendiente,0,3,2026-12-25,"la web no responde, segunda vez"
 7,03121,Santa Pola,Santa Pola,Alicante,1,http://www.santapola.es,cubierto,1,1,2026-11-20,
-8,03128,Teulada,Teulada,Alicante,1,https://www.teuladamoraira.org,pendiente,0,2,2026-11-25,la web de la cola ya no es del ayuntamiento (redirige a una guía turística): buscar la oficial
+8,03128,Teulada,Teulada,Alicante,1,https://www.teuladamoraira.org,pendiente,0,3,2026-12-25,"solo se leen dos páginas, segunda vez"
 9,03139,"Vila Joiosa, la",la Vila Joiosa,Alicante,1,http://www.villajoyosa.com/,cubierto,5,1,2026-11-20,
 10,03082,Xàbia,Xàbia,Alicante,1,https://www.ajxabia.com,cubierto,1,1,2026-11-20,
-11,46082,Canet d'En Berenguer,Canet d'En Berenguer,Valencia,1,http://www.canetdenberenguer.es/,pendiente,0,2,2026-11-25,"concejales de Medi Ambient y de Manteniment identificados, sin correo publicado: llamar"
+11,46082,Canet d'En Berenguer,Canet d'En Berenguer,Valencia,1,http://www.canetdenberenguer.es/,pendiente,0,3,2026-12-25,"33 páginas leídas, nada del área"
 12,46105,Cullera,Cullera,Valencia,1,http://www.cullera.es,cubierto,3,1,2026-11-20,
 13,46181,Oliva,Oliva,Valencia,1,http://www.oliva.es/,por cargar,3,2,2026-11-26,"tres concejales del área con correo, leídos el 26/11; pendientes de cargar en Apollo"
 14,46199,"Pobla de Farnals, la",la Pobla de Farnals,Valencia,1,http://www.lapobladefarnals.es,por cargar,2,2,2026-11-26,"dos concejales del área con correo, leídos el 26/11; pendientes de cargar en Apollo"
@@ -175,4 +175,4 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 174,38040,Santiago del Teide,Santiago del Teide,Santa Cruz de Tenerife,2,https://www.santiagodelteide.es/,cubierto,2,1,2026-11-20,
 175,38041,"Sauzal, El",El Sauzal,Santa Cruz de Tenerife,2,http://www.elsauzal.es/,pendiente,0,2,2026-12-24,web en JavaScript
 176,38051,"Victoria de Acentejo, La",La Victoria de Acentejo,Santa Cruz de Tenerife,2,http://www.lavictoriadeacentejo.es/,cubierto,1,1,2026-11-20,
-177,38053,Villa de Mazo,Villa de Mazo,Santa Cruz de Tenerife,2,http://www.villademazo.es/,pendiente,0,1,2026-11-20,sin acceso desde el rastreador
+177,38053,Villa de Mazo,Villa de Mazo,Santa Cruz de Tenerife,2,http://www.villademazo.es/,pendiente,0,2,2026-12-25,la web no responde
