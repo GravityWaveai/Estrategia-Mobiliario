@@ -13,16 +13,16 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 12,46105,Cullera,Cullera,Valencia,1,http://www.cullera.es,cubierto,3,1,2026-11-20,
 13,46181,Oliva,Oliva,Valencia,1,http://www.oliva.es/,por cargar,3,2,2026-11-26,"tres concejales del área con correo, leídos el 26/11; pendientes de cargar en Apollo"
 14,46199,"Pobla de Farnals, la",la Pobla de Farnals,Valencia,1,http://www.lapobladefarnals.es,por cargar,2,2,2026-11-26,"dos concejales del área con correo, leídos el 26/11; pendientes de cargar en Apollo"
-15,46205,Puçol,Puçol,Valencia,1,http://www.puçol.es,pendiente,0,2,2026-11-26,web caída (503) el 26/11; tampoco entra el rastreador
+15,46205,Puçol,Puçol,Valencia,1,http://www.puçol.es,pendiente,0,3,2026-12-28,"la web no responde, tercera vez"
 16,46238,Tavernes de la Valldigna,Tavernes de la Valldigna,Valencia,1,http://www.tavernes.es,cubierto,3,1,2026-11-20,
-17,46143,Xeraco,Xeraco,Valencia,1,http://www.xeraco.es,pendiente,0,2,2026-11-26,redirige a otro dominio (.eu) sin confirmar; un solo correo y no es del perfil
+17,46143,Xeraco,Xeraco,Valencia,1,http://www.xeraco.es,pendiente,0,3,2026-12-28,"la web (.eu) se lee, pero solo da el correo de la ADL"
 18,12004,Alcalà de Xivert,Alcalà de Xivert,Castellón,1,http://www.alcaladexivert.es,cubierto,1,1,2026-11-20,
 19,12009,Almassora,Almassora,Castellón,1,http://www.almassora.es/,cubierto,2,2,2026-11-25,"referido por una respuesta del 25/11: dos buzones del área, fuera de la secuencia; les escribe Amaia"
-20,12011,Almenara,Almenara,Castellón,1,http://www.almenara.es,pendiente,0,2,2026-11-26,web caída (503) el 26/11; tampoco entra el rastreador
+20,12011,Almenara,Almenara,Castellón,1,http://www.almenara.es,pendiente,0,3,2026-12-28,"la web no responde, tercera vez"
 21,12027,Benicarló,Benicarló,Castellón,1,http://www.ajuntamentdebenicarlo.org,cubierto,2,1,2026-11-20,
 22,12028,Benicàssim,Benicàssim,Castellón,1,https://ayto.benicassim.es,cubierto,2,1,2026-11-20,
-23,12032,Borriana,Borriana,Castellón,1,https://www.burriana.es/,pendiente,0,2,2026-11-30,web caída (503) el 30/11; tampoco entra el rastreador
-24,12077,Moncofa,Moncofa,Castellón,1,https://moncofa.com,pendiente,0,2,2026-11-30,leída dos veces: tres correos y ninguno del área
+23,12032,Borriana,Borriana,Castellón,1,https://www.burriana.es/,por cargar,2,3,2026-12-28,"buzones de Vía Pública y de Obras, leídos el 28/12 en la página de Vía Pública y en la de extensiones; Servicios Técnicos de reserva; por cargar en Apollo"
+24,12077,Moncofa,Moncofa,Castellón,1,https://moncofa.com,pendiente,0,3,2026-12-28,leída tres veces: ningún correo del área
 25,12085,Orpesa,Orpesa,Castellón,1,http://www.oropesadelmar.es/,pendiente,0,2,2026-11-30,"concejales de Playas, Medio Ambiente y Obra Pública identificados, sin correo publicado: llamar"
 26,12089,Peníscola,Peníscola,Castellón,1,http://peniscola.es/ http://www.peniscola.org/,cubierto,4,1,2026-11-20,
 27,12117,Torreblanca,Torreblanca,Castellón,1,http://www.torreblanca.es/,pendiente,0,2,2026-11-30,concejales y delegaciones solo en una imagen; sin correos del área: llamar

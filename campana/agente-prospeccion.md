@@ -120,7 +120,10 @@ Lo aprendido que afecta al día a día:
 5. **En festivo Apollo envía igual.** El 8/12 salieron 9 correos porque la
    pausa programada desde la otra conversación también esperaba una
    aprobación. Si un festivo no debe salir nada, hay que pausar a mano en
-   Apollo la víspera.
+   Apollo la víspera. Desde el 24/12 Apollo sí retiene los envíos en
+   Navidad: los programados salen con el motivo `holiday` y la secuencia
+   sigue activa. Se mira en los programados antes de dar un día sin envíos
+   por avería.
 6. **Un correo enviado en festivo no se abre.** De los 6 entregados el 8/12
    no abrió nadie; el día anterior y el siguiente abrieron 6 de cada 7.
 7. **La apertura se acumula de una semana a otra.** Cuando sale el
