@@ -23,15 +23,15 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 22,12028,Benicàssim,Benicàssim,Castellón,1,https://ayto.benicassim.es,cubierto,2,1,2026-11-20,
 23,12032,Borriana,Borriana,Castellón,1,https://www.burriana.es/,por cargar,2,3,2026-12-28,"buzones de Vía Pública y de Obras, leídos el 28/12 en la página de Vía Pública y en la de extensiones; Servicios Técnicos de reserva; por cargar en Apollo"
 24,12077,Moncofa,Moncofa,Castellón,1,https://moncofa.com,pendiente,0,3,2026-12-28,leída tres veces: ningún correo del área
-25,12085,Orpesa,Orpesa,Castellón,1,http://www.oropesadelmar.es/,pendiente,0,2,2026-11-30,"concejales de Playas, Medio Ambiente y Obra Pública identificados, sin correo publicado: llamar"
+25,12085,Orpesa,Orpesa,Castellón,1,http://www.oropesadelmar.es/,pendiente,0,3,2026-12-29,"concejales de Playas, Medio Ambiente y Obra Pública identificados, pero sin correo publicado; leída tres veces"
 26,12089,Peníscola,Peníscola,Castellón,1,http://peniscola.es/ http://www.peniscola.org/,cubierto,4,1,2026-11-20,
-27,12117,Torreblanca,Torreblanca,Castellón,1,http://www.torreblanca.es/,pendiente,0,2,2026-11-30,concejales y delegaciones solo en una imagen; sin correos del área: llamar
+27,12117,Torreblanca,Torreblanca,Castellón,1,http://www.torreblanca.es/,pendiente,0,3,2026-12-29,concejales y delegaciones solo en una imagen; leída tres veces
 28,12138,Vinaròs,Vinaròs,Castellón,1,http://www.vinaros.es,cubierto,3,1,2026-11-20,
 29,30026,Mazarrón,Mazarrón,Murcia,1,http://www.mazarron.es,cubierto,2,1,2026-11-20,
 30,30035,San Javier,San Javier,Murcia,1,https://www.sanjavier.es,cubierto,4,1,2026-11-20,
-31,30036,San Pedro del Pinatar,San Pedro del Pinatar,Murcia,1,http://ayto.sanpedrodelpinatar.es/,pendiente,0,2,2026-11-30,web caída (503) el 30/11; tampoco entra el rastreador
-32,30003,Águilas,Águilas,Murcia,1,https://www.ayuntamientodeaguilas.org/,pendiente,0,2,2026-12-01,leída dos veces: tres correos y ninguno del área
-33,07002,Alaior,Alaior,Illes Balears,1,http://www.alaior.org/,pendiente,0,2,2026-12-01,web en JavaScript: el rastreador no la lee
+31,30036,San Pedro del Pinatar,San Pedro del Pinatar,Murcia,1,http://ayto.sanpedrodelpinatar.es/,pendiente,0,3,2026-12-29,"la web no responde, tercera vez"
+32,30003,Águilas,Águilas,Murcia,1,https://www.ayuntamientodeaguilas.org/,pendiente,0,3,2026-12-29,leída tres veces: solo transparencia y alcaldía
+33,07002,Alaior,Alaior,Illes Balears,1,http://www.alaior.org/,pendiente,0,3,2026-12-29,"web en JavaScript, tercera vez"
 34,07005,Andratx,Andratx,Illes Balears,1,http://www.andratx.es/,pendiente,0,2,2026-12-01,el rastreador recibe un 403
 35,07022,Felanitx,Felanitx,Illes Balears,1,http://www.ajfelanitx.net,pendiente,0,2,2026-12-01,la web de la cola da un 404: buscar la oficial
 36,07039,Muro,Muro,Illes Balears,1,http://www.ajmuro.net/,por cargar,3,2,2026-12-01,"un técnico de Medi Ambient y dos de Obres con correo en el organigrama, leídos el 1/12; pendientes de cargar en Apollo"
@@ -107,7 +107,7 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 106,38022,Icod de los Vinos,Icod de los Vinos,Santa Cruz de Tenerife,1,http://icoddelosvinos.es/,cubierto,1,1,2026-11-20,
 107,38024,"Llanos de Aridane, Los",Los Llanos de Aridane,Santa Cruz de Tenerife,1,http://www.aridane.org/,pendiente,0,2,2026-12-11,portada ilegible para el rastreador (JavaScript)
 108,38031,"Realejos, Los",Los Realejos,Santa Cruz de Tenerife,1,https://losrealejos.es/,por cargar,2,2,2026-12-11,la web solo responde sin www; cada concejal publica su correo en su ficha: dos del área leídos el 11/12 (empresa municipal de servicios y playas; medio ambiente) y dos en reserva; por cargar en Apollo
-109,38037,Santa Cruz de la Palma,Santa Cruz de la Palma,Santa Cruz de Tenerife,1,http://www.santacruzdelapalma.es/,cubierto,2,1,2026-11-20,
+109,38037,Santa Cruz de la Palma,Santa Cruz de la Palma,Santa Cruz de Tenerife,1,http://www.santacruzdelapalma.es/,cubierto,2,1,2026-11-20,una dirección rebotó el 28/12
 110,38043,Tacoronte,Tacoronte,Santa Cruz de Tenerife,1,http://www.tacoronte.es/,cubierto,2,1,2026-11-20,
 111,38048,Valverde,Valverde,Santa Cruz de Tenerife,1,http://aytovalverde.org/,cubierto,1,1,2026-11-20,
 112,03069,Finestrat,Finestrat,Alicante,2,http://www.finestrat.es,pendiente,0,2,2026-12-11,"la web no responde al rastreador y da error 503 al lector; reintentar, es vecino de Benidorm"
@@ -116,7 +116,7 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 115,46166,Meliana,Meliana,Valencia,2,http://www.meliana.es,por cargar,1,2,2026-12-14,"un concejal lleva urbanismo, medio ambiente, parques y obras y servicios: leído el 14/12 en la página del equipo de gobierno; por cargar en Apollo"
 116,46204,"Puig de Santa Maria, el",el Puig de Santa Maria,Valencia,2,http://www.elpuig.es/va,cubierto,2,1,2026-11-20,
 117,46235,Sueca,Sueca,Valencia,2,https://sueca.es,por cargar,2,2,2026-12-14,"dos concejales del área leídos el 14/12 (servicios municipales, parques y playas; medio ambiente y limpieza viaria); por cargar en Apollo"
-118,12082,Nules,Nules,Castellón,2,http://www.nules.es,cubierto,2,1,2026-11-20,
+118,12082,Nules,Nules,Castellón,2,http://www.nules.es,cubierto,2,1,2026-11-20,el 28/12 contestó la concejala de Vías Públicas: dice que es cosa suya. Respuesta propuesta a Amaia
 119,30902,"Alcázares, Los",Los Alcázares,Murcia,2,http://www.losalcazares.es/,cubierto,3,1,2026-11-20,
 120,30041,"Unión, La",La Unión,Murcia,2,https://www.ayto-launion.org/,por cargar,2,2,2026-12-14,la web ahora es ayto-launion.org; dos concejales del área leídos el 14/12 (infraestructuras; medio ambiente) y una en reserva; por cargar en Apollo
 121,07006,Artà,Artà,Illes Balears,2,https://arta.cat/,pendiente,0,2,2026-12-14,"el rastreador solo lee dos páginas, sin direcciones"
