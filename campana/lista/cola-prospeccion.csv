@@ -32,13 +32,13 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 31,30036,San Pedro del Pinatar,San Pedro del Pinatar,Murcia,1,http://ayto.sanpedrodelpinatar.es/,pendiente,0,3,2026-12-29,"la web no responde, tercera vez"
 32,30003,Águilas,Águilas,Murcia,1,https://www.ayuntamientodeaguilas.org/,pendiente,0,3,2026-12-29,leída tres veces: solo transparencia y alcaldía
 33,07002,Alaior,Alaior,Illes Balears,1,http://www.alaior.org/,pendiente,0,3,2026-12-29,"web en JavaScript, tercera vez"
-34,07005,Andratx,Andratx,Illes Balears,1,http://www.andratx.es/,pendiente,0,2,2026-12-01,el rastreador recibe un 403
-35,07022,Felanitx,Felanitx,Illes Balears,1,http://www.ajfelanitx.net,pendiente,0,2,2026-12-01,la web de la cola da un 404: buscar la oficial
+34,07005,Andratx,Andratx,Illes Balears,1,http://www.andratx.es/,pendiente,0,3,2026-12-30,"web en JavaScript, tercera vez"
+35,07022,Felanitx,Felanitx,Illes Balears,1,http://www.ajfelanitx.net,pendiente,0,3,2026-12-30,la web de la cola sigue dando 404: falta la oficial
 36,07039,Muro,Muro,Illes Balears,1,http://www.ajmuro.net/,por cargar,3,2,2026-12-01,"un técnico de Medi Ambient y dos de Obres con correo en el organigrama, leídos el 1/12; pendientes de cargar en Apollo"
 37,07042,Pollença,Pollença,Illes Balears,1,http://www.ajpollenca.net/,cubierto,3,1,2026-11-20,el 21/12 Serveis remiten a la regidora del área: correo propuesto a Amaia
-38,07059,"Salines, Ses",Ses Salines,Illes Balears,1,http://www.ajsessalines.net/,pendiente,0,2,2026-12-02,leída el 2/12: tres correos y ninguno del área
-39,07050,Sant Joan de Labritja,Sant Joan de Labritja,Illes Balears,1,http://www.sant-joan.com/,pendiente,0,2,2026-12-02,sin acceso el 2/12; tampoco entra el rastreador
-40,07051,Sant Llorenç des Cardassar,Sant Llorenç des Cardassar,Illes Balears,1,http://www.santllorenc.es,pendiente,0,2,2026-12-02,leída dos veces: cuatro correos y ninguno del área
+38,07059,"Salines, Ses",Ses Salines,Illes Balears,1,http://www.ajsessalines.net/,pendiente,0,3,2026-12-30,los concejales del área publican correos de Gmail y Hotmail: fuera por regla
+39,07050,Sant Joan de Labritja,Sant Joan de Labritja,Illes Balears,1,http://www.sant-joan.com/,pendiente,0,3,2026-12-30,"la web no responde, tercera vez"
+40,07051,Sant Llorenç des Cardassar,Sant Llorenç des Cardassar,Illes Balears,1,http://www.santllorenc.es,pendiente,0,3,2026-12-30,leída tres veces: ningún correo del área
 41,07052,Sant Lluís,Sant Lluís,Illes Balears,1,http://www.ajsantlluis.org/,pendiente,0,2,2026-12-02,sin acceso el 2/12; tampoco entra el rastreador
 42,07054,Santa Eulària des Riu,Santa Eulària des Riu,Illes Balears,1,http://www.santaeulalia.net/,cubierto,2,1,2026-11-20,
 43,07055,Santa Margalida,Santa Margalida,Illes Balears,1,http://www.ajsantamargalida.net,pendiente,0,2,2026-12-02,el rastreador recibe un 403
