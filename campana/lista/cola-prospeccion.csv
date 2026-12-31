@@ -39,12 +39,12 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 38,07059,"Salines, Ses",Ses Salines,Illes Balears,1,http://www.ajsessalines.net/,pendiente,0,3,2026-12-30,los concejales del área publican correos de Gmail y Hotmail: fuera por regla
 39,07050,Sant Joan de Labritja,Sant Joan de Labritja,Illes Balears,1,http://www.sant-joan.com/,pendiente,0,3,2026-12-30,"la web no responde, tercera vez"
 40,07051,Sant Llorenç des Cardassar,Sant Llorenç des Cardassar,Illes Balears,1,http://www.santllorenc.es,pendiente,0,3,2026-12-30,leída tres veces: ningún correo del área
-41,07052,Sant Lluís,Sant Lluís,Illes Balears,1,http://www.ajsantlluis.org/,pendiente,0,2,2026-12-02,sin acceso el 2/12; tampoco entra el rastreador
+41,07052,Sant Lluís,Sant Lluís,Illes Balears,1,http://www.ajsantlluis.org/,pendiente,0,3,2026-12-31,"la web no responde, tercera vez"
 42,07054,Santa Eulària des Riu,Santa Eulària des Riu,Illes Balears,1,http://www.santaeulalia.net/,cubierto,2,1,2026-11-20,
-43,07055,Santa Margalida,Santa Margalida,Illes Balears,1,http://www.ajsantamargalida.net,pendiente,0,2,2026-12-02,el rastreador recibe un 403
-44,07057,Santanyí,Santanyí,Illes Balears,1,http://www.ajsantanyi.net/,pendiente,0,2,2026-12-03,leída el 3/12: un correo y no es del área
-45,07062,Son Servera,Son Servera,Illes Balears,1,http://www.sonservera.es,pendiente,0,2,2026-12-03,"leída el 3/12: solo un buzón de incidencias, que queda fuera del perfil"
-46,43004,Alcanar,Alcanar,Tarragona,1,http://www.alcanar.org/,pendiente,0,2,2026-12-03,sin acceso el 3/12; tampoco entra el rastreador
+43,07055,Santa Margalida,Santa Margalida,Illes Balears,1,http://www.ajsantamargalida.net,por cargar,1,3,2026-12-31,técnico de Medi Ambient con correo propio; la aparejadora de Vies i Obres queda fuera porque su enlace lleva a otra dirección
+44,07057,Santanyí,Santanyí,Illes Balears,1,http://www.ajsantanyi.net/,pendiente,0,3,2026-12-31,leída tres veces: un correo y no es del área
+45,07062,Son Servera,Son Servera,Illes Balears,1,http://www.sonservera.es,pendiente,0,3,2026-12-31,leída tres veces: ningún correo del área
+46,43004,Alcanar,Alcanar,Tarragona,1,http://www.alcanar.org/,pendiente,0,3,2026-12-31,"la web no responde, tercera vez"
 47,43012,Altafulla,Altafulla,Tarragona,1,https://www.altafulla.cat/,pendiente,0,2,2026-12-03,leída dos veces: tres correos y ninguno del área
 48,43013,"Ametlla de Mar, L'",L'Ametlla de Mar,Tarragona,1,https://ametllamar.cat,cubierto,1,1,2026-12-03,"buzón de Medi Ambient de la lista antigua, en la secuencia desde el 24/11"
 49,43037,Calafell,Calafell,Tarragona,1,http://www.calafell.cat,cubierto,1,1,2026-12-03,contacto con nombre de la lista antigua; recibió el correo 1 el 1 o el 2/12
