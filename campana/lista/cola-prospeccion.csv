@@ -45,14 +45,14 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 44,07057,Santanyí,Santanyí,Illes Balears,1,http://www.ajsantanyi.net/,pendiente,0,3,2026-12-31,leída tres veces: un correo y no es del área
 45,07062,Son Servera,Son Servera,Illes Balears,1,http://www.sonservera.es,pendiente,0,3,2026-12-31,leída tres veces: ningún correo del área
 46,43004,Alcanar,Alcanar,Tarragona,1,http://www.alcanar.org/,pendiente,0,3,2026-12-31,"la web no responde, tercera vez"
-47,43012,Altafulla,Altafulla,Tarragona,1,https://www.altafulla.cat/,pendiente,0,2,2026-12-03,leída dos veces: tres correos y ninguno del área
+47,43012,Altafulla,Altafulla,Tarragona,1,https://www.altafulla.cat/,pendiente,0,3,2027-01-01,leída tres veces: solo archivo y biblioteca
 48,43013,"Ametlla de Mar, L'",L'Ametlla de Mar,Tarragona,1,https://ametllamar.cat,cubierto,1,1,2026-12-03,"buzón de Medi Ambient de la lista antigua, en la secuencia desde el 24/11"
 49,43037,Calafell,Calafell,Tarragona,1,http://www.calafell.cat,cubierto,1,1,2026-12-03,contacto con nombre de la lista antigua; recibió el correo 1 el 1 o el 2/12
 50,43038,Cambrils,Cambrils,Tarragona,1,https://www.cambrils.cat,cubierto,2,1,2026-11-20,
 51,43051,Cunit,Cunit,Tarragona,1,https://cunit.cat,cubierto,2,1,2026-11-20,
 52,43901,Deltebre,Deltebre,Tarragona,1,https://deltebre.cat,cubierto,1,1,2026-11-20,"la dirección del concejal, leída en la web el 24/11, rebotó el 8/12: releer la web"
-53,43131,Roda de Berà,Roda de Berà,Tarragona,1,http://web.rodadebera.cat/,pendiente,0,2,2026-12-04,leída el 4/12: un correo y no es del área
-54,43136,"Ràpita, La",La Ràpita,Tarragona,1,https://larapita.cat,pendiente,0,2,2026-12-04,sin acceso el 4/12; tampoco entra el rastreador
+53,43131,Roda de Berà,Roda de Berà,Tarragona,1,http://web.rodadebera.cat/,pendiente,0,3,2027-01-01,leída tres veces: solo la oficina de atención
+54,43136,"Ràpita, La",La Ràpita,Tarragona,1,https://larapita.cat,pendiente,0,3,2027-01-01,"la web no responde, tercera vez"
 55,43153,Torredembarra,Torredembarra,Tarragona,1,http://www.torredembarra.cat/,cubierto,2,1,2026-11-20,
 56,43162,Vandellòs i l'Hospitalet de l'Infant,l'Hospitalet de l'Infant,Tarragona,1,http://www.vandellos-hospitalet.cat,cubierto,2,1,2026-11-20,
 57,43163,"Vendrell, El",El Vendrell,Tarragona,1,https://www.elvendrell.net/,cubierto,2,1,2026-11-20,
@@ -61,9 +61,9 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 60,08040,Canet de Mar,Canet de Mar,Barcelona,1,https://canetdemar.cat,cubierto,2,1,2026-11-20,
 61,08074,Cubelles,Cubelles,Barcelona,1,http://www.cubelles.cat,cubierto,1,1,2026-11-20,
 62,08089,Gavà,Gavà,Barcelona,1,https://www.gavaciutat.cat,cubierto,1,1,2026-12-03,contacto con nombre de la lista antigua; recibió el correo 1 el 1 o el 2/12
-63,08110,Malgrat de Mar,Malgrat de Mar,Barcelona,1,https://www.ajmalgrat.cat,pendiente,0,2,2026-12-04,leída el 4/12: solo publica el correo general
+63,08110,Malgrat de Mar,Malgrat de Mar,Barcelona,1,https://www.ajmalgrat.cat,pendiente,0,3,2027-01-01,"la web no responde, tercera vez"
 64,08118,"Masnou, El",El Masnou,Barcelona,1,https://www.elmasnou.cat/,cubierto,4,1,2026-11-20,
-65,08163,Pineda de Mar,Pineda de Mar,Barcelona,1,https://www.pinedademar.cat,pendiente,0,2,2026-12-04,leída el 4/12: 52 correos publicados y ninguno del área
+65,08163,Pineda de Mar,Pineda de Mar,Barcelona,1,https://www.pinedademar.cat,pendiente,0,3,2027-01-01,leída tres veces: ningún correo del área
 66,08270,Sitges,Sitges,Barcelona,1,http://www.sitges.cat/,cubierto,2,1,2026-11-20,
 67,17023,Blanes,Blanes,Girona,1,http://www.blanes.cat,pendiente,0,2,2026-12-04,web en JavaScript: el rastreador no la lee
 68,17034,Calonge i Sant Antoni,Calonge i Sant Antoni,Girona,1,http://www.calonge.cat/,pendiente,0,2,2026-12-07,"web en JavaScript, tampoco la lee el rastreador; la única dirección que había (lista antigua) rebotó el 30/11; llamar"
@@ -140,10 +140,10 @@ orden,cod_ine,municipio,municipio_apollo,provincia,prioridad,web,estado,contacto
 139,08006,Arenys de Mar,Arenys de Mar,Barcelona,2,http://www.arenysdemar.cat/,cubierto,1,1,2026-11-20,
 140,08029,Cabrera de Mar,Cabrera de Mar,Barcelona,2,https://www.cabrerademar.cat,cubierto,2,1,2026-11-20,
 141,08126,Montgat,Montgat,Barcelona,2,https://www.montgat.cat,cubierto,2,1,2026-11-20,
-142,08172,Premià de Mar,Premià de Mar,Barcelona,2,http://www.premiademar.cat/,cubierto,3,1,2026-11-20,
+142,08172,Premià de Mar,Premià de Mar,Barcelona,2,http://www.premiademar.cat/,cubierto,3,1,2026-11-20,"la respuesta automática del 29/12 remite a Medi Ambient, que ya está en Apollo en reserva"
 143,08194,Sant Adrià de Besòs,Sant Adrià de Besòs,Barcelona,2,http://www.sant-adria.net/,pendiente,0,2,2026-12-18,"26 páginas leídas, solo atención ciudadana y archivo"
 144,08197,Sant Andreu de Llavaneres,Sant Andreu de Llavaneres,Barcelona,2,https://www.ajllavaneres.cat,cubierto,3,1,2026-11-20,
-145,08235,Sant Pol de Mar,Sant Pol de Mar,Barcelona,2,http://www.santpol.cat/,cubierto,2,1,2026-11-20,
+145,08235,Sant Pol de Mar,Sant Pol de Mar,Barcelona,2,http://www.santpol.cat/,cubierto,2,1,2026-11-20,"la respuesta automática del 31/12 remite al buzón de Serveis, pero no está publicado en la web: no se usa"
 146,08264,Sant Vicenç de Montalt,Sant Vicenç de Montalt,Barcelona,2,https://www.svmontalt.cat,cubierto,3,1,2026-11-20,
 147,08219,Vilassar de Mar,Vilassar de Mar,Barcelona,2,http://www.vilassardemar.cat,pendiente,0,2,2026-12-18,"35 páginas leídas, nada del área"
 148,17062,"Escala, L'",L'Escala,Girona,2,http://www.lescala.cat/,pendiente,0,2,2026-12-18,"el rastreador solo lee cinco páginas, solo el buzón general"
